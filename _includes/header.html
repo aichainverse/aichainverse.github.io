@@ -11,7 +11,8 @@
           {%- assign current = false -%}
           {%- assign prefixes = item.sections | default: "" | split: "," | push: item.url -%}
           {%- for pre in prefixes -%}{%- assign pre = pre | strip -%}{%- if pre != "" -%}{%- assign pre = base | append: pre -%}{%- assign head = page.url | slice: 0, pre.size -%}{%- if head == pre -%}{%- assign current = true -%}{%- endif -%}{%- endif -%}{%- endfor %}
-        <li><a href="{{ base | append: item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a></li>
+        {%- if item.global %}{% assign href = item.url %}{% else %}{% assign href = base | append: item.url %}{% endif %}
+        <li><a href="{{ href | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a></li>
         {%- endfor %}
         <li><a class="lang-switch" href="{{ alt_url | relative_url }}" lang="{{ other.code }}" hreflang="{{ other.code }}">{{ other.name }}</a></li>
       </ul>

@@ -33,9 +33,11 @@ links:
 
 # Top navigation. Labels come from `nav` in _data/<lang>/strings.yml, and URLs get the language prefix.
 # An item is highlighted on its own URL and anything under it, plus any `sections` listed.
+# `global: true` keeps the URL as is in every language (for pages that exist once, like /museum/).
 nav:
   - { key: videos, url: /videos/ }
   - { key: learn, url: /learn/, sections: "/guides/,/tutorials/,/career/,/glossary/,/resources/" }
+  - { key: museum, url: /museum/, global: true }
   - { key: jobs, url: /jobs/ }
   - { key: blog, url: /blog/ }
   - { key: about, url: /about/ }
