@@ -1,0 +1,1178 @@
+{
+ "updated": "2026-11-29",
+ "videos": [
+  {
+   "id": "u9VszsSJ9QY",
+   "title": "Was DeepSeek Really Made for $6 Million? The Real Truth",
+   "date": "2026-11-29",
+   "duration": 35,
+   "short": true,
+   "topic": "tech",
+   "summary": "The headline said DeepSeek was built for $6 million, but that was just the estimated compute cost of the final V3 training run at rental rates. It omits years of prior research, failed runs, team salaries, and chip hardware. The…",
+   "parent": "yhPJJROgRuM"
+  },
+  {
+   "id": "-fyF2kKYNwU",
+   "title": "Why AI memory takes 3x more factory space than your RAM",
+   "date": "2026-11-29",
+   "duration": 54,
+   "short": true,
+   "topic": "tech",
+   "summary": "AI chips like Nvidia's Blackwell Ultra carry 288 GB of HBM: DRAM dies stacked right next to the processor. HBM is made in the same fabs as your RAM, but Micron says it uses about 3 times the wafer area of DDR5 per gigabyte. Three times…",
+   "parent": "U0R1e1kCCnE"
+  },
+  {
+   "id": "-TYIeW8Rkbo",
+   "title": "4 Biggest Myths About Agentic AI",
+   "date": "2026-11-28",
+   "duration": 59,
+   "short": true,
+   "topic": "ai",
+   "summary": "4 myths busted: 1) It's not a new model, it's an architecture. 2) More agents doesn't mean better results (Berkeley found 14 failure modes). 3) It doesn't mean \"zero humans\" — the best systems keep humans in the loop. 4) Beware \"agent…",
+   "parent": "YVEWSsW91Mk"
+  },
+  {
+   "id": "5nZX1nL6u5Q",
+   "title": "Anthropic Explained: From Safety Breakaway to $1.5T IPO",
+   "date": "2026-11-28",
+   "duration": 1092,
+   "short": false,
+   "topic": "tech",
+   "summary": "In 2021, seven researchers walked out of OpenAI to build a safety-first AI lab. In November 2026, Anthropic (`ANT`) pulled off a $1.5 trillion IPO. What happened in between?"
+  },
+  {
+   "id": "1j8rZ3qqe_w",
+   "title": "Fresh Bitcoin Wallets Leak Keys in 10 Minutes",
+   "date": "2026-11-28",
+   "duration": 38,
+   "short": true,
+   "topic": "web3",
+   "summary": "Even if you never reuse a Bitcoin address, your public key becomes visible the moment you broadcast a transaction. Because Bitcoin targets 1 block every 10 minutes, an attack estimated in a few minutes makes an in-flight hijack…",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "u8kNd_UliEA",
+   "title": "Is a Stock Token Really the Stock?",
+   "date": "2026-11-28",
+   "duration": 54,
+   "short": true,
+   "topic": "web3",
+   "summary": "It depends. Many stock tokens are wrapped: you own a claim on the issuer, not a share in the company. When OpenAI-linked tokens appeared in Europe in July 2025, OpenAI said they were not a stake in the company. Galaxy Digital did the…",
+   "parent": "93OGBwzR0Yc"
+  },
+  {
+   "id": "-IbsI0NGG7o",
+   "title": "671B Parameters, Only 37B Active. How MoE Works",
+   "date": "2026-11-28",
+   "duration": 60,
+   "short": true,
+   "topic": "tech",
+   "summary": "DeepSeek V3 has 671 billion parameters, but only 37 billion work on any single token—just 5.5% of the model. Think of a busy hospital: a triage nurse routes each patient to only the specialist doctors who can help, cutting compute while…",
+   "parent": "yhPJJROgRuM"
+  },
+  {
+   "id": "3GnpC_WUzSk",
+   "title": "Why your next PC RAM upgrade suddenly costs $400",
+   "date": "2026-11-28",
+   "duration": 47,
+   "short": true,
+   "topic": "tech",
+   "summary": "In October 2025, a 32 GB RAM kit cost about $100–200. By mid-2026 the cheapest 32 GB kit on PCPartPicker was $375, and popular kits were still around $400 in November. Same sticks, 2 to 4 times the price. Here's who took the RAM.",
+   "parent": "U0R1e1kCCnE"
+  },
+  {
+   "id": "EZOiMgiSnbU",
+   "title": "Cognition Warning: Don't Build Multi-Agents!",
+   "date": "2026-11-27",
+   "duration": 61,
+   "short": true,
+   "topic": "ai",
+   "summary": "The honest truth: you often don't need agentic AI at all. If the answer is text, use a chatbot. If the steps are fixed, use a simple script. AI coding company Cognition published a blunt warning: \"Don't build multi-agents\" unless only…",
+   "parent": "YVEWSsW91Mk"
+  },
+  {
+   "id": "YM4FaOumLu8",
+   "title": "Blockchain Explained: How Strangers Share a Record No One Can Rewrite",
+   "date": "2026-11-27",
+   "duration": 883,
+   "short": false,
+   "topic": "web3",
+   "summary": "Thousands of strangers' computers keep one record, and nobody can quietly change a single old line of it. How does a blockchain actually work? Explained simply, step by step, no hype."
+  },
+  {
+   "id": "J6lwM_7BSYw",
+   "title": "3 Quantum Myths Everyone Still Believes",
+   "date": "2026-11-27",
+   "duration": 57,
+   "short": true,
+   "topic": "web3",
+   "summary": "Three quick reality checks: quantum computers don't try every answer at once (you only read 1 result via interference), they threaten exposed Bitcoin public keys rather than mining or SHA-256 hashes, and quantum AI has no accepted…",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "Hvc0tQqdejI",
+   "title": "Anyone Can Make a Token Called Apple",
+   "date": "2026-11-27",
+   "duration": 48,
+   "short": true,
+   "topic": "web3",
+   "summary": "Anyone can create a token and call it Apple. When Galaxy launched its shares, it published one official contract address and warned that every other address was fraudulent. Before you trust a token, read it like an auditor: who can…",
+   "parent": "93OGBwzR0Yc"
+  },
+  {
+   "id": "3XZq6LOdliA",
+   "title": "Nvidia Lost $589 Billion in One Day. What Happened?",
+   "date": "2026-11-27",
+   "duration": 51,
+   "short": true,
+   "topic": "tech",
+   "summary": "On 27 January 2025, Nvidia suffered the biggest single-day loss in US stock market history: about $589 billion wiped out in hours. The trigger was a free chatbot app from a 2-year-old lab in Hangzhou, China called DeepSeek. Here is how…",
+   "parent": "yhPJJROgRuM"
+  },
+  {
+   "id": "FgHaTcYYINo",
+   "title": "Why the internet renamed Sam Altman to RAM Altman",
+   "date": "2026-11-27",
+   "duration": 57,
+   "short": true,
+   "topic": "tech",
+   "summary": "On 29 October 2026, Sam Altman said on a podcast that it's \"quite terrible\" from a global allocation view for everyone to have the world's scarce DRAM sitting in their own computer. It became a meme, and he briefly renamed himself \"RAM…",
+   "parent": "U0R1e1kCCnE"
+  },
+  {
+   "id": "YXfaraseVjI",
+   "title": "Data Science Explained: Why 80% of the Job Is Cleaning Data",
+   "date": "2026-11-26",
+   "duration": 1050,
+   "short": false,
+   "topic": "ai",
+   "summary": "The world is drowning in data, but what actually turns millions of numbers into intelligent, life-saving decisions? In this video, we demystify Data Science from first principles—breaking down how raw data becomes refined intelligence."
+  },
+  {
+   "id": "NfNWRuLY1Ps",
+   "title": "Google Cut Bitcoin Attack Estimates 20×",
+   "date": "2026-11-26",
+   "duration": 46,
+   "short": true,
+   "topic": "web3",
+   "summary": "In March 2026, Google Quantum AI estimated that breaking Bitcoin and Ethereum wallet cryptography would take fewer than 1,200 error-corrected qubits—roughly 20 times fewer than earlier estimates—and could run in minutes. Six months…",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "0BfqC2tbP7k",
+   "title": "He Bought Apple Stock on a Saturday. How?",
+   "date": "2026-11-26",
+   "duration": 39,
+   "short": true,
+   "topic": "web3",
+   "summary": "The stock market is closed, yet Bilal buys $50 of Apple from his crypto wallet in seconds. Apple never moved onto a blockchain. What he bought is a token: a digital record that stands for a real share held somewhere else.",
+   "parent": "93OGBwzR0Yc"
+  },
+  {
+   "id": "oa_XbWSUg2w",
+   "title": "How to find your thesis gap: The 3-step method",
+   "date": "2026-11-26",
+   "duration": 35,
+   "short": true,
+   "topic": "tech",
+   "summary": "Here is a method you can use tomorrow. One: pick an assumption in your area. Two: test it against the real world. A real user, a real attacker, a real budget. And three: where it breaks, that's your gap. For example: 'The labels are…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "z5euYziJS0M",
+   "title": "Can Quantum Computers Break Bitcoin? Q-Day Explained",
+   "date": "2026-11-25",
+   "duration": 1172,
+   "short": false,
+   "topic": "web3",
+   "summary": "Google says breaking Bitcoin's cryptography could take 20 times fewer qubits than we thought. So is your crypto doomed, and will quantum computers supercharge AI? Not quite. Here's what's real."
+  },
+  {
+   "id": "cwx47GT0Ww4",
+   "title": "From university PhD papers to a funded protocol",
+   "date": "2026-11-25",
+   "duration": 41,
+   "short": true,
+   "topic": "tech",
+   "summary": "So where did the DIN protocol come from? It came from a line of research: FL-Chain in 2019, STBFL in 2021, FL-Incentivizer and DAO-FL in 2023. Each paper went through every stage you've seen today: formulation, literature review,…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "FjeXo_oWeB4",
+   "title": "Every researcher has a folder of rejections",
+   "date": "2026-11-25",
+   "duration": 47,
+   "short": true,
+   "topic": "tech",
+   "summary": "And finally, rejection. It will happen to you. It happens to everyone. If the paper doesn't fit the venue, send it to a better one. If there are real flaws, use the reviews to fix them. Reviews are free expert advice, even when they…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "7d-pspmoH2g",
+   "title": "OpenAI Explained: From Nonprofit to $1.25 Trillion",
+   "date": "2026-11-24",
+   "duration": 1192,
+   "short": false,
+   "topic": "tech",
+   "summary": "In 2015, OpenAI promised AI \"unconstrained by a need to generate financial return.\" In 2026 it's reportedly valued at $1.25 trillion. What happened in between?"
+  },
+  {
+   "id": "zsuzw3KZJcw",
+   "title": "The 20/60 rule of writing: Draft is only 20%",
+   "date": "2026-11-24",
+   "duration": 28,
+   "short": true,
+   "topic": "tech",
+   "summary": "Here's how to divide your writing time. There is a surprise here: the first draft is only 20%. Selecting, organising, and revising takes 60%. Most students do the opposite: they spend most of their time on the draft, and then there is…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "y-etSia8rsI",
+   "title": "Google Says 0% of These AI Attacks Worked",
+   "date": "2026-11-24",
+   "duration": 63,
+   "short": true,
+   "topic": "tech",
+   "summary": "Google says Gemini 4 Carbon scored 0% on Gray Swan's prompt injection test: every attack failed, down from 0.7% for the previous model. Prompt injection is when hidden text in an email or web page gives an AI orders. A test is a fixed…"
+  },
+  {
+   "id": "DrjKFCBK0wM",
+   "title": "Reviewers are tired & unpaid: Make their job easy",
+   "date": "2026-11-24",
+   "duration": 43,
+   "short": true,
+   "topic": "tech",
+   "summary": "Good writing starts from the reader. Ask: who is my reader? What do they already know? Then group your ideas. Those groups become your sections. And remember, your first readers are reviewers. They are like gatekeepers. They read your…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "yhPJJROgRuM",
+   "title": "DeepSeek Explained: How China Built AI So Cheaply",
+   "date": "2026-11-23",
+   "duration": 1340,
+   "short": false,
+   "topic": "tech",
+   "summary": "In January 2025 a free Chinese chatbot wiped $589 billion off Nvidia in one day. Was DeepSeek really built for $6 million? Here's how DeepSeek actually works, what it can and can't do, what it takes to run it yourself, and whether it's…"
+  },
+  {
+   "id": "Ma9yZGozeko",
+   "title": "If it can't be proven wrong, it's not a hypothesis",
+   "date": "2026-11-23",
+   "duration": 47,
+   "short": true,
+   "topic": "tech",
+   "summary": "Then the hypothesis. It has numbers in it. With 20% wrong labels, the fix wins back at least half of the lost accuracy. Say clean labels give 93%. With wrong labels, normal training drops to 81%. That's 12 points lost. So the fix must…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "wRHfdzqWbvc",
+   "title": "Signal Just Locked AI Out of Your Chats",
+   "date": "2026-11-23",
+   "duration": 59,
+   "short": true,
+   "topic": "ai",
+   "summary": "Signal now blocks screenshots by default on iPhone and switches on screen security on Android when an AI assistant tries to read the screen. The reason: encryption protects your messages in transit, but an AI that reads your screen sees…"
+  },
+  {
+   "id": "_jpM6irh7YA",
+   "title": "Why thesis assumptions fail in practice",
+   "date": "2026-11-23",
+   "duration": 53,
+   "short": true,
+   "topic": "tech",
+   "summary": "In academic papers, we make assumptions: clean data, users who cooperate, plenty of compute. And these assumptions are fair. But in industry, those assumptions often don't hold. They become constraints. Federated learning papers often…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "IBVnmQRlQFs",
+   "title": "Academic vs Industry: How to find thesis gaps",
+   "date": "2026-11-22",
+   "duration": 53,
+   "short": true,
+   "topic": "tech",
+   "summary": "Let's compare the two tracks. In academic research, the goal is novelty and rigour. Your work is judged by peer review, and the result is a paper. In industry, the goal is impact. The work is judged by product or business numbers, and…",
+   "parent": "GUWWU9Nf7Mw"
+  },
+  {
+   "id": "yQFftZLmUWI",
+   "title": "The Blockchain Trilemma: Why Crypto Can't Have It All",
+   "date": "2026-11-22",
+   "duration": 1307,
+   "short": false,
+   "topic": "web3",
+   "summary": "Visa says it can handle about 65,000 transactions a second. Bitcoin manages about 7. Why not just make it faster? The answer is the blockchain trilemma: security, decentralization and scalability, and why getting all three is so hard."
+  },
+  {
+   "id": "0gKluIloAv4",
+   "title": "What Stops You Spending the Same Bitcoin Twice?",
+   "date": "2026-11-22",
+   "duration": 29,
+   "short": true,
+   "topic": "web3",
+   "summary": "Send the same coins to two people at once, and nodes accept whichever version gets into a block first and reject the other. If two miners tie, the chain with the most work behind it wins. Full explainer:",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "0x5fA0yu3jg",
+   "title": "Bitcoin Has No Customer Support",
+   "date": "2026-11-22",
+   "duration": 29,
+   "short": true,
+   "topic": "web3",
+   "summary": "Send to a wrong address, or lose your key and your backup, and the coins are gone for good. Millions of bitcoin already are. And nobody real will ever ask for your recovery words.",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "ERkClYzIrdg",
+   "title": "Can't get better chips? Wire 8,192 chips together",
+   "date": "2026-11-21",
+   "duration": 38,
+   "short": true,
+   "topic": "tech",
+   "summary": "Huawei builds SuperPoDs: huge clusters of chips, wired together so tightly that software can treat them as one giant computer. Its Atlas 900 SuperPoD, launched in 2025, links up to 384 Ascend chips. The planned Atlas 950 links 8,192…",
+   "parent": "7gcW5huCj6s"
+  },
+  {
+   "id": "U0R1e1kCCnE",
+   "title": "Sam Altman's RAM Obsession",
+   "date": "2026-11-21",
+   "duration": 1017,
+   "short": false,
+   "topic": "tech",
+   "summary": "Sam Altman called the RAM in your computer \"quite terrible\", and the internet renamed him RAM Altman. Is OpenAI really hoarding the world's memory? Not exactly. But your next laptop is paying for AI."
+  },
+  {
+   "id": "V0yh4EvlzPc",
+   "title": "How China makes 7nm chips without EUV machines",
+   "date": "2026-11-20",
+   "duration": 33,
+   "short": true,
+   "topic": "tech",
+   "summary": "Ascend chips are made largely by SMIC, China's biggest chipmaker. Without EUV machines, it uses older DUV machines, deep ultraviolet, and a trick called multi-patterning: printing each fine layer in several passes instead of one. In…",
+   "parent": "7gcW5huCj6s"
+  },
+  {
+   "id": "_GWnF94JG70",
+   "title": "600,000 Nvidia chips piled up in Hong Kong",
+   "date": "2026-11-20",
+   "duration": 50,
+   "short": true,
+   "topic": "tech",
+   "summary": "In January 2026, after Washington allowed sales of Nvidia's H200 chip, Chinese customs were reportedly told not to let it in, and companies were told to buy it only when necessary. Beijing approved just a first, limited batch for…",
+   "parent": "7gcW5huCj6s"
+  },
+  {
+   "id": "GUWWU9Nf7Mw",
+   "title": "How Research Actually Happens: From Gap to Published Paper",
+   "date": "2026-11-20",
+   "duration": 1517,
+   "short": false,
+   "topic": "tech",
+   "summary": "How do you go from \"I want to do research in AI\" to a testable question, a published paper, and even a funded project?"
+  },
+  {
+   "id": "aKEPS0vTkyQ",
+   "title": "Billions in AI Chips… With No Power to Run Them",
+   "date": "2026-11-20",
+   "duration": 74,
+   "short": true,
+   "topic": "tech",
+   "summary": "Amazon reportedly has Nvidia AI server racks waiting in warehouses because some of its data centers can't power them yet, and Microsoft's CEO says he has chips he \"can't plug in\". One AI rack draws about ten times a normal one, and the…"
+  },
+  {
+   "id": "9OVnzZRisOg",
+   "title": "Why Every AI Team Needs a Reviewer Agent",
+   "date": "2026-11-19",
+   "duration": 67,
+   "short": true,
+   "topic": "ai",
+   "summary": "Agents hallucinate. So before anything is sent to customers, good agentic systems build in checking. The reviewer agent compared every invitation draft against the pet records and caught three errors: a wrong pet name, an owner who…",
+   "parent": "YVEWSsW91Mk"
+  },
+  {
+   "id": "p1hwr6Z_two",
+   "title": "A DApp in one sentence: The vending machine",
+   "date": "2026-11-19",
+   "duration": 49,
+   "short": true,
+   "topic": "web3",
+   "summary": "Think of a traditional web app like a coffee shop: you order from a cashier, they brew your coffee, and they can refuse service or alter prices whenever they want. A DApp is like an automated vending machine sitting on a public…",
+   "parent": "uE3ExzhKpbw"
+  },
+  {
+   "id": "7gcW5huCj6s",
+   "title": "The AI Chip War From China's Side",
+   "date": "2026-11-19",
+   "duration": 1130,
+   "short": false,
+   "topic": "tech",
+   "summary": "The US cut China off from the world's best AI chips. Then China started refusing Nvidia chips itself. How do you build world-class AI when the best chips are out of reach?"
+  },
+  {
+   "id": "alC5o0ADNNA",
+   "title": "Renting Nvidia Clusters Without Moving Silicon",
+   "date": "2026-11-19",
+   "duration": 38,
+   "short": true,
+   "topic": "tech",
+   "summary": "You don't need to smuggle physical silicon across a border if you can rent it through the cloud. Route 2: Chinese AI labs rent Nvidia compute clusters physically located in Johor or Singapore. The physical boxes never move, but the…",
+   "parent": "cE2Av36mZMs"
+  },
+  {
+   "id": "qpUrkHw2hTU",
+   "title": "How Nvidia Servers Get Smuggled Through Southeast Asia",
+   "date": "2026-11-18",
+   "duration": 35,
+   "short": true,
+   "topic": "tech",
+   "summary": "How do restricted AI chips bypass US export bans? Route 1: Diversion. Cargo planes land in Singapore and Malaysia for legitimate local buyers, but shell companies reroute the containers before customs checks. One federal indictment…",
+   "parent": "cE2Av36mZMs"
+  },
+  {
+   "id": "9Z9NT1YyYZw",
+   "title": "Forty-two characters gone. Why we need DApps",
+   "date": "2026-11-18",
+   "duration": 49,
+   "short": true,
+   "topic": "web3",
+   "summary": "Every day, crypto users copy and paste 42-character hexadecimal addresses. One wrong letter, and your money is gone forever into the void. No customer support. No chargebacks. No branch manager to reverse the wire. This is the core…",
+   "parent": "uE3ExzhKpbw"
+  },
+  {
+   "id": "9fGaW31Cs4g",
+   "title": "How Do Strangers Agree on One Blockchain Truth?",
+   "date": "2026-11-18",
+   "duration": 989,
+   "short": false,
+   "topic": "web3",
+   "summary": "Thousands of computers, run by strangers who don't trust each other, some of them lying, and they still agree on every single transaction. That's a consensus algorithm. Here's how proof of work, proof of stake and BFT voting actually do it."
+  },
+  {
+   "id": "MDxDSJa27ig",
+   "title": "Trump's 25% Nvidia Deal: Then Beijing Blocked It",
+   "date": "2026-11-17",
+   "duration": 54,
+   "short": true,
+   "topic": "tech",
+   "summary": "President Trump proposed a deal: Nvidia could sell custom H200 AI chips to China, but the US government would take a 25% cut of every sale. The Commerce Department began reviewing licenses. Then Beijing issued an internal customs…",
+   "parent": "cE2Av36mZMs"
+  },
+  {
+   "id": "tMM6MXe5BR4",
+   "title": "Why One AI Agent Can't Do It All",
+   "date": "2026-11-17",
+   "duration": 64,
+   "short": true,
+   "topic": "ai",
+   "summary": "Why not just let one giant AI agent do everything? Because 300 records and multiple calendars will overflow its context and cause hallucinations. In an agentic system, the orchestrator delegates: a records agent (read-only), a…",
+   "parent": "YVEWSsW91Mk"
+  },
+  {
+   "id": "KA2qyOA5128",
+   "title": "Why AI Actually Needs Gaming GPUs",
+   "date": "2026-11-17",
+   "duration": 44,
+   "short": true,
+   "topic": "tech",
+   "summary": "Why does ChatGPT or Claude need tens of thousands of Nvidia graphics cards instead of regular CPUs? It comes down to parallel matrix math. CPUs do a few complex calculations in a row. GPUs do millions of tiny calculations at the exact…",
+   "parent": "cE2Av36mZMs"
+  },
+  {
+   "id": "uE3ExzhKpbw",
+   "title": "What Happens When You Connect a Wallet",
+   "date": "2026-11-17",
+   "duration": 970,
+   "short": false,
+   "topic": "web3",
+   "summary": "You click \"Connect Wallet\", sign twice, wait a minute, and a website you've never made an account on gives you a name nobody can take away. That's a DApp. Here's what actually happens behind every click."
+  },
+  {
+   "id": "fbmcTrgi6U0",
+   "title": "One Day, $200B Gone: Why Nvidia Chips Are National Security",
+   "date": "2026-11-17",
+   "duration": 60,
+   "short": true,
+   "topic": "tech",
+   "summary": "Nvidia dropped 4% in a single day, wiping out $200 billion in market value. Then a foreign intelligence probe forced an executive resignation after 33 years. How did graphics cards designed for video games turn into the most contested…",
+   "parent": "cE2Av36mZMs"
+  },
+  {
+   "id": "vuZ0wXE5MdM",
+   "title": "Why There Will Only Ever Be 21 Million Bitcoin",
+   "date": "2026-11-16",
+   "duration": 54,
+   "short": true,
+   "topic": "web3",
+   "summary": "New bitcoin only appears as the miners' reward, and every 210,000 blocks (about four years) that reward is cut in half: 50, 25, 12.5, 6.25, 3.125. Add it up and it never passes 21 million. No central bank can print more.",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "93OGBwzR0Yc",
+   "title": "How Stocks End Up on a Blockchain",
+   "date": "2026-11-16",
+   "duration": 863,
+   "short": false,
+   "topic": "web3",
+   "summary": "It's Saturday, the stock market is closed, and Bilal just bought $50 of Apple from his crypto wallet. Nothing about Apple moved to a blockchain. That's real-world asset (RWA) tokenization: putting the ownership record of a real asset,…"
+  },
+  {
+   "id": "xu2GZgfc214",
+   "title": "Think of AI Agents Like a Real Company | Agentic AI",
+   "date": "2026-11-15",
+   "duration": 51,
+   "short": true,
+   "topic": "ai",
+   "summary": "Agentic AI in one sentence: building AI systems that pursue a goal with real independence. Think of a company: employees can do jobs on their own, but the company has a manager who splits up projects, a shared filing board, a reviewer,…",
+   "parent": "YVEWSsW91Mk"
+  },
+  {
+   "id": "x_h4kg05m48",
+   "title": "One Plug for Every AI? | The USB-C Port for AI | MCP",
+   "date": "2026-11-15",
+   "duration": 124,
+   "short": true,
+   "topic": "ai",
+   "summary": "Sophia's AI booked her cat's vet visit through a clinic system it had never seen before. The plug that made it possible is MCP, the Model Context Protocol. 🔌"
+  },
+  {
+   "id": "cE2Av36mZMs",
+   "title": "Why Nvidia's Chips Are a US National-Security Issue",
+   "date": "2026-11-15",
+   "duration": 1044,
+   "short": false,
+   "topic": "tech",
+   "summary": "Nvidia lost about $200 billion in value in one day, and the reason wasn't a product. It was national security. Days later, the CEO who had run it for 33 years resigned. Why are AI chips treated like a strategic resource, and how do they…"
+  },
+  {
+   "id": "3RgRKWlGSOs",
+   "title": "AI Agents Are Workers. Agentic AI Is the Team",
+   "date": "2026-11-15",
+   "duration": 57,
+   "short": true,
+   "topic": "ai",
+   "summary": "Sophia typed one line and an AI agent booked her vet checkup in four laps of its loop. But Dr. Khan wants to run an entire vaccination weekend: 312 pets, 96 slots, 2 vets, over several days. That's Agentic AI: an orchestrator that…",
+   "parent": "YVEWSsW91Mk"
+  },
+  {
+   "id": "VkIjPIQMkAs",
+   "title": "3 Bitcoin Myths Almost Everyone Believes",
+   "date": "2026-11-15",
+   "duration": 56,
+   "short": true,
+   "topic": "web3",
+   "summary": "Is Bitcoin anonymous? No, it's pseudonymous: every payment is public forever.",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "G52woYRo92M",
+   "title": "How LoRA Teaches AI a New Job",
+   "date": "2026-11-14",
+   "duration": 847,
+   "short": false,
+   "topic": "ai",
+   "summary": "A vet clinic taught an AI its exact way of replying, with a file of a few megabytes and one GPU. That's fine-tuning with LoRA, and the surprise is what it can't teach: facts."
+  },
+  {
+   "id": "GGd5r18xrVw",
+   "title": "Bitcoin Miners Make a Billion Trillion Guesses a Second",
+   "date": "2026-11-14",
+   "duration": 41,
+   "short": true,
+   "topic": "web3",
+   "summary": "To add a block, a miner must win a guessing game: hash the block over and over until the fingerprint comes out below a target. No shortcut. Finding is hard, checking is easy. That's proof of work.",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "vcidsUgvQKU",
+   "title": "Why AI Needs a USB-C Port: The N × M Problem | MCP",
+   "date": "2026-11-13",
+   "duration": 57,
+   "short": true,
+   "topic": "ai",
+   "summary": "Before MCP, if 10 AI apps wanted to connect to 100 services, that was 10 × 100 = 1,000 custom integrations. With MCP, each app connects once, and each service wraps once: 10 + 100 = 110. MCP turns multiplication into addition.",
+   "parent": "E9yQs_obqMU"
+  },
+  {
+   "id": "zq-lSzwVYuc",
+   "title": "Her AI Booked an Appointment through an AI Agent Nobody Wrote Code For",
+   "date": "2026-11-13",
+   "duration": 55,
+   "short": true,
+   "topic": "ai",
+   "summary": "Sophia asked her AI assistant to check her cat's vaccination record, book his booster at Riverside Clinic, and put it on her calendar. A minute later, it's done. But nobody wrote a plugin for that clinic. How? That's MCP: the Model…",
+   "parent": "E9yQs_obqMU"
+  },
+  {
+   "id": "YVEWSsW91Mk",
+   "title": "AI Agents Are Workers. Agentic AI Is the Team",
+   "date": "2026-11-13",
+   "duration": 944,
+   "short": false,
+   "topic": "ai",
+   "summary": "Agentic AI and AI agents sound like the same buzzword. They're not: one is a worker, the other is how a whole team of AI agents works together. Here's how an agentic system actually runs a real job, step by step."
+  },
+  {
+   "id": "z39u5nzcw6k",
+   "title": "Nobody Trains Image AI From Scratch Anymore",
+   "date": "2026-11-12",
+   "duration": 39,
+   "short": true,
+   "topic": "ai",
+   "summary": "Transfer learning: take a CNN already trained on millions of photos, keep its early layers, retrain the last few on your own images. Then use Grad-CAM to check where the model is looking, and catch it staring at the sofa instead of the cat.",
+   "parent": "38hbNKltRU8"
+  },
+  {
+   "id": "3TE9Gp439hY",
+   "title": "He Paid 10,000 Bitcoin for Two Pizzas",
+   "date": "2026-11-12",
+   "duration": 35,
+   "short": true,
+   "topic": "web3",
+   "summary": "May 2010: a programmer paid 10,000 bitcoin for two pizzas, Bitcoin's first famous purchase. Today US spot Bitcoin ETFs hold about 1.3 million BTC, and one company, Strategy, holds more than 800,000.",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "9CdUWeeAO3A",
+   "title": "How Hackers Stole $6.3 Billion From Binance in 20 Minutes",
+   "date": "2026-11-12",
+   "duration": 842,
+   "short": false,
+   "topic": "web3",
+   "summary": "$6.3 billion left Binance in about 20 minutes, the biggest crypto theft ever recorded. Nobody hacked the blockchain. The attackers broke into people's laptops, then got Binance's own systems to sign the transfers."
+  },
+  {
+   "id": "Dz_yqAd-vhM",
+   "title": "Bitcoin Has No Balances. Here's What It Has Instead",
+   "date": "2026-11-12",
+   "duration": 57,
+   "short": true,
+   "topic": "web3",
+   "summary": "Bitcoin doesn't keep a running balance like a bank. It tracks unspent pieces of past payments, like banknotes in a purse. Spend whole notes, get change back, and the tiny gap is the fee.",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "-sNh4hdpQ78",
+   "title": "How Your Phone Finds Your Cat in One Second | CNNs",
+   "date": "2026-11-12",
+   "duration": 30,
+   "short": true,
+   "topic": "ai",
+   "summary": "Three million numbers come in. Filters find edges. Pooling shrinks the maps. Layers build edges into shapes, and shapes into a cat. Softmax says cat, 94%. Every filter was learned from examples.",
+   "parent": "38hbNKltRU8"
+  },
+  {
+   "id": "gxjaZ-B9SzI",
+   "title": "The 2012 Contest That Started the AI Boom",
+   "date": "2026-11-12",
+   "duration": 45,
+   "short": true,
+   "topic": "ai",
+   "summary": "In 1998 Yann LeCun's LeNet-5 read handwritten digits on millions of bank checks. In 2012 AlexNet missed only 15.3% on ImageNet's top-5 test, against 26.2% for the next best, and the deep learning boom began.",
+   "parent": "38hbNKltRU8"
+  },
+  {
+   "id": "GL9PSFTReTA",
+   "title": "To AI, Your Photo Is Just 3 Million Numbers",
+   "date": "2026-11-11",
+   "duration": 29,
+   "short": true,
+   "topic": "ai",
+   "summary": "A 1000×1000 photo is a million pixels, and each pixel stores three numbers: red, green and blue. That's three million numbers. No cat, no sofa, just numbers.",
+   "parent": "38hbNKltRU8"
+  },
+  {
+   "id": "aXgFiAS_ZV0",
+   "title": "No Bank Approved This Bitcoin Payment. So Who Did?",
+   "date": "2026-11-11",
+   "duration": 57,
+   "short": true,
+   "topic": "web3",
+   "summary": "Ayesha in Lahore sends her cousin in Dubai $150 in bitcoin. Ten minutes later it's confirmed. No bank, no company, no server to switch off. So who checked she had the money?",
+   "parent": "rd3XiTU-wEU"
+  },
+  {
+   "id": "E9yQs_obqMU",
+   "title": "What Is MCP? The USB-C Port for AI",
+   "date": "2026-11-11",
+   "duration": 840,
+   "short": false,
+   "topic": "ai",
+   "summary": "Her AI booked a vet visit through a clinic's system it had never seen before. Nobody wrote a plugin for it. That's MCP, the Model Context Protocol: one open plug that connects any AI app to any tool or data."
+  },
+  {
+   "id": "ar3KGe7EMtk",
+   "title": "One Test Can Lie. Five Tell the Truth | Cross-Validation",
+   "date": "2026-11-10",
+   "duration": 114,
+   "short": true,
+   "topic": "ai",
+   "summary": "Your delivery-time app is off by just 7 minutes on its test. Great? Maybe the easy orders just landed in the test by luck. 🎯"
+  },
+  {
+   "id": "WYGPofMBtMA",
+   "title": "3 Myths About How AI Sees Images",
+   "date": "2026-11-10",
+   "duration": 43,
+   "short": true,
+   "topic": "ai",
+   "summary": "Nobody programs what a cat's ear looks like. AI doesn't see the way we do: show it a cat covered in elephant skin and it says \"elephant\". And no, transformers didn't make CNNs obsolete.",
+   "parent": "38hbNKltRU8"
+  },
+  {
+   "id": "rd3XiTU-wEU",
+   "title": "How Does Bitcoin Actually Work? (No Bank, No Boss)",
+   "date": "2026-11-10",
+   "duration": 786,
+   "short": false,
+   "topic": "web3",
+   "summary": "No company runs it. No bank approves it. Yet Bitcoin is worth about 1.5 trillion dollars. So when you tap send, who actually checks the payment, and what stops anyone from spending the same coin twice?"
+  },
+  {
+   "id": "3KvGwYXhNAY",
+   "title": "100% Precision, Still Useless? | Which Score Do You Trust? | F1 Score",
+   "date": "2026-11-10",
+   "duration": 126,
+   "short": true,
+   "topic": "ai",
+   "summary": "Your spam filter has two report cards: precision says 89%, recall says 80%. Which one do you trust? You don't have to pick. ⚖️"
+  },
+  {
+   "id": "VKSpfYWSibc",
+   "title": "Why Does Sending Crypto Cost a Fee?",
+   "date": "2026-11-09",
+   "duration": 769,
+   "short": false,
+   "topic": "web3",
+   "summary": "Same wallet, same 150 dollars, same sister. On Tuesday the network fee is 7 cents. On Saturday it's $5.70. That fee is called gas, and once you see how it's priced, the jump makes perfect sense."
+  },
+  {
+   "id": "kGSLZByNNug",
+   "title": "A Tiny Pattern Turned a Panda Into a Gibbon",
+   "date": "2026-11-08",
+   "duration": 34,
+   "short": true,
+   "topic": "ai",
+   "summary": "Researchers added a nearly invisible pattern to a panda photo, and an image AI said \"gibbon\" with 99.3% confidence. AI vision is easy to fool, takes shortcuts, and needs lots of labeled photos.",
+   "parent": "38hbNKltRU8"
+  },
+  {
+   "id": "dBVe_UnaE-4",
+   "title": "How AI Looks Things Up Before It Answers?",
+   "date": "2026-11-08",
+   "duration": 717,
+   "short": false,
+   "topic": "ai",
+   "summary": "One chatbot guesses your vet's opening hours. Another gets them right and shows its source. Same kind of AI. The difference is RAG, and the AI doesn't learn anything new: it reads first."
+  },
+  {
+   "id": "UQ2IoHOn3cY",
+   "title": "Why ChatGPT Gives Different Answers Every Time",
+   "date": "2026-11-07",
+   "duration": 25,
+   "short": true,
+   "topic": "ai",
+   "summary": "Chatbots roll a weighted die for each word, and a setting called temperature decides how much risk they take. That's why the same question can get two different answers.",
+   "parent": "27ol31FrRaM"
+  },
+  {
+   "id": "z-dVBwn1zLs",
+   "title": "What Is an LLM? Explained in One Sentence",
+   "date": "2026-11-07",
+   "duration": 27,
+   "short": true,
+   "topic": "ai",
+   "summary": "A huge neural network, trained on trillions of words, with one job: predict the next piece of text. Getting good at that one job forces it to learn grammar, facts and style.",
+   "parent": "27ol31FrRaM"
+  },
+  {
+   "id": "JHo6qXs16MY",
+   "title": "How AI Actually Gets Things Done",
+   "date": "2026-11-07",
+   "duration": 642,
+   "short": false,
+   "topic": "ai",
+   "summary": "A chatbot writes about booking a vet. An AI agent books it. But the AI never touches a single app. Here's what's really going on inside an AI agent, step by step."
+  },
+  {
+   "id": "guQPcePtUec",
+   "title": "How ChatGPT Picks the Next Word",
+   "date": "2026-11-07",
+   "duration": 35,
+   "short": true,
+   "topic": "ai",
+   "summary": "Every reply is a guess: the model scores every possible next token and turns the scores into probabilities. \"The fluffiest cat on the…\" sofa 62%, block 21%, planet 4%.",
+   "parent": "27ol31FrRaM"
+  },
+  {
+   "id": "J6bSrmiCuLg",
+   "title": "3 Myths About ChatGPT (Most People Believe)",
+   "date": "2026-11-06",
+   "duration": 37,
+   "short": true,
+   "topic": "ai",
+   "summary": "It doesn't look answers up. It doesn't read letters. And it's neither \"just autocomplete\" nor a thinking person. Three ChatGPT myths, fixed in 30 seconds.",
+   "parent": "27ol31FrRaM"
+  },
+  {
+   "id": "mPxDWZYC5jU",
+   "title": "Lawyers Fined $5,000 Over Fake ChatGPT Cases",
+   "date": "2026-11-06",
+   "duration": 36,
+   "short": true,
+   "topic": "ai",
+   "summary": "In 2023 a US judge fined two lawyers and their firm $5,000: their court filing cited six cases ChatGPT had made up. An LLM says what sounds likely, not what's been checked.",
+   "parent": "27ol31FrRaM"
+  },
+  {
+   "id": "27ol31FrRaM",
+   "title": "How ChatGPT Actually Writes: LLMs Explained Simply",
+   "date": "2026-11-05",
+   "duration": 489,
+   "short": false,
+   "topic": "ai",
+   "summary": "ChatGPT doesn't look answers up. It predicts them, one token at a time. Follow one chatbot request from your keyboard to the reply, step by step."
+  },
+  {
+   "id": "38hbNKltRU8",
+   "title": "How AI Sees a Photo",
+   "date": "2026-11-04",
+   "duration": 627,
+   "short": false,
+   "topic": "ai",
+   "summary": "To a computer, your photo isn't a cat. It's 3 million numbers. So how does your phone find every picture of your cat in a second? Meet the Convolutional Neural Network."
+  },
+  {
+   "id": "S1PJqabjjdc",
+   "title": "How AI Turns Noise into Art | Diffusion Models",
+   "date": "2026-11-03",
+   "duration": 126,
+   "short": true,
+   "topic": "ai",
+   "summary": "Drop ink into water and it spreads into a cloud. You can't un-mix it, but an AI can, and that's how every AI image gets made. 🎨"
+  },
+  {
+   "id": "_n3q5snuLC0",
+   "title": "How Developers Catch Bugs Before You Do | Arrange, Act, Assert: Unit Testing in 2 Minutes",
+   "date": "2026-11-02",
+   "duration": 128,
+   "short": true,
+   "topic": "ai",
+   "summary": "Every app is built from thousands of tiny pieces of code. Change one, and something else can quietly break. So who checks them all? 🧪"
+  },
+  {
+   "id": "yO4IpvofSVA",
+   "title": "Why Perfect AI Models Fail: Overfitting vs. Underfitting Explained Simply",
+   "date": "2026-11-02",
+   "duration": 622,
+   "short": false,
+   "topic": "ai",
+   "summary": "A model scores almost perfectly in training, then fails on real customers. Nothing crashed, and there's no bug. So what went wrong? We follow one delivery-time model from a too-simple line to a too-clever memorizer, and find the sweet…"
+  },
+  {
+   "id": "OLAZEiwc7eY",
+   "title": "Your Phone Dies. Is Your Crypto Gone? | 12 Words That Control All Your Crypto | Seed Phrase",
+   "date": "2026-11-01",
+   "duration": 125,
+   "short": true,
+   "topic": "web3",
+   "summary": "Your phone dies and your wallet app is gone. Is your crypto gone too? Not if you wrote down twelve words. 🔑"
+  },
+  {
+   "id": "dcKjXW3A4Jc",
+   "title": "Perfect on Old Data, Way Off on New: Bias vs. Variance | Bias–Variance Tradeoff",
+   "date": "2026-10-30",
+   "duration": 108,
+   "short": true,
+   "topic": "ai",
+   "summary": "Why can't you just make an AI model smarter by making it bigger and more complex? Because of the bias–variance tradeoff, the balancing act behind every machine learning model. 🎯⚖️"
+  },
+  {
+   "id": "vsQ5_1qqY7A",
+   "title": "Crypto Wallets & Seed Phrases Explained Simply",
+   "date": "2026-10-30",
+   "duration": 539,
+   "short": false,
+   "topic": "web3",
+   "summary": "Your crypto wallet holds zero crypto. Not one coin. So what's actually inside it, and why can twelve simple words be worth everything you own? We follow one freelancer's $500 from an exchange into his own wallet to find out."
+  },
+  {
+   "id": "35F9j7KuJBA",
+   "title": "The 2×2 Table Every Data Scientist Checks First | Confusion Matrix",
+   "date": "2026-10-28",
+   "duration": 129,
+   "short": true,
+   "topic": "ai",
+   "summary": "Your spam filter is 85% accurate. But is it missing spam, or blocking real emails? 🎯"
+  },
+  {
+   "id": "8Wo44lHD6Zw",
+   "title": "100% Recall and Still a Terrible Filter? | What Did Your Model Miss? | Recall",
+   "date": "2026-10-28",
+   "duration": 134,
+   "short": true,
+   "topic": "ai",
+   "summary": "Your spam filter caught 40 spam emails. But how many did it miss? 🕵️"
+  },
+  {
+   "id": "SLpJVvwDsX0",
+   "title": "Your Spam Filter Flagged 45 Emails. How Many Were Spam? | 100% Precision and Still a Bad Filter?",
+   "date": "2026-10-25",
+   "duration": 133,
+   "short": true,
+   "topic": "ai",
+   "summary": "Your spam filter just moved 45 emails to junk. How many of them were really spam? 🎯"
+  },
+  {
+   "id": "m1_gWOlfqYs",
+   "title": "What Keeps a Stablecoin at $1? Stablecoins Explained",
+   "date": "2026-10-25",
+   "duration": 472,
+   "short": false,
+   "topic": "web3",
+   "summary": "300 billion dollars now live on blockchains as digital dollars. But what actually keeps each one worth exactly $1? We follow one freelancer's $500 payment from mint to cash-out to find out."
+  },
+  {
+   "id": "qjH414kFYS0",
+   "title": "Who Actually Runs a Blockchain? Nodes Explained",
+   "date": "2026-10-22",
+   "duration": 531,
+   "short": false,
+   "topic": "web3",
+   "summary": "Think about your bank. It has a headquarters, a server room, and an admin who can freeze your account. Bitcoin and Ethereum have none of that. So who checks your payment?"
+  },
+  {
+   "id": "tVgFy9OG9aE",
+   "title": "Is 99% Accuracy Good? The Hidden Trap | This AI Is 99% Accurate and Catches Zero Fraud",
+   "date": "2026-10-21",
+   "duration": 127,
+   "short": true,
+   "topic": "ai",
+   "summary": "A fraud detector scores 99% accuracy, and it has never caught a single fraud. How? 🎯"
+  },
+  {
+   "id": "fyOVvOGJ05Q",
+   "title": "Why 99% Accuracy Can Be a Useless Model",
+   "date": "2026-10-19",
+   "duration": 579,
+   "short": false,
+   "topic": "ai",
+   "summary": "This fraud detector is 99% accurate. It has never caught a single fraud. Here's how data scientists really grade a machine learning model, and which number to trust."
+  },
+  {
+   "id": "-HkFdBWGqNU",
+   "title": "How Your Phone Verifies Bitcoin Without downloading the whole bitcoin Blockchain",
+   "date": "2026-10-16",
+   "duration": 291,
+   "short": false,
+   "topic": "web3",
+   "summary": "There are about 4,000 payments in a single Bitcoin block. Is yours really in there? You can prove it by checking just 12 hashes, thanks to a 1979 idea called the Merkle tree."
+  },
+  {
+   "id": "TTdgOBdjqbY",
+   "title": "The Tiny Switch That Makes AI Deep | Activation Function",
+   "date": "2026-10-14",
+   "duration": 108,
+   "short": true,
+   "topic": "ai",
+   "summary": "Here's something wild: take a neural network with 100 layers, remove one tiny function from every neuron, and it gets no smarter than a single layer. That function is the activation function. 🧠⚡"
+  },
+  {
+   "id": "sXNALCpbax4",
+   "title": "How AI Learns: Walking Downhill, Blindfolded | Gradient Descent",
+   "date": "2026-10-12",
+   "duration": 110,
+   "short": true,
+   "topic": "ai",
+   "summary": "Every AI model starts out terrible. Its first guesses are basically random. So how does it get better? It walks downhill, blindfolded, one small step at a time. That's gradient descent. ⛰️"
+  },
+  {
+   "id": "puc8WgTY95Y",
+   "title": "404 Not Found? Find Files by Fingerprint, Not Address | IPFS",
+   "date": "2026-10-12",
+   "duration": 121,
+   "short": true,
+   "topic": "ai",
+   "summary": "You click a link and get \"404 Not Found\". The file lived on one server, at one address, and that server is gone. IPFS, the InterPlanetary File System, finds files a different way: by what they are, not where they live. 🔗🌐"
+  },
+  {
+   "id": "g6cEWjomDcI",
+   "title": "The Computer No One Owns (You've Probably Used It) | The EVM",
+   "date": "2026-10-09",
+   "duration": 109,
+   "short": true,
+   "topic": "ai",
+   "summary": "There's a computer no one owns. It never shuts down, it runs on thousands of machines at once, and if you've ever swapped a token on a DeFi app, you've already used it. It's the EVM: the Ethereum Virtual Machine. 🌍⚙️"
+  },
+  {
+   "id": "LBeVdlwzXQk",
+   "title": "How 12 Hashes Prove Your Bitcoin Payment | Merkle Tree",
+   "date": "2026-10-07",
+   "duration": 103,
+   "short": true,
+   "topic": "web3",
+   "summary": "Is your payment really inside that Bitcoin block? There are 4,000+ transactions in it, and you can prove yours is there by checking only about 12 hashes. The trick is a Merkle Tree. 🌳"
+  },
+  {
+   "id": "PgZ5K0AA3G0",
+   "title": "Crypto Mining Explained: Why Bitcoin Needs a Race",
+   "date": "2026-10-06",
+   "duration": 300,
+   "short": false,
+   "topic": "web3",
+   "summary": "Warehouses full of machines make about a billion trillion guesses every second, just to keep Bitcoin running. Why? Crypto mining isn't digging. It's a race, and here's exactly how it works."
+  },
+  {
+   "id": "XJh9hgpOk3c",
+   "title": "Why Do Warehouses Full of Computers Run Bitcoin? | Crypto Mining Isn't Digging ⛏️.",
+   "date": "2026-10-06",
+   "duration": 99,
+   "short": true,
+   "topic": "web3",
+   "summary": "Why do people fill entire warehouses with computers just to keep Bitcoin running? ⛏️ That's crypto mining, and it's less \"digging\" and more \"racing.\""
+  },
+  {
+   "id": "8p7KoSTgGBk",
+   "title": "What is Blockchain? Explained Simply in Urdu",
+   "date": "2026-10-05",
+   "duration": 375,
+   "short": false,
+   "topic": "web3",
+   "summary": "🇬🇧 English version (new, full explainer) ➡️"
+  },
+  {
+   "id": "s4jsWKabx-o",
+   "title": "How AI Learns From Hospitals Without Seeing Your Data | How Federated Learning Protects Privacy",
+   "date": "2026-10-05",
+   "duration": 75,
+   "short": true,
+   "topic": "ai",
+   "summary": "Training AI usually means pouring everyone's data into one massive central server. What if it didn't have to? 🔒🏥 That's federated learning: the model goes to the data, not the other way round."
+  },
+  {
+   "id": "JS7D-KZ0pC4",
+   "title": "Federated Learning & Web3?",
+   "date": "2026-10-05",
+   "duration": 405,
+   "short": false,
+   "topic": "ai",
+   "summary": "Can AI learn from your data without ever seeing it?"
+  },
+  {
+   "id": "SQYiT5VVNjg",
+   "title": "Why AI Models Rot and How MLOps Fixes It | What is MLOps?",
+   "date": "2026-10-04",
+   "duration": 82,
+   "short": true,
+   "topic": "ai",
+   "summary": "Your AI model was perfect on launch day. A year later, it's quietly failing. 🍎🤖 The model stays frozen, but the world keeps changing. That's called data drift."
+  },
+  {
+   "id": "cLOmYZQj5e8",
+   "title": "What is MLOps?",
+   "date": "2026-10-04",
+   "duration": 327,
+   "short": false,
+   "topic": "ai",
+   "summary": "مصنوعی ذہانت کا ماڈل بنانا آسان ہے ، اسے حقیقی دنیا میں چلانا مشکل ہے۔ اس ویڈیو میں آسان اردو میں سیکھیں کہ MLOps کیا ہے، اور یہ AI ماڈلز کو تجربے سے پروڈکشن تک کیسے لے جاتا ہے اور انہیں صحت مند رکھتا ہے۔"
+  },
+  {
+   "id": "4ImCdfof2oY",
+   "title": "Own a Slice of a Solar Farm? RWAs + Decentralized AI-world-assets",
+   "date": "2026-10-04",
+   "duration": 113,
+   "short": true,
+   "topic": "web3",
+   "summary": "Could $10 buy you a piece of a skyscraper, a gold bar or a solar farm? 🏢☀️ That's the promise when real-world assets (RWAs) meet blockchain and decentralized AI."
+  },
+  {
+   "id": "Cf16hvU9eAo",
+   "title": "What is DeFi? Banking Without Banks, Explained Simply",
+   "date": "2026-10-04",
+   "duration": 639,
+   "short": false,
+   "topic": "web3",
+   "summary": "What if a bank were just open code that anyone could use, any time, with no loan officer? That's DeFi, and in this video we follow one person as she swaps, earns and borrows without a bank."
+  },
+  {
+   "id": "eiY9wAaO_CM",
+   "title": "Smart Contracts Explained Simply",
+   "date": "2026-10-03",
+   "duration": 497,
+   "short": false,
+   "topic": "web3",
+   "summary": "What are smart contracts, really? No lawyers. No middlemen. No waiting. Just code that keeps its promise."
+  },
+  {
+   "id": "YcE1jRjcwG0",
+   "title": "How Modern Apps Stay Online 24/7: Understanding DevOps & Automation",
+   "date": "2026-09-30",
+   "duration": 357,
+   "short": false,
+   "topic": "tech",
+   "summary": "Ever wonder how platforms like Netflix, banking apps, and modern cloud services continuously update without ever going offline? In this comprehensive explainer video, we break down DevOps—the engineering culture and operational model…"
+  },
+  {
+   "id": "LfSXc0zjGaE",
+   "title": "How DevOps Keeps Apps Online | What is DevOps?",
+   "date": "2026-09-30",
+   "duration": 75,
+   "short": true,
+   "topic": "tech",
+   "summary": "Ever wonder how apps like Netflix or online banking services stay online while continuously updating? This quick video breaks down DevOps—the seamless integration of Development (Dev) and Operations (Ops) into a single collaborative team"
+  },
+  {
+   "id": "nfN4tLAAdYE",
+   "title": "What is Data Science?",
+   "date": "2026-09-30",
+   "duration": 434,
+   "short": false,
+   "topic": "ai",
+   "summary": "📊 What is Data Science? / ڈیٹا سائنس کیا ہے؟ Every app you use, from Netflix recommendations to fraud alerts on your bank card, runs on it. Data science = turning raw data into decisions. It sits where three skills meet: ➗ Math &…"
+  },
+  {
+   "id": "2e8o7NAh4Hk",
+   "title": "How Data Science Actually Works | AIchainVerse",
+   "date": "2026-09-30",
+   "duration": 68,
+   "short": true,
+   "topic": "ai",
+   "summary": "🚀 What is Data Science? (Explained in 60 Seconds)"
+  },
+  {
+   "id": "PnnB7axS-Ys",
+   "title": "What is Web3?",
+   "date": "2026-09-28",
+   "duration": 390,
+   "short": false,
+   "topic": "web3",
+   "summary": "What actually is Web3, and why is everyone talking about it? In this video, we break down the evolution of the internet—from Web 1.0 to Web 3.0—without all the overwhelming jargon."
+  },
+  {
+   "id": "Vh29kvEYyHo",
+   "title": "How Web3 Rewires Internet Ownership",
+   "date": "2026-09-28",
+   "duration": 79,
+   "short": true,
+   "topic": "web3",
+   "summary": "🌐 What is Web3? The internet has had 3 big chapters: 📄 Web1: Read. You browsed static pages. 💬 Web2: Read + Write. You post, share, and stream, but platforms own your data and your audience. 🔑 Web3: Read + Write + OWN. You hold your…"
+  },
+  {
+   "id": "qNMsx_B8oww",
+   "title": "Demystifying AI Universe",
+   "date": "2026-09-28",
+   "duration": 422,
+   "short": false,
+   "topic": "ai",
+   "summary": "What is AI, really? Everyone is talking about artificial intelligence, but understanding how it all fits together can feel overwhelming. In this video, we demystify the AI Universe layer by layer using a simple \"Russian doll\" framework…"
+  },
+  {
+   "id": "skQH0QHF7ec",
+   "title": "How the AI Universe Actually Works | AIchainVerse",
+   "date": "2026-09-28",
+   "duration": 81,
+   "short": true,
+   "topic": "ai",
+   "summary": "🤖 What is AI, really? Everyone's talking about it. Here's the simple version 👇 🧠 Artificial Intelligence: machines doing things that normally need human intelligence 📈 Machine Learning: AI that learns from data instead of fixed rules 🕸️…"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Everything the 3D museum shows, built by Jekyll from the site itself, so a new
+  English post or video appears in the museum on the next deploy with no extra step.
+  Video IDs come from the YouTube embeds in each post: an ID that is also linked as
+  youtube.com/shorts/<id> is a Short, the rest are full videos. A post with no embed
+  falls back to its last youtube.com/watch link (the "watch the full video" line).
+  `museum_hall: ai` or `web3` in a post's front matter overrides the tag-based hall.
+{%- endcomment -%}
+{%- assign posts = site.posts | where: "lang", "en" -%}
+{%- assign videos = site.videos | where: "lang", "en" | sort: "date" | reverse -%}
+{
+  "site": {
+    "title": {{ site.title | jsonify }},
+    "tagline": {{ site.tagline | jsonify }},
+    "description": {{ site.description | normalize_whitespace | jsonify }},
+    "author": {{ site.author.name | jsonify }},
+    "logo": {{ "/assets/img/branding/profile.jpg" | relative_url | jsonify }},
+    "banner": {{ "/assets/img/branding/banner.jpg" | relative_url | jsonify }},
+    "links": {
+      "youtube": {{ site.links.youtube | jsonify }},
+      "subscribe": {{ site.links.subscribe | jsonify }},
+      "tiktok": {{ site.links.tiktok | jsonify }},
+      "facebook": {{ site.links.facebook | jsonify }},
+      "github": {{ site.links.github | jsonify }},
+      "home": {{ "/" | relative_url | jsonify }},
+      "blog": {{ "/blog/" | relative_url | jsonify }},
+      "learn": {{ "/learn/" | relative_url | jsonify }},
+      "jobs": {{ "/jobs/" | relative_url | jsonify }},
+      "about": {{ "/about/" | relative_url | jsonify }}
+    }
+  },
+  "stories": [
+    {%- for post in posts %}
+    {%- assign embeds = post.content | split: "youtube-nocookie.com/embed/" -%}
+    {%- assign shortlinks = post.content | split: "youtube.com/shorts/" -%}
+    {%- assign watchlinks = post.content | split: "youtube.com/watch?v=" -%}
+    {
+      "id": {{ post.slug | jsonify }},
+      "kind": "article",
+      "title": {{ post.title | jsonify }},
+      "description": {{ post.description | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "image": {{ post.image | relative_url | jsonify }},
+      "imageAlt": {{ post.image_alt | jsonify }},
+      "tags": {{ post.tags | jsonify }},
+      "hall": {{ post.museum_hall | jsonify }},
+      "embeds": [{% for part in embeds offset: 1 %}{% assign id = part | split: '"' | first | split: "?" | first %}{{ id | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      "shortLinks": [{% for part in shortlinks offset: 1 %}{% assign id = part | split: '"' | first | split: "?" | first %}{{ id | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      "watchLinks": [{% for part in watchlinks offset: 1 %}{% assign id = part | split: '"' | first | split: "&" | first %}{{ id | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+      "shorts": [{% for s in post.shorts %}{ "id": {{ s.youtube_id | jsonify }}, "title": {{ s.title | jsonify }}, "image": {{ s.image | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}]
+    }{% unless forloop.last and videos.size == 0 %},{% endunless %}
+    {%- endfor %}
+    {%- for v in videos %}
+    {
+      "id": {{ v.slug | jsonify }},
+      "kind": "video",
+      "title": {{ v.title | jsonify }},
+      "description": {{ v.description | jsonify }},
+      "date": {{ v.date | date: "%Y-%m-%d" | jsonify }},
+      "url": {{ v.url | relative_url | jsonify }},
+      "image": {{ v.image | relative_url | jsonify }},
+      "tags": {{ v.tags | jsonify }},
+      "hall": {{ v.museum_hall | jsonify }},
+      "embeds": [{{ v.youtube_id | jsonify }}],
+      "shortLinks": [],
+      "watchLinks": [],
+      "shorts": []
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

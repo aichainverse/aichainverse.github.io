@@ -150,3 +150,26 @@ Data files (`_data/<lang>/*.yml`, plus the shared `_data/jobs.yml`) each start w
 - `shorts.yml`: `platform` (`tiktok` or `youtube`), `url`, `title`, optional `date`.
 - `jobs.yml`: `title`, `company`, `url`, optional `location`, `remote`, `posted`, `expires`, `tags`. A job is hidden once `expires` passes.
 
+## 3D museum (`/museum/`)
+
+A walk-through 3D museum of the channel, linked from the home page hero. It is plain HTML and ES modules in `museum/` with three.js 0.170 from jsDelivr and no build step. Videos play in the panel with YouTube's privacy-enhanced embed, never autoplaying, so each play counts as a view on YouTube.
+
+| Key | Room | What's there | Source |
+|---|---|---|---|
+| 1 | Lobby | Banner, newest article's video, logo, numbers | |
+| 2 | AI & Data Science Hall | Each AI post: cover screen, caption, its Shorts; next-word model | `_posts/en/` |
+| 3 | Web3 & Blockchain Hall | Each Web3 post the same way; Bitcoin payment model | `_posts/en/` |
+| 4 | Explainer Library | Every public long explainer (AI west, Web3 east, tech north) | `museum/data/youtube.json` |
+| 5 | Shorts Gallery | Every public Short, same walls | `museum/data/youtube.json` |
+| 6 | The Channel | Links to YouTube, TikTok, Facebook, blog, learn, jobs | `_config.yml` `links` |
+
+- **Posts** come from `museum/data/museum.json`, a Liquid file Jekyll fills from `site.posts` and `site.videos` on every build, so a new English post appears with no extra step. Its hall comes from its tags; `museum_hall: ai` or `web3` in the front matter overrides that. The main video is the post's first YouTube embed that isn't also linked as a Short; Shorts come from the `shorts:` front matter.
+- **Explainers and Shorts** come from `museum/data/youtube.json`, a snapshot of the public channel. Refresh it after uploads, check the printed counts and commit it:
+
+  ```bash
+  python3 scripts/build_museum_youtube.py
+  ```
+
+  It reads the finance-growth dashboard's YouTube cache and the aichainverse content map (to link each Short to its explainer). Only public, already-published videos are written. Topic rules are the `TOPICS` list at the top of the script.
+- `?list` shows everything as a plain searchable list (also what browsers without WebGL get), `?open=<id>` opens one exhibit (a post slug, `yt-<videoId>`, `demo-btc`, `demo-next-word`), and `#ai`, `#web3`, `#library`, `#shorts`, `#channel` start in that room.
+- Code map (`museum/js/`): `main.js` boot, HUD and loop · `world.js` rooms sized to the content, doors, walkable area · `exhibits.js` hangs everything · `art.js` canvas painters · `panels.js` panel, player and catalogue · `controls.js`, `nav.js` walking and click-to-walk · `demo-kit.js`, `demos/*` the two models.

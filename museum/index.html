@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AIChainVerse Museum · AI & Web3 explainers in 3D</title>
+  <meta name="description" content="Walk through AIChainVerse's AI and Web3 explainers as a 3D museum: every article, explainer video and Short, playable right on the walls." />
+  <meta property="og:title" content="AIChainVerse Museum" />
+  <meta property="og:description" content="AI and Web3 explainers as a walk-through 3D museum. Click any screen to watch." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aichainverse.github.io/museum/" />
+  <meta property="og:image" content="https://aichainverse.github.io/assets/img/branding/banner.jpg" />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+  <link rel="stylesheet" href="css/museum.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+
+  <header id="hud">
+    <a class="brand" href="/" title="Back to the website">
+      <strong>AIChain<b>Verse</b></strong><span>Museum</span>
+    </a>
+    <p id="room-name" aria-live="polite">Lobby</p>
+    <nav id="rooms" aria-label="Rooms"></nav>
+    <div class="tools">
+      <button id="btn-catalogue" title="Catalogue (C)">Catalogue</button>
+      <button id="btn-help" title="Help (H)">Help</button>
+      <a class="btn-link" href="/" title="The main website">Website ↗</a>
+    </div>
+  </header>
+
+  <button id="quality" title="Switch graphics quality (reloads)">Graphics</button>
+  <div id="tooltip" hidden></div>
+  <div id="prompt" hidden></div>
+  <div id="joystick" aria-hidden="true"><span></span></div>
+
+  <aside id="panel" hidden aria-label="About this exhibit">
+    <button class="close" aria-label="Close">×</button>
+    <div class="panel-body"></div>
+  </aside>
+
+  <section id="catalogue" class="overlay" hidden aria-label="Catalogue">
+    <div class="sheet">
+      <button class="close" aria-label="Close">×</button>
+      <div class="cat-body"></div>
+      <p class="fineprint"><a href="/">Website</a> · <a href="/blog/">Blog</a> · <a href="https://www.youtube.com/@AIchainVerse" target="_blank" rel="noopener">YouTube</a></p>
+    </div>
+  </section>
+
+  <section id="help" class="overlay" hidden aria-label="How to visit">
+    <div class="sheet small">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Welcome to the AIChainVerse Museum</h2>
+      <p>Walk through the halls of AI and Web3 explainers. Every screen plays its video right here.</p>
+      <ul class="keys">
+        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows · walk (<kbd>Shift</kbd> to hurry)</li>
+        <li>Drag · look around &nbsp;·&nbsp; Scroll · step</li>
+        <li>Click the floor · walk there</li>
+        <li>Click a screen, or look at it and press <kbd>Enter</kbd> · watch it</li>
+        <li><kbd>1</kbd>–<kbd>6</kbd> · jump to a room &nbsp;·&nbsp; <kbd>C</kbd> catalogue &nbsp;·&nbsp; <kbd>Esc</kbd> close</li>
+        <li class="touch-only">On a phone: the joystick walks, a finger drag looks</li>
+      </ul>
+      <p class="meta">The two animated models show simplified ideas from the explainers, with made-up numbers.</p>
+      <button class="btn primary close-help" onclick="this.closest('.overlay').querySelector('.close').click()">Start exploring</button>
+    </div>
+  </section>
+
+  <div id="loader">
+    <div class="inner">
+      <p class="kicker">AIChainVerse</p>
+      <h1>The Museum</h1>
+      <div class="bar"><span></span></div>
+      <p class="msg">Loading…</p>
+      <p class="fineprint"><a href="?list">Prefer a plain list?</a> · <a href="/">Website</a></p>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">The 3D museum needs JavaScript. See the <a href="/blog/">blog</a> or the <a href="https://www.youtube.com/@AIchainVerse">YouTube channel</a>.</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
