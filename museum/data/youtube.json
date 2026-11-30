@@ -1,6 +1,104 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "videos": [
+  {
+   "id": "kzErwqihKY4",
+   "title": "How Starlink Works — And Why Pakistan Still Can’t Use It",
+   "date": "2026-11-30",
+   "duration": 995,
+   "short": false,
+   "topic": "tech",
+   "summary": "11,000 satellites, a dish with no motors, and lasers between satellites in space. Here's how Starlink actually gets internet to a mountain valley, and why it still isn't on sale in Pakistan."
+  },
+  {
+   "id": "QUUhKWru_18",
+   "title": "The $4.8B Megaspeed Investigation: AI Paper Trail",
+   "date": "2026-11-30",
+   "duration": 78,
+   "short": true,
+   "topic": "tech",
+   "summary": "Route 3 is about alleged front companies. A $4.8 billion paper trail showed servers allegedly ordered by obscure intermediaries and shipped to high-density data centers. While Megaspeed denies all wrongdoing and claims full compliance,…",
+   "parent": "cE2Av36mZMs"
+  },
+  {
+   "id": "NUkPh-69hfo",
+   "title": "Bitcoin's Quantum Upgrade & Satoshi's Coins",
+   "date": "2026-11-30",
+   "duration": 49,
+   "short": true,
+   "topic": "web3",
+   "summary": "Upgrading a blockchain for post-quantum security means every wallet has to move coins to a new address type—and the network has to agree. Bitcoin draft BIP-360 hides public keys better, while BIP-361 tackles migration and retiring old…",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "Y_BnGy8lrf4",
+   "title": "BlackRock Is Already Tokenizing. Here's How Big It Is",
+   "date": "2026-11-30",
+   "duration": 55,
+   "short": true,
+   "topic": "web3",
+   "summary": "BlackRock launched its tokenized fund BUIDL in March 2024, and it held close to $3 billion by mid 2026. Franklin Templeton has kept its fund's shares on a public blockchain since 2021. Tokenized Treasuries passed $15 billion in May…",
+   "parent": "93OGBwzR0Yc"
+  },
+  {
+   "id": "1mV8lH_9_3A",
+   "title": "How DeepSeek R1 Learned Reasoning With Zero Human Graders",
+   "date": "2026-11-30",
+   "duration": 46,
+   "short": true,
+   "topic": "tech",
+   "summary": "Normally you teach reasoning with thousands of human-written examples. DeepSeek R1-Zero used pure reinforcement learning (GRPO): generation groups competed against their own average, with rewards given only for correct answers in…",
+   "parent": "yhPJJROgRuM"
+  },
+  {
+   "id": "Lf6MVya4b-o",
+   "title": "Will OpenAI really take 40% of the world's RAM?",
+   "date": "2026-11-30",
+   "duration": 64,
+   "short": true,
+   "topic": "tech",
+   "summary": "On 1 October 2025, OpenAI signed letters of intent with Samsung and SK Hynix for up to 900,000 DRAM wafers a month by 2029 for Stargate. Samsung makes about 650,000 a month and SK Hynix about 500,000, so analysts put that at roughly 40%…",
+   "parent": "U0R1e1kCCnE"
+  },
+  {
+   "id": "Lk1bg54Dk3Y",
+   "title": "OpenAI Just Gave ChatGPT Your Credit Card",
+   "date": "2026-11-29",
+   "duration": 62,
+   "short": true,
+   "topic": "ai",
+   "summary": "OpenAI just launched ChatGPT Wallet with Visa, Mastercard, and Chase, allowing autonomous AI agents to buy products on the web. Here is the engineering behind how card tokenization and biometric guardrails keep your card safe."
+  },
+  {
+   "id": "cs8DUgWZjp0",
+   "title": "The Hidden Costs of AI Agents: 15x Tokens & Errors",
+   "date": "2026-11-29",
+   "duration": 51,
+   "short": true,
+   "topic": "ai",
+   "summary": "What nobody tells you about AI teams: errors compound and spread. One agent's mistake becomes another agent's truth. And Anthropic reported that multi-agent research burns roughly 15 times more tokens than a standard chat. Worth it for…",
+   "parent": "YVEWSsW91Mk"
+  },
+  {
+   "id": "tLoOScODuqQ",
+   "title": "AI Is Helping Build Quantum Computers",
+   "date": "2026-11-29",
+   "duration": 47,
+   "short": true,
+   "topic": "web3",
+   "summary": "Everyone asks if quantum will speed up AI, yet the real breakthrough flows the other way. Quantum error correction needs fast decoders: Google DeepMind's AlphaQubit transformer beat conventional decoders on hardware data, Nvidia and…",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "I86WONuxcMY",
+   "title": "Stock Tokens Trade All Weekend. Here's the Catch",
+   "date": "2026-11-29",
+   "duration": 50,
+   "short": true,
+   "topic": "web3",
+   "summary": "Blockchains never close, so a stock token settles in seconds even on a Saturday. But the real Apple market is shut, so the weekend price is token traders guessing where Apple opens on Monday. Big news can make it drift, then jump.",
+   "parent": "93OGBwzR0Yc"
+  },
   {
    "id": "u9VszsSJ9QY",
    "title": "Was DeepSeek Really Made for $6 Million? The Real Truth",
