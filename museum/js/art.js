@@ -328,6 +328,12 @@ export function paintTile(v, pic) {
     network(ctx, v.id, 10, 10, W - 20, IH - 20, acc);
   }
   playBadge(ctx, W / 2, IH / 2, vertical ? 30 : 34);
+  if (v.lang === 'ur') {  // from the AIChainVerse Urdu channel
+    ctx.font = `800 18px ${SANS}`;
+    const t = 'URDU', tw = ctx.measureText(t).width + 18;
+    ctx.fillStyle = PALETTE.amber; roundRect(ctx, 10, 10, tw, 28, 14); ctx.fill();
+    ctx.fillStyle = '#0b1026'; ctx.fillText(t, 19, 30);
+  }
   if (!vertical && v.duration) {
     ctx.font = `700 20px ${SANS}`;
     const t = fmtDur(v.duration), tw = ctx.measureText(t).width + 16;

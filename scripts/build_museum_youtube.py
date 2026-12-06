@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Write museum/data/youtube.json: every public AIChainVerse explainer and Short, for
-the museum's Explainer Library and Shorts Gallery.
+"""Write museum/data/youtube.json: every public AIChainVerse explainer and Short, from the
+English and the Urdu channel, for the museum's Explainer Library and Shorts Gallery.
 
 Reads the YouTube cache of the finance-growth dashboard (table YoutubeVideo, refreshed
 by its youtubeSync) and, when present, the content map from the aichainverse repo to
@@ -89,6 +89,26 @@ def main():
             item["parent"] = by_content[f"y{m.group(1)}"]
         videos.append(item)
 
+    # The AIChainVerse Urdu channel: the dashboard caches it in UsageSnapshot("yt-urdu-stats")
+    # (refreshed from its YouTube page). Same rules: public and published by now.
+    snap = db.execute("select data from UsageSnapshot where key = 'yt-urdu-stats'").fetchone()
+    for u in (json.loads(snap[0])["videos"] if snap else []):
+        published = time.mktime(time.strptime(u["publishedAt"][:19], "%Y-%m-%dT%H:%M:%S")) - time.timezone
+        if u.get("privacy") != "public" or published * 1000 > now_ms:
+            continue
+        dur = u.get("durationS")
+        videos.append({
+            "id": u["videoId"],
+            "title": clean_title(u["title"], True),
+            "date": time.strftime("%Y-%m-%d", time.localtime(published)),
+            "duration": dur,
+            "short": bool(dur and dur <= 180),
+            "topic": topic(u["title"]),
+            "summary": "",
+            "lang": "ur",
+        })
+    videos.sort(key=lambda v: v["date"], reverse=True)
+
     # A Short cut from an explainer sits with that explainer's topic.
     topic_of = {v["id"]: v["topic"] for v in videos if not v["short"]}
     for v in videos:
@@ -102,6 +122,7 @@ def main():
     count = lambda vs, t: sum(v["topic"] == t for v in vs)
     print(f"{OUT.relative_to(ROOT)}: {len(longs)} explainers, {len(shorts)} Shorts "
           f"({sum('parent' in v for v in shorts)} linked to their explainer)")
+    print(f"  Urdu channel: {sum(v.get('lang') == 'ur' for v in longs)} explainers, {sum(v.get('lang') == 'ur' for v in shorts)} Shorts")
     for t in ("ai", "web3", "tech"):
         print(f"  {t:5} explainers {count(longs, t):3}  Shorts {count(shorts, t):3}")
 

@@ -1,6 +1,371 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-06",
  "videos": [
+  {
+   "id": "Fv-qbE0tLgw",
+   "title": "AI Cut Human Time to Describe Space Images by 96%",
+   "date": "2026-12-06",
+   "duration": 67,
+   "short": true,
+   "topic": "ai",
+   "summary": "NASA's Chandra team used machine learning to draft alt text for 645 space images. The project cut human writing time by 96%, but experts still checked and edited the descriptions—this is not a claim of 96% accuracy."
+  },
+  {
+   "id": "9flTE9fSGF0",
+   "title": "xAI's Real Numbers in the SpaceX IPO",
+   "date": "2026-12-06",
+   "duration": 45,
+   "short": true,
+   "topic": "tech",
+   "summary": "SpaceX's $1.77 trillion NASDAQ IPO filing finally revealed xAI's financials: $3.2 billion in 2025 revenue against a $6.4 billion operating loss, 117 million monthly users, and $7.7 billion in Q1 2026 capex alone.",
+   "parent": "mpu3qj75gbM"
+  },
+  {
+   "id": "BZr7GMPyRNM",
+   "title": "Nvidia Explained: How a Gaming Chip Company Built AI",
+   "date": "2026-12-06",
+   "duration": 1344,
+   "short": false,
+   "topic": "tech",
+   "summary": "In 1993, three engineers met at a Denny's diner to build better graphics cards for PC video games. By November 2026, that company made $115.8 billion in a single quarter—and even its CEO's 11-day exit and return became a…"
+  },
+  {
+   "id": "x1u0-nHiJeM",
+   "title": "Is Blockchain Just a Fancy Database?",
+   "date": "2026-12-06",
+   "duration": 32,
+   "short": true,
+   "topic": "web3",
+   "summary": "A bank's database is fast, private and cheap, and an admin can fix a mistake with one command. A blockchain gives up speed and privacy to remove that admin. Use it only when the people sharing a record don't trust one keeper.",
+   "parent": "YM4FaOumLu8"
+  },
+  {
+   "id": "SdTh28UCwOE",
+   "title": "Did Anthropic Really Lose $104 Billion in 9 Months?",
+   "date": "2026-12-06",
+   "duration": 40,
+   "short": true,
+   "topic": "tech",
+   "summary": "Anthropic's S-1 filing shocked headlines with a reported $104 billion 9-month net loss. But actual operating losses were only about $1.26 billion. The massive gap was non-cash accounting charges on convertible SAFE notes that converted…",
+   "parent": "5nZX1nL6u5Q"
+  },
+  {
+   "id": "sKObzvqLcX8",
+   "title": "CNN in Urdu: اے آئی کے لیے آپ کی تصویر صرف تین ملین نمبرز ہے",
+   "date": "2026-12-06",
+   "duration": 41,
+   "short": true,
+   "topic": "ai",
+   "summary": "",
+   "lang": "ur"
+  },
+  {
+   "id": "iONVnvollKY",
+   "title": "The 5 Days That Nearly Broke OpenAI",
+   "date": "2026-12-05",
+   "duration": 47,
+   "short": true,
+   "topic": "tech",
+   "summary": "On Friday, 17 November 2023, OpenAI's nonprofit board fired Sam Altman, saying he had not been consistently candid. Microsoft offered to hire Altman and Greg Brockman, and over 700 of roughly 770 employees signed a letter threatening to…",
+   "parent": "7d-pspmoH2g"
+  },
+  {
+   "id": "7tENHJEx4Js",
+   "title": "Starlink Lasers Beam Data Faster Than Undersea Cable",
+   "date": "2026-12-05",
+   "duration": 35,
+   "short": true,
+   "topic": "tech",
+   "summary": "Newer Starlink satellites carry laser links — up to 200 gigabits per second each. Light in a vacuum beats fiber, so a space laser path can even outrun an undersea cable.",
+   "parent": "kzErwqihKY4"
+  },
+  {
+   "id": "fR-ZWiXWnaM",
+   "title": "From 11 Researchers to SpaceX's AI Lab",
+   "date": "2026-12-05",
+   "duration": 54,
+   "short": true,
+   "topic": "tech",
+   "summary": "In March 2023, Elon Musk started xAI with 11 researchers to catch OpenAI. Three and a half years later, it bought Twitter, merged with SpaceX in a $1.7 trillion IPO, and rented its supercomputer to a rival.",
+   "parent": "mpu3qj75gbM"
+  },
+  {
+   "id": "yu8cdkmVEnM",
+   "title": "3 Blockchain Myths People Still Believe",
+   "date": "2026-12-05",
+   "duration": 61,
+   "short": true,
+   "topic": "web3",
+   "summary": "Blockchain is not the same as Bitcoin. Blockchains are not anonymous, they're pseudonymous, and every transaction is public forever. And a blockchain only proves a record wasn't changed, not that it was true: garbage in, garbage out.",
+   "parent": "YM4FaOumLu8"
+  },
+  {
+   "id": "mAGpiqVj0GA",
+   "title": "Why The Pentagon Blacklisted Anthropic as a Supply Risk",
+   "date": "2026-12-05",
+   "duration": 45,
+   "short": true,
+   "topic": "tech",
+   "summary": "Anthropic deployed Claude inside classified military networks, but renewal talks collapsed over 2 red lines: no domestic mass surveillance and no fully autonomous lethal weapons. In response, the Pentagon labeled Anthropic a supply…",
+   "parent": "5nZX1nL6u5Q"
+  },
+  {
+   "id": "3E_oTXZAt0c",
+   "title": "کیا ماڈل بھی ضرورت سے زیادہ سوچ سکتا ہے؟ | Regularization Explained in Urdu",
+   "date": "2026-12-05",
+   "duration": 118,
+   "short": true,
+   "topic": "ai",
+   "summary": "",
+   "lang": "ur"
+  },
+  {
+   "id": "3jnDAQra8Wk",
+   "title": "What Are RWAs in Urdu? سولر فارم میں حصہ کیسے خریدا جا سکتا ہے؟",
+   "date": "2026-12-05",
+   "duration": 111,
+   "short": true,
+   "topic": "web3",
+   "summary": "",
+   "lang": "ur"
+  },
+  {
+   "id": "AeyPuqkY_kM",
+   "title": "Signal Blocks Siri & Gemini from Reading Your Chats",
+   "date": "2026-12-05",
+   "duration": 57,
+   "short": true,
+   "topic": "tech",
+   "summary": "",
+   "lang": "ur"
+  },
+  {
+   "id": "MBq9rxKFk1o",
+   "title": "How a 2015 Nonprofit Hit a $1.25T Valuation",
+   "date": "2026-12-04",
+   "duration": 61,
+   "short": true,
+   "topic": "tech",
+   "summary": "In December 2015, OpenAI launched as a nonprofit promising AI unconstrained by financial return. 11 years later, ChatGPT has about 1.2 billion weekly users, Bloomberg reported a $1.25 trillion valuation, and reports say quarterly losses…",
+   "parent": "7d-pspmoH2g"
+  },
+  {
+   "id": "svZL1hYxcmM",
+   "title": "Your Call Freezes Every Morning. Starlink Is Overhead",
+   "date": "2026-12-04",
+   "duration": 57,
+   "short": true,
+   "topic": "tech",
+   "summary": "Bilal's video call to London freezes every morning — until he types one word: Starlink. How does internet from space actually work, and why is it still not in Pakistan?",
+   "parent": "kzErwqihKY4"
+  },
+  {
+   "id": "A4uvQPXrXZ4",
+   "title": "Claude Code Tutorial for Beginners: 9 Real Uses",
+   "date": "2026-12-04",
+   "duration": 1532,
+   "short": false,
+   "topic": "tech",
+   "summary": "One sentence in a terminal, and an AI finds the bug, fixes it and proves it with a test. Then it builds a report, a website and a promo video. Claude Code explained and taught step by step, following one freelancer's day."
+  },
+  {
+   "id": "aHAXr7dXPCQ",
+   "title": "Tens vs 1,000+ Logical Qubits: The Quantum Gap",
+   "date": "2026-12-04",
+   "duration": 59,
+   "short": true,
+   "topic": "web3",
+   "summary": "Real qubits suffer from decoherence—heat, stray signals, and tiny vibrations knock them out of their state. In December 2024, Google's 105-qubit Willow chip went \"below threshold,\" halving error rates as its grid scaled from 3×3 to 5×5…",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "ajSQxtaUzd4",
+   "title": "Why Anthropic Rents xAI's Supercomputer",
+   "date": "2026-12-04",
+   "duration": 57,
+   "short": true,
+   "topic": "tech",
+   "summary": "In May 2026, Anthropic—the maker of Claude and a direct rival—agreed to rent all of xAI's Colossus 1 cluster. SpaceX's IPO filing valued the deal at $1.25 billion a month, turning xAI into both an AI lab and a compute landlord.",
+   "parent": "mpu3qj75gbM"
+  },
+  {
+   "id": "wS6tCydeBlk",
+   "title": "Why Nobody Can Quietly Edit an Old Blockchain Block",
+   "date": "2026-12-04",
+   "duration": 46,
+   "short": true,
+   "topic": "web3",
+   "summary": "Every block stores the fingerprint of the block before it, all the way back to the genesis block of 3 January 2009. Edit one old payment and every block after it stops matching, so a cheater would have to rebuild the whole chain and…",
+   "parent": "YM4FaOumLu8"
+  },
+  {
+   "id": "LoX_68rbv0Q",
+   "title": "How Claude Code & MCP Unlocked $2.5B in Revenue",
+   "date": "2026-12-04",
+   "duration": 55,
+   "short": true,
+   "topic": "tech",
+   "summary": "In November 2024, Anthropic released MCP (Model Context Protocol), the open USB-C style standard for connecting AI apps to databases and files. Then came Claude Code, an agent inside developer terminals that drove over $2.5 billion in…",
+   "parent": "5nZX1nL6u5Q"
+  },
+  {
+   "id": "k4NLU5EUlFI",
+   "title": "Gradient Descent in Urdu: ماڈل غلطیوں سے کیسے سیکھتا ہے؟",
+   "date": "2026-12-04",
+   "duration": 112,
+   "short": true,
+   "topic": "ai",
+   "summary": "",
+   "lang": "ur"
+  },
+  {
+   "id": "osXHESwr4Nw",
+   "title": "3 Biggest Myths About Sam Altman & the RAM Shortage",
+   "date": "2026-12-03",
+   "duration": 68,
+   "short": true,
+   "topic": "tech",
+   "summary": "Myth 1: OpenAI is buying the RAM out of your laptop. No: data centres buy server DDR5 and HBM, and they compete with laptops for fab wafers, not sticks. Myth 2: Altman said you shouldn't own RAM. His point was that a data-centre chip…",
+   "parent": "U0R1e1kCCnE"
+  },
+  {
+   "id": "FlHzNxmmW1g",
+   "title": "A Qubit Does Not Store Both Answers at Once",
+   "date": "2026-12-03",
+   "duration": 34,
+   "short": true,
+   "topic": "web3",
+   "summary": "Most videos say a qubit holds 0 and 1 at the same time—and stop there. A qubit sits in a superposition described by two amplitudes, but the moment you measure it, you get a single 0 or 1 at random. You never read out both answers.",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "x-UbUd55KBk",
+   "title": "Meta's Emissions Just Jumped 45%. Blame AI.",
+   "date": "2026-12-03",
+   "duration": 64,
+   "short": true,
+   "topic": "ai",
+   "summary": "Meta's 2026 sustainability report shows net emissions up about 45% in 2025, to nearly 12 million tonnes, driven by its AI data centre build-out, and Meta says it is re-evaluating its 2030 net-zero timeframe. Most of the jump comes from…"
+  },
+  {
+   "id": "WkvrGKPSkv0",
+   "title": "Tokenizing It Won't Make It Easy to Sell",
+   "date": "2026-12-03",
+   "duration": 28,
+   "short": true,
+   "topic": "web3",
+   "summary": "A token makes an asset easier to move, not easier to sell, because selling still needs a buyer. A token for a slice of a building can sit unsold for months. Even Galaxy's native shares started small: 21 investors in early September 2025.",
+   "parent": "93OGBwzR0Yc"
+  },
+  {
+   "id": "pNGJLWYmi5s",
+   "title": "How 1.5B Models Got DeepSeek R1's Brain (Distillation)",
+   "date": "2026-12-03",
+   "duration": 38,
+   "short": true,
+   "topic": "tech",
+   "summary": "Model distillation trains a small student model on a giant teacher model's outputs. DeepSeek fine-tuned open models from 1.5B to 70B parameters on R1's reasoning data, letting developers run high-level reasoning locally without sending…",
+   "parent": "yhPJJROgRuM"
+  },
+  {
+   "id": "9Ey2QcYfXDU",
+   "title": "Why 7 Researchers Left OpenAI to Build a $1.5T Giant",
+   "date": "2026-12-03",
+   "duration": 42,
+   "short": true,
+   "topic": "tech",
+   "summary": "In January 2021, 7 researchers walked out of OpenAI over safety concerns to build a new AI lab called Anthropic. Less than 6 years later, on 19 November 2026, Anthropic went public on NASDAQ under ANT, raising roughly $119.5 billion and…",
+   "parent": "5nZX1nL6u5Q"
+  },
+  {
+   "id": "mpu3qj75gbM",
+   "title": "xAI Explained: How Musk's Grok Lab Became SpaceX's AI",
+   "date": "2026-12-02",
+   "duration": 1143,
+   "short": false,
+   "topic": "tech",
+   "summary": "In 2023, Elon Musk started an AI lab with 11 researchers to take on OpenAI. By 2026 it had bought Twitter, been bought by SpaceX, and was renting its supercomputer to Anthropic."
+  },
+  {
+   "id": "RZ70hy9LFuY",
+   "title": "Could a Quantum Computer Mine Bitcoin?",
+   "date": "2026-12-02",
+   "duration": 42,
+   "short": true,
+   "topic": "web3",
+   "summary": "Could a quantum computer hijack Bitcoin mining? Grover's algorithm only gives a square-root speedup on hash searches, quantum operations are slow, error correction multiplies the cost, and Bitcoin's difficulty would simply adjust…",
+   "parent": "z5euYziJS0M"
+  },
+  {
+   "id": "esqNMLIOnX4",
+   "title": "This Token Can Refuse to Be Sent to You",
+   "date": "2026-12-02",
+   "duration": 49,
+   "short": true,
+   "topic": "web3",
+   "summary": "A tokenized share still comes with rules: who may buy it, in which countries, and what happens if a court orders a freeze. With standards like ERC-3643, those rules live inside the smart contract and are checked on every transfer.…",
+   "parent": "93OGBwzR0Yc"
+  },
+  {
+   "id": "nKOaStPAT4k",
+   "title": "3 Myths Everyone Gets Wrong About the AI Chip War",
+   "date": "2026-12-02",
+   "duration": 50,
+   "short": true,
+   "topic": "tech",
+   "summary": "Myth 1: DeepSeek proved export bans don't work. (False: algorithmic efficiency doesn't eliminate the compute frontier). Myth 2: Cloud rentals make bans pointless. (False: latency and network overhead limit 10,000-GPU cluster training).…",
+   "parent": "cE2Av36mZMs"
+  },
+  {
+   "id": "nlWPDo2T5H0",
+   "title": "The MoE Memory Trap: What Hardware You Actually Need",
+   "date": "2026-12-02",
+   "duration": 48,
+   "short": true,
+   "topic": "tech",
+   "summary": "For Mixture of Experts models, here is the catch: active parameters set your generation speed, but total parameters determine how much VRAM you need. Even if only 37B parameters fire, all 671B must fit into memory. Here is what runs on…",
+   "parent": "yhPJJROgRuM"
+  },
+  {
+   "id": "EdXqmeUqeYo",
+   "title": "Why Chipmakers Won't Build New RAM Factories",
+   "date": "2026-12-02",
+   "duration": 62,
+   "short": true,
+   "topic": "tech",
+   "summary": "A new memory fab takes 3 to 5 years and $15–20 billion, and memory is boom and bust: the big makers lost billions in 2022–23 after overbuilding. So they expand slowly, even with record profits. Micron's new Idaho megafab won't reach…",
+   "parent": "U0R1e1kCCnE"
+  },
+  {
+   "id": "eVVg--V4iSc",
+   "title": "Tokenization Explained With a Cloakroom Ticket",
+   "date": "2026-12-01",
+   "duration": 40,
+   "short": true,
+   "topic": "web3",
+   "summary": "Tokenization in one sentence: the ownership record of a real asset goes onto a blockchain as a token, while the asset stays in the real world. Like a cloakroom ticket, it's only worth something because someone trustworthy holds the jacket.",
+   "parent": "93OGBwzR0Yc"
+  },
+  {
+   "id": "TashfGlABfU",
+   "title": "How DeepSeek Squeezed AI Memory by 93% (MLA)",
+   "date": "2026-12-01",
+   "duration": 38,
+   "short": true,
+   "topic": "tech",
+   "summary": "In long AI conversations, memory is often the real bottleneck. Multi-Head Latent Attention (MLA) compresses the KV cache into a tiny summary card instead of storing full token photocopies, cutting memory traffic by 93.3% and speeding up…",
+   "parent": "yhPJJROgRuM"
+  },
+  {
+   "id": "XrZzYexwCk4",
+   "title": "Why Micron Is Leaving Consumer PC Memory for AI",
+   "date": "2026-12-01",
+   "duration": 65,
+   "short": true,
+   "topic": "tech",
+   "summary": "Every wafer moved to HBM takes about 3 times as much capacity out of ordinary RAM, and data-centre memory pays far better. In December 2025, Micron said it would exit its consumer Crucial Ballistix gaming RAM to focus on data-centre and…",
+   "parent": "U0R1e1kCCnE"
+  },
   {
    "id": "kzErwqihKY4",
    "title": "How Starlink Works — And Why Pakistan Still Can’t Use It",
@@ -52,7 +417,7 @@
   },
   {
    "id": "Lf6MVya4b-o",
-   "title": "Will OpenAI really take 40% of the world's RAM?",
+   "title": "Will OpenAI Really Take 40% of the World's RAM?",
    "date": "2026-11-30",
    "duration": 64,
    "short": true,
@@ -111,7 +476,7 @@
   },
   {
    "id": "-fyF2kKYNwU",
-   "title": "Why AI memory takes 3x more factory space than your RAM",
+   "title": "Why AI Memory (HBM) Eats 3x the Factory Space of RAM",
    "date": "2026-11-29",
    "duration": 54,
    "short": true,
@@ -170,7 +535,7 @@
   },
   {
    "id": "3GnpC_WUzSk",
-   "title": "Why your next PC RAM upgrade suddenly costs $400",
+   "title": "Why Your Next PC RAM Upgrade Suddenly Costs $400",
    "date": "2026-11-28",
    "duration": 47,
    "short": true,
@@ -190,7 +555,7 @@
   },
   {
    "id": "YM4FaOumLu8",
-   "title": "Blockchain Explained: How Strangers Share a Record No One Can Rewrite",
+   "title": "Blockchain Explained: A Record No One Can Rewrite",
    "date": "2026-11-27",
    "duration": 883,
    "short": false,
@@ -229,7 +594,7 @@
   },
   {
    "id": "FgHaTcYYINo",
-   "title": "Why the internet renamed Sam Altman to RAM Altman",
+   "title": "Why the Internet Renamed Sam Altman \"RAM Altman\"",
    "date": "2026-11-27",
    "duration": 57,
    "short": true,
@@ -268,7 +633,7 @@
   },
   {
    "id": "oa_XbWSUg2w",
-   "title": "How to find your thesis gap: The 3-step method",
+   "title": "Find Your Thesis Gap: The 3-Step Method",
    "date": "2026-11-26",
    "duration": 35,
    "short": true,
@@ -287,7 +652,7 @@
   },
   {
    "id": "cwx47GT0Ww4",
-   "title": "From university PhD papers to a funded protocol",
+   "title": "From PhD Papers to a Funded AI Protocol",
    "date": "2026-11-25",
    "duration": 41,
    "short": true,
@@ -297,7 +662,7 @@
   },
   {
    "id": "FjeXo_oWeB4",
-   "title": "Every researcher has a folder of rejections",
+   "title": "Every Researcher Has a Folder of Rejections",
    "date": "2026-11-25",
    "duration": 47,
    "short": true,
@@ -316,7 +681,7 @@
   },
   {
    "id": "zsuzw3KZJcw",
-   "title": "The 20/60 rule of writing: Draft is only 20%",
+   "title": "The 20/60 Writing Rule: Your Draft Is Only 20%",
    "date": "2026-11-24",
    "duration": 28,
    "short": true,
@@ -335,7 +700,7 @@
   },
   {
    "id": "DrjKFCBK0wM",
-   "title": "Reviewers are tired & unpaid: Make their job easy",
+   "title": "Peer Reviewers Are Tired and Unpaid. Make It Easy",
    "date": "2026-11-24",
    "duration": 43,
    "short": true,
@@ -354,7 +719,7 @@
   },
   {
    "id": "Ma9yZGozeko",
-   "title": "If it can't be proven wrong, it's not a hypothesis",
+   "title": "Can't Be Proven Wrong? Then It's Not a Hypothesis",
    "date": "2026-11-23",
    "duration": 47,
    "short": true,
@@ -373,7 +738,7 @@
   },
   {
    "id": "_jpM6irh7YA",
-   "title": "Why thesis assumptions fail in practice",
+   "title": "Why Your Thesis Assumptions Fail in Practice",
    "date": "2026-11-23",
    "duration": 53,
    "short": true,
@@ -383,7 +748,7 @@
   },
   {
    "id": "IBVnmQRlQFs",
-   "title": "Academic vs Industry: How to find thesis gaps",
+   "title": "Academic vs Industry: How to Find Your Thesis Gap",
    "date": "2026-11-22",
    "duration": 53,
    "short": true,
@@ -422,7 +787,7 @@
   },
   {
    "id": "ERkClYzIrdg",
-   "title": "Can't get better chips? Wire 8,192 chips together",
+   "title": "Can't Get Better Chips? China Wires 8,192 Together",
    "date": "2026-11-21",
    "duration": 38,
    "short": true,
@@ -432,7 +797,7 @@
   },
   {
    "id": "U0R1e1kCCnE",
-   "title": "Sam Altman's RAM Obsession",
+   "title": "Sam Altman & the RAM Shortage: Why PC Memory Costs More",
    "date": "2026-11-21",
    "duration": 1017,
    "short": false,
@@ -441,7 +806,7 @@
   },
   {
    "id": "V0yh4EvlzPc",
-   "title": "How China makes 7nm chips without EUV machines",
+   "title": "How China Makes 7nm AI Chips Without EUV Machines",
    "date": "2026-11-20",
    "duration": 33,
    "short": true,
@@ -451,7 +816,7 @@
   },
   {
    "id": "_GWnF94JG70",
-   "title": "600,000 Nvidia chips piled up in Hong Kong",
+   "title": "600,000 Nvidia AI Chips Piled Up in Hong Kong. Why?",
    "date": "2026-11-20",
    "duration": 50,
    "short": true,
@@ -489,7 +854,7 @@
   },
   {
    "id": "p1hwr6Z_two",
-   "title": "A DApp in one sentence: The vending machine",
+   "title": "A DApp in One Sentence: The Vending Machine",
    "date": "2026-11-19",
    "duration": 49,
    "short": true,
@@ -499,7 +864,7 @@
   },
   {
    "id": "7gcW5huCj6s",
-   "title": "The AI Chip War From China's Side",
+   "title": "US-China AI Chip War: How China Fights Back Without Nvidia",
    "date": "2026-11-19",
    "duration": 1130,
    "short": false,
@@ -528,7 +893,7 @@
   },
   {
    "id": "9Z9NT1YyYZw",
-   "title": "Forty-two characters gone. Why we need DApps",
+   "title": "42 Characters Gone: Why We Need DApps",
    "date": "2026-11-18",
    "duration": 49,
    "short": true,
@@ -538,7 +903,7 @@
   },
   {
    "id": "9fGaW31Cs4g",
-   "title": "How Do Strangers Agree on One Blockchain Truth?",
+   "title": "Consensus Algorithms Explained: How Strangers Agree on One Truth",
    "date": "2026-11-18",
    "duration": 989,
    "short": false,
@@ -577,7 +942,7 @@
   },
   {
    "id": "uE3ExzhKpbw",
-   "title": "What Happens When You Connect a Wallet",
+   "title": "DApps Explained: What Happens When You Connect a Wallet",
    "date": "2026-11-17",
    "duration": 970,
    "short": false,
@@ -606,7 +971,7 @@
   },
   {
    "id": "93OGBwzR0Yc",
-   "title": "How Stocks End Up on a Blockchain",
+   "title": "RWA Tokenization Explained: How Stocks End Up on a Blockchain",
    "date": "2026-11-16",
    "duration": 863,
    "short": false,
@@ -615,7 +980,7 @@
   },
   {
    "id": "xu2GZgfc214",
-   "title": "Think of AI Agents Like a Real Company | Agentic AI",
+   "title": "Agentic AI: Think of AI Agents Like a Real Company",
    "date": "2026-11-15",
    "duration": 51,
    "short": true,
@@ -625,7 +990,7 @@
   },
   {
    "id": "x_h4kg05m48",
-   "title": "One Plug for Every AI? | The USB-C Port for AI | MCP",
+   "title": "MCP: One Plug for Every AI",
    "date": "2026-11-15",
    "duration": 124,
    "short": true,
@@ -634,7 +999,7 @@
   },
   {
    "id": "cE2Av36mZMs",
-   "title": "Why Nvidia's Chips Are a US National-Security Issue",
+   "title": "AI Chip War Explained: Why Nvidia Chips Are a Security Issue",
    "date": "2026-11-15",
    "duration": 1044,
    "short": false,
@@ -663,7 +1028,7 @@
   },
   {
    "id": "G52woYRo92M",
-   "title": "How LoRA Teaches AI a New Job",
+   "title": "LoRA Fine-Tuning Explained: Teach AI a New Job With a Tiny File",
    "date": "2026-11-14",
    "duration": 847,
    "short": false,
@@ -682,7 +1047,7 @@
   },
   {
    "id": "vcidsUgvQKU",
-   "title": "Why AI Needs a USB-C Port: The N × M Problem | MCP",
+   "title": "MCP: Why AI Needs a USB-C Port (The N×M Problem)",
    "date": "2026-11-13",
    "duration": 57,
    "short": true,
@@ -692,7 +1057,7 @@
   },
   {
    "id": "zq-lSzwVYuc",
-   "title": "Her AI Booked an Appointment through an AI Agent Nobody Wrote Code For",
+   "title": "Her AI Booked an Appointment With an Agent Nobody Coded",
    "date": "2026-11-13",
    "duration": 55,
    "short": true,
@@ -702,7 +1067,7 @@
   },
   {
    "id": "YVEWSsW91Mk",
-   "title": "AI Agents Are Workers. Agentic AI Is the Team",
+   "title": "AI Agents vs Agentic AI: Workers vs the Team",
    "date": "2026-11-13",
    "duration": 944,
    "short": false,
@@ -731,7 +1096,7 @@
   },
   {
    "id": "9CdUWeeAO3A",
-   "title": "How Hackers Stole $6.3 Billion From Binance in 20 Minutes",
+   "title": "Binance Hack Explained: $6.3 Billion Gone in 20 Minutes",
    "date": "2026-11-12",
    "duration": 842,
    "short": false,
@@ -750,7 +1115,7 @@
   },
   {
    "id": "-sNh4hdpQ78",
-   "title": "How Your Phone Finds Your Cat in One Second | CNNs",
+   "title": "How Your Phone Finds Your Cat in One Second (CNNs)",
    "date": "2026-11-12",
    "duration": 30,
    "short": true,
@@ -790,7 +1155,7 @@
   },
   {
    "id": "E9yQs_obqMU",
-   "title": "What Is MCP? The USB-C Port for AI",
+   "title": "MCP Explained: The USB-C Port for AI (Model Context Protocol)",
    "date": "2026-11-11",
    "duration": 840,
    "short": false,
@@ -799,7 +1164,7 @@
   },
   {
    "id": "ar3KGe7EMtk",
-   "title": "One Test Can Lie. Five Tell the Truth | Cross-Validation",
+   "title": "One Test Can Lie. Five Tell the Truth (Cross-Validation)",
    "date": "2026-11-10",
    "duration": 114,
    "short": true,
@@ -818,7 +1183,7 @@
   },
   {
    "id": "rd3XiTU-wEU",
-   "title": "How Does Bitcoin Actually Work? (No Bank, No Boss)",
+   "title": "Bitcoin Explained: How It Works With No Bank and No Boss",
    "date": "2026-11-10",
    "duration": 786,
    "short": false,
@@ -827,7 +1192,7 @@
   },
   {
    "id": "3KvGwYXhNAY",
-   "title": "100% Precision, Still Useless? | Which Score Do You Trust? | F1 Score",
+   "title": "100% Precision, Still Useless? Meet the F1 Score",
    "date": "2026-11-10",
    "duration": 126,
    "short": true,
@@ -836,7 +1201,7 @@
   },
   {
    "id": "VKSpfYWSibc",
-   "title": "Why Does Sending Crypto Cost a Fee?",
+   "title": "Gas Fees Explained: Why the Same Payment Can Cost 80x More",
    "date": "2026-11-09",
    "duration": 769,
    "short": false,
@@ -855,7 +1220,7 @@
   },
   {
    "id": "dBVe_UnaE-4",
-   "title": "How AI Looks Things Up Before It Answers?",
+   "title": "RAG Explained: How AI Looks Things Up Before It Answers",
    "date": "2026-11-08",
    "duration": 717,
    "short": false,
@@ -884,7 +1249,7 @@
   },
   {
    "id": "JHo6qXs16MY",
-   "title": "How AI Actually Gets Things Done",
+   "title": "AI Agents Explained: The Loop Behind the Hype",
    "date": "2026-11-07",
    "duration": 642,
    "short": false,
@@ -923,7 +1288,7 @@
   },
   {
    "id": "27ol31FrRaM",
-   "title": "How ChatGPT Actually Writes: LLMs Explained Simply",
+   "title": "LLMs Explained: How ChatGPT Actually Writes, Word by Word",
    "date": "2026-11-05",
    "duration": 489,
    "short": false,
@@ -932,7 +1297,7 @@
   },
   {
    "id": "38hbNKltRU8",
-   "title": "How AI Sees a Photo",
+   "title": "Convolutional Neural Networks Explained: How AI Sees a Photo",
    "date": "2026-11-04",
    "duration": 627,
    "short": false,
@@ -941,7 +1306,7 @@
   },
   {
    "id": "S1PJqabjjdc",
-   "title": "How AI Turns Noise into Art | Diffusion Models",
+   "title": "Diffusion Models: How AI Turns Noise Into Art",
    "date": "2026-11-03",
    "duration": 126,
    "short": true,
@@ -950,7 +1315,7 @@
   },
   {
    "id": "_n3q5snuLC0",
-   "title": "How Developers Catch Bugs Before You Do | Arrange, Act, Assert: Unit Testing in 2 Minutes",
+   "title": "Unit Testing in 2 Minutes: Arrange, Act, Assert",
    "date": "2026-11-02",
    "duration": 128,
    "short": true,
@@ -959,7 +1324,7 @@
   },
   {
    "id": "yO4IpvofSVA",
-   "title": "Why Perfect AI Models Fail: Overfitting vs. Underfitting Explained Simply",
+   "title": "Overfitting vs Underfitting: Why Perfect AI Models Fail",
    "date": "2026-11-02",
    "duration": 622,
    "short": false,
@@ -968,7 +1333,7 @@
   },
   {
    "id": "OLAZEiwc7eY",
-   "title": "Your Phone Dies. Is Your Crypto Gone? | 12 Words That Control All Your Crypto | Seed Phrase",
+   "title": "Your Phone Dies. Is Your Crypto Gone? (Seed Phrase)",
    "date": "2026-11-01",
    "duration": 125,
    "short": true,
@@ -977,7 +1342,7 @@
   },
   {
    "id": "dcKjXW3A4Jc",
-   "title": "Perfect on Old Data, Way Off on New: Bias vs. Variance | Bias–Variance Tradeoff",
+   "title": "Bias vs Variance: Perfect on Old Data, Way Off on New",
    "date": "2026-10-30",
    "duration": 108,
    "short": true,
@@ -986,7 +1351,7 @@
   },
   {
    "id": "vsQ5_1qqY7A",
-   "title": "Crypto Wallets & Seed Phrases Explained Simply",
+   "title": "Crypto Wallets & Seed Phrases: Why Your Wallet Holds Zero Crypto",
    "date": "2026-10-30",
    "duration": 539,
    "short": false,
@@ -995,7 +1360,7 @@
   },
   {
    "id": "35F9j7KuJBA",
-   "title": "The 2×2 Table Every Data Scientist Checks First | Confusion Matrix",
+   "title": "Confusion Matrix: The 2×2 Table Data Scientists Check First",
    "date": "2026-10-28",
    "duration": 129,
    "short": true,
@@ -1004,7 +1369,7 @@
   },
   {
    "id": "8Wo44lHD6Zw",
-   "title": "100% Recall and Still a Terrible Filter? | What Did Your Model Miss? | Recall",
+   "title": "100% Recall and Still a Terrible Filter?",
    "date": "2026-10-28",
    "duration": 134,
    "short": true,
@@ -1013,7 +1378,7 @@
   },
   {
    "id": "SLpJVvwDsX0",
-   "title": "Your Spam Filter Flagged 45 Emails. How Many Were Spam? | 100% Precision and Still a Bad Filter?",
+   "title": "100% Precision and Still a Bad Spam Filter?",
    "date": "2026-10-25",
    "duration": 133,
    "short": true,
@@ -1022,7 +1387,7 @@
   },
   {
    "id": "m1_gWOlfqYs",
-   "title": "What Keeps a Stablecoin at $1? Stablecoins Explained",
+   "title": "Stablecoins Explained: What Keeps USDT and USDC at $1?",
    "date": "2026-10-25",
    "duration": 472,
    "short": false,
@@ -1031,7 +1396,7 @@
   },
   {
    "id": "qjH414kFYS0",
-   "title": "Who Actually Runs a Blockchain? Nodes Explained",
+   "title": "Blockchain Nodes Explained: Who Actually Runs a Blockchain?",
    "date": "2026-10-22",
    "duration": 531,
    "short": false,
@@ -1040,7 +1405,7 @@
   },
   {
    "id": "tVgFy9OG9aE",
-   "title": "Is 99% Accuracy Good? The Hidden Trap | This AI Is 99% Accurate and Catches Zero Fraud",
+   "title": "This AI Is 99% Accurate and Catches Zero Fraud",
    "date": "2026-10-21",
    "duration": 127,
    "short": true,
@@ -1049,7 +1414,7 @@
   },
   {
    "id": "fyOVvOGJ05Q",
-   "title": "Why 99% Accuracy Can Be a Useless Model",
+   "title": "Precision, Recall, F1 & AUC: Why 99% Accuracy Can Be Useless",
    "date": "2026-10-19",
    "duration": 579,
    "short": false,
@@ -1058,7 +1423,7 @@
   },
   {
    "id": "-HkFdBWGqNU",
-   "title": "How Your Phone Verifies Bitcoin Without downloading the whole bitcoin Blockchain",
+   "title": "Merkle Trees Explained: How Your Phone Verifies Bitcoin",
    "date": "2026-10-16",
    "duration": 291,
    "short": false,
@@ -1067,7 +1432,7 @@
   },
   {
    "id": "TTdgOBdjqbY",
-   "title": "The Tiny Switch That Makes AI Deep | Activation Function",
+   "title": "The Tiny Switch That Makes AI Deep (Activation Functions)",
    "date": "2026-10-14",
    "duration": 108,
    "short": true,
@@ -1076,7 +1441,7 @@
   },
   {
    "id": "sXNALCpbax4",
-   "title": "How AI Learns: Walking Downhill, Blindfolded | Gradient Descent",
+   "title": "How AI Learns: Walking Downhill, Blindfolded (Gradient Descent)",
    "date": "2026-10-12",
    "duration": 110,
    "short": true,
@@ -1085,7 +1450,7 @@
   },
   {
    "id": "puc8WgTY95Y",
-   "title": "404 Not Found? Find Files by Fingerprint, Not Address | IPFS",
+   "title": "IPFS: Find Files by Fingerprint, Not Address",
    "date": "2026-10-12",
    "duration": 121,
    "short": true,
@@ -1094,7 +1459,7 @@
   },
   {
    "id": "g6cEWjomDcI",
-   "title": "The Computer No One Owns (You've Probably Used It) | The EVM",
+   "title": "The EVM: The Computer No One Owns",
    "date": "2026-10-09",
    "duration": 109,
    "short": true,
@@ -1103,7 +1468,7 @@
   },
   {
    "id": "LBeVdlwzXQk",
-   "title": "How 12 Hashes Prove Your Bitcoin Payment | Merkle Tree",
+   "title": "Merkle Trees: How 12 Hashes Prove Your Bitcoin Payment",
    "date": "2026-10-07",
    "duration": 103,
    "short": true,
@@ -1121,7 +1486,7 @@
   },
   {
    "id": "XJh9hgpOk3c",
-   "title": "Why Do Warehouses Full of Computers Run Bitcoin? | Crypto Mining Isn't Digging ⛏️.",
+   "title": "Crypto Mining Isn't Digging. So What Is It?",
    "date": "2026-10-06",
    "duration": 99,
    "short": true,
@@ -1130,7 +1495,7 @@
   },
   {
    "id": "8p7KoSTgGBk",
-   "title": "What is Blockchain? Explained Simply in Urdu",
+   "title": "What Is Blockchain? Explained in Urdu",
    "date": "2026-10-05",
    "duration": 375,
    "short": false,
@@ -1139,7 +1504,7 @@
   },
   {
    "id": "s4jsWKabx-o",
-   "title": "How AI Learns From Hospitals Without Seeing Your Data | How Federated Learning Protects Privacy",
+   "title": "Federated Learning: How AI Learns From Hospitals Without Seeing Your Data",
    "date": "2026-10-05",
    "duration": 75,
    "short": true,
@@ -1148,7 +1513,7 @@
   },
   {
    "id": "JS7D-KZ0pC4",
-   "title": "Federated Learning & Web3?",
+   "title": "Federated Learning Explained in Urdu",
    "date": "2026-10-05",
    "duration": 405,
    "short": false,
@@ -1157,7 +1522,7 @@
   },
   {
    "id": "SQYiT5VVNjg",
-   "title": "Why AI Models Rot and How MLOps Fixes It | What is MLOps?",
+   "title": "Why AI Models Rot and How MLOps Fixes It",
    "date": "2026-10-04",
    "duration": 82,
    "short": true,
@@ -1166,7 +1531,7 @@
   },
   {
    "id": "cLOmYZQj5e8",
-   "title": "What is MLOps?",
+   "title": "What Is MLOps? Explained in Urdu",
    "date": "2026-10-04",
    "duration": 327,
    "short": false,
@@ -1175,7 +1540,7 @@
   },
   {
    "id": "4ImCdfof2oY",
-   "title": "Own a Slice of a Solar Farm? RWAs + Decentralized AI-world-assets",
+   "title": "Own a Slice of a Solar Farm? (RWAs)",
    "date": "2026-10-04",
    "duration": 113,
    "short": true,
@@ -1193,7 +1558,7 @@
   },
   {
    "id": "eiY9wAaO_CM",
-   "title": "Smart Contracts Explained Simply",
+   "title": "Smart Contracts Explained: Code That Replaces Middlemen",
    "date": "2026-10-03",
    "duration": 497,
    "short": false,
@@ -1202,7 +1567,7 @@
   },
   {
    "id": "YcE1jRjcwG0",
-   "title": "How Modern Apps Stay Online 24/7: Understanding DevOps & Automation",
+   "title": "What Is DevOps? Explained in Urdu",
    "date": "2026-09-30",
    "duration": 357,
    "short": false,
@@ -1211,7 +1576,7 @@
   },
   {
    "id": "LfSXc0zjGaE",
-   "title": "How DevOps Keeps Apps Online | What is DevOps?",
+   "title": "How DevOps Keeps Apps Online 24/7",
    "date": "2026-09-30",
    "duration": 75,
    "short": true,
@@ -1220,7 +1585,7 @@
   },
   {
    "id": "nfN4tLAAdYE",
-   "title": "What is Data Science?",
+   "title": "What Is Data Science? Explained in Urdu",
    "date": "2026-09-30",
    "duration": 434,
    "short": false,
@@ -1229,7 +1594,7 @@
   },
   {
    "id": "2e8o7NAh4Hk",
-   "title": "How Data Science Actually Works | AIchainVerse",
+   "title": "How Data Science Actually Works",
    "date": "2026-09-30",
    "duration": 68,
    "short": true,
@@ -1238,7 +1603,7 @@
   },
   {
    "id": "PnnB7axS-Ys",
-   "title": "What is Web3?",
+   "title": "What Is Web3? Explained in Urdu",
    "date": "2026-09-28",
    "duration": 390,
    "short": false,
@@ -1256,7 +1621,7 @@
   },
   {
    "id": "qNMsx_B8oww",
-   "title": "Demystifying AI Universe",
+   "title": "AI, Machine Learning & GenAI Explained in Minutes",
    "date": "2026-09-28",
    "duration": 422,
    "short": false,
@@ -1265,7 +1630,7 @@
   },
   {
    "id": "skQH0QHF7ec",
-   "title": "How the AI Universe Actually Works | AIchainVerse",
+   "title": "How the AI Universe Actually Works",
    "date": "2026-09-28",
    "duration": 81,
    "short": true,

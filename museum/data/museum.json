@@ -23,6 +23,7 @@ sitemap: false
     "links": {
       "youtube": {{ site.links.youtube | jsonify }},
       "subscribe": {{ site.links.subscribe | jsonify }},
+      "youtube_urdu": {{ site.links.youtube_urdu | jsonify }},
       "tiktok": {{ site.links.tiktok | jsonify }},
       "facebook": {{ site.links.facebook | jsonify }},
       "github": {{ site.links.github | jsonify }},

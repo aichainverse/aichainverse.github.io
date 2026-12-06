@@ -313,6 +313,7 @@ export function hangAll(scene, renderer, data, plan) {
     const south = [
       plaque('youtube', '▶', 'YouTube', 'youtube.com/@AIchainVerse', '#ff0033'),
       plaque('subscribe', '+', 'Subscribe', 'New videos every week', '#ff0033'),
+      plaque('youtube_urdu', '▶', 'YouTube Urdu', 'youtube.com/@AIchainVerseUrdu', '#ff0033'),
       plaque('tiktok', '♪', 'TikTok', 'tiktok.com/@aichainverse', '#111111'),
       plaque('facebook', 'f', 'Facebook', 'facebook.com/aichainverse', '#1877f2'),
     ].filter(Boolean);
