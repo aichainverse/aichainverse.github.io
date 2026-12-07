@@ -40,6 +40,7 @@
   </header>
 
   <button id="quality" title="Switch graphics quality (reloads)">Graphics</button>
+  <p id="visits" hidden title="Museum visits, counted by GoatCounter"></p>
   <div id="tooltip" hidden></div>
   <div id="prompt" hidden></div>
   <div id="joystick" aria-hidden="true"><span></span></div>
@@ -90,5 +91,15 @@
   </noscript>
 
   <script type="module" src="js/main.js"></script>
+  <script>
+    fetch('https://aichainverse.goatcounter.com/counter/' + encodeURIComponent('/museum/') + '.json')
+      .then(function (r) { return r.ok ? r.json() : { count: '0' }; })
+      .then(function (d) {
+        var el = document.getElementById('visits');
+        el.textContent = '👁 ' + d.count + (d.count === '1' ? ' visit' : ' visits');
+        el.hidden = false;
+      })
+      .catch(function () {});
+  </script>
 </body>
 </html>

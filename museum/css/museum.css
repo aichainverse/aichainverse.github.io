@@ -33,6 +33,7 @@ kbd { display: inline-block; min-width: 1.7em; padding: 0 .4em; margin: 0 .1em; 
 #rooms button.on { background: var(--teal); color: var(--navy); font-weight: 700; }
 .tools { margin-left: auto; display: flex; gap: 4px; padding: 4px; background: var(--glass); border-radius: 999px; backdrop-filter: blur(8px); }
 #quality { position: fixed; left: 12px; bottom: 12px; background: var(--glass); backdrop-filter: blur(8px); }
+#visits { position: fixed; right: 12px; bottom: 12px; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--glass); color: var(--cream); font-size: 13px; font-weight: 500; white-space: nowrap; pointer-events: none; backdrop-filter: blur(8px); }
 
 #tooltip { position: fixed; z-index: 5; max-width: 320px; padding: 6px 10px; border-radius: 8px; background: var(--glass); font-size: 13px; pointer-events: none; backdrop-filter: blur(6px); }
 #prompt { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--glass); font-size: 14px; pointer-events: none; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; backdrop-filter: blur(6px); }
@@ -103,7 +104,7 @@ body.touch .touch-only { display: list-item; }
 
 /* plain-list page (no WebGL, or ?list) */
 body.standalone { overflow: auto; }
-body.standalone #hud, body.standalone #quality, body.standalone #joystick, body.standalone #stage { display: none; }
+body.standalone #hud, body.standalone #quality, body.standalone #visits, body.standalone #joystick, body.standalone #stage { display: none; }
 body.standalone #catalogue { position: static; display: block; background: none; backdrop-filter: none; }
 body.standalone #catalogue .sheet { margin: 30px auto; max-height: none; }
 body.standalone #catalogue .close { display: none; }
