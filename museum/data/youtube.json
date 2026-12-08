@@ -1,6 +1,55 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "videos": [
+  {
+   "id": "xPMq-i7j9mk",
+   "title": "We Turned Our Channel Into a 3D Museum",
+   "date": "2026-12-08",
+   "duration": 67,
+   "short": true,
+   "topic": "tech",
+   "summary": "Walk through the AIChainVerse 3D Museum right in your browser — nothing to install: 🏛️"
+  },
+  {
+   "id": "pbI6d9hS4BA",
+   "title": "100,000 Nvidia GPUs Built in 122 Days",
+   "date": "2026-12-07",
+   "duration": 45,
+   "short": true,
+   "topic": "tech",
+   "summary": "A supercomputer the size of Colossus normally takes over a year to build. xAI took over an old Electrolux factory in Memphis and got 100,000 Nvidia H100 GPUs running in 122 days—then doubled it for Grok 3.",
+   "parent": "mpu3qj75gbM"
+  },
+  {
+   "id": "5wRZ68_N2Xs",
+   "title": "A Million Strangers, One Notebook. Who Keeps It?",
+   "date": "2026-12-07",
+   "duration": 36,
+   "short": true,
+   "topic": "web3",
+   "summary": "In Pakistan, a committee works because one trusted aunt keeps the notebook. Now imagine a committee of a million strangers in 100 countries, where nobody trusts one aunt. That is exactly the problem a blockchain solves.",
+   "parent": "YM4FaOumLu8"
+  },
+  {
+   "id": "9YMdgDdKFMo",
+   "title": "$50B Run Rate, Yet Losing $12.3B a Quarter: Why?",
+   "date": "2026-12-06",
+   "duration": 61,
+   "short": true,
+   "topic": "tech",
+   "summary": "Because OpenAI is private, financial figures come from press reports: the FT reported ~$50 billion in annualized revenue by late September 2026, yet the WSJ reported a $12.3 billion Q2 operating loss on $6.7 billion of revenue. Every…",
+   "parent": "7d-pspmoH2g"
+  },
+  {
+   "id": "NJQ76ZAnmUM",
+   "title": "Why Can't You Buy Starlink in Pakistan?",
+   "date": "2026-12-06",
+   "duration": 38,
+   "short": true,
+   "topic": "tech",
+   "summary": "Starlink flies over Pakistan but isn't licensed there. It got provisional registration in March 2025 — but that's not the final operating license. Permission, not technology, is the holdup.",
+   "parent": "kzErwqihKY4"
+  },
   {
    "id": "Fv-qbE0tLgw",
    "title": "AI Cut Human Time to Describe Space Images by 96%",

@@ -27,7 +27,7 @@ MAP = HOME / "aichainverse/.claude/skills/yt-upload/references/youtube-content-m
 TOPICS = [
     ("ai", r"chatgpt|\bllms?\b|federated learning|neural|machine learning"),
     ("web3", r"blockchain|bitcoin|crypto|web3|defi|smart contract|stablecoin|wallet|merkle|\bnodes?\b|gas fee|binance|dapp|consensus|trilemma|ethereum|\btoken\b|tokeniz|\brwas?\b|mining|seed phrase|usdt|usdc|q-day|satoshi"),
-    ("tech", r"nvidia|chip|openai|deepseek|anthropic|altman|\bram\b|research|thesis|phd|devops|google|gemini|deepmind|starlink|\bxai\b|musk|claude code|apple|microsoft|\bipo\b"),
+    ("tech", r"nvidia|chip|openai|deepseek|anthropic|altman|\bram\b|research|thesis|phd|devops|google|gemini|deepmind|starlink|\bxai\b|musk|claude code|apple|microsoft|\bipo\b|museum"),
 ]
 
 def topic(title):
