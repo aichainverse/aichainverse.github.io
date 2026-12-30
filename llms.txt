@@ -1,0 +1,24 @@
+# AIChainverse
+
+> AIChainverse explains AI, Web3, cryptocurrency, blockchain and data science simply, with video explainers, articles, guides and infographics by Umer Majeed.
+
+## Main pages
+
+- [Latest articles](https://aichainverse.github.io/blog/): long-form explainers with diagrams, steps, misconceptions and FAQs.
+- [Videos](https://aichainverse.github.io/videos/): the YouTube explainer catalogue.
+- [Guides and tutorials](https://aichainverse.github.io/learn/): practical guides and resources.
+- [Glossary](https://aichainverse.github.io/glossary/): plain-language definitions.
+- [About](https://aichainverse.github.io/about/): AIChainVerse and Umer Majeed.
+
+## Recent explainer articles
+
+- [How Research Actually Happens](https://aichainverse.github.io/blog/2026/12/29/how-research-actually-happens/)
+- [What Is MCP? The USB-C Port for AI](https://aichainverse.github.io/blog/2026/12/29/what-is-mcp/)
+- [Why Are Nvidia Chips a National-Security Issue?](https://aichainverse.github.io/blog/2026/12/29/ai-chip-war-explained/)
+- [RAG Explained](https://aichainverse.github.io/blog/2026/12/29/rag-explained/)
+- [Nvidia Explained](https://aichainverse.github.io/blog/2026/12/29/nvidia-explained/)
+- [Who Actually Runs a Blockchain? Nodes, Explained](https://aichainverse.github.io/blog/2026/12/29/who-actually-runs-a-blockchain/)
+- [xAI Explained](https://aichainverse.github.io/blog/2026/12/29/xai-explained/)
+- [What Is Crypto Mining?](https://aichainverse.github.io/blog/2026/12/29/what-is-crypto-mining/)
+- [What Is RWA Tokenization?](https://aichainverse.github.io/blog/2026/12/29/what-is-rwa-tokenization/)
+- [How Starlink Works (And Why It's Not in Pakistan Yet)](https://aichainverse.github.io/blog/2026/12/29/how-starlink-works/)

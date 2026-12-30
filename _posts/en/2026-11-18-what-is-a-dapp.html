@@ -1,0 +1,448 @@
+---
+title: "What Is a DApp? What Really Happens When You Click \"Connect Wallet\""
+description: "No account, no password, and a name nobody can take away. Here's how decentralized apps actually work, step by step, and the surprise most people miss."
+date: 2026-11-18 09:00:00 +0500
+image: /assets/img/blog/what-is-a-dapp/dapp-cover.jpg
+image_alt: "AIChainVerse cover for the DApp explainer: What Is a DApp? What Happens When You Connect a Wallet."
+tags: ["Web3", "Ethereum", "Smart Contracts", "Cryptocurrency", "Blockchain"]
+youtube_id: uE3ExzhKpbw
+video_date: 2026-11-17
+---
+<p>You open a website. You click <strong>Connect Wallet</strong>. You search for a name, approve two signatures in a browser pop-up, wait about sixty seconds, and pay roughly five dollars plus a small network fee.</p>
+
+<p>The website looks like any other modern web app you've used. But behind the screen, something extraordinary just happened: you never signed up with an email address. You never set a password. No company database stored your profile. Yet you now own a digital asset that lives on the Ethereum blockchain, and no website—not even the one you just used—has the power to alter it, shut it down, or take it away from you.</p>
+
+<p>That website is a <strong>DApp</strong>: a decentralized application.</p>
+
+<p>In this guide, we'll peel back the layers to see what a DApp is actually made of, follow every click from "Connect Wallet" to the final confirmation on-chain, and uncover the twist that catches most people off guard: <strong>a DApp is usually only partly decentralized</strong>, and the parts that aren't are where things usually break.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/uE3ExzhKpbw" title="YouTube video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+
+<h2>Bilal's 42-character problem</h2>
+
+<p>Bilal is a freelance developer who keeps his savings in a self-custodial wallet (a journey we followed when he moved his funds off an exchange in <a href="/blog/2026/11/09/your-crypto-wallet-holds-zero-crypto/">Your Crypto Wallet Holds Zero Crypto</a>). Bilal does client work and receives payments in USDC, but he has a recurring headache.</p>
+
+<p>Every time a client or his sister Amna wants to send him funds, Bilal has to paste his public wallet address: <code>0x8f3a…c21e</code>. It is forty-two hexadecimal characters long. If a single character gets dropped, swapped, or altered by clipboard malware, the funds are dispatched into the void, impossible to reverse or recover.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-address-problem.jpg" alt="From the video: 'Chapter 1 — A 42-character problem.' An address card reads '0x8f3a…c21e', marked '42 characters', with a coral red alert: 'One wrong character → money gone for good'." width="1600" height="900" loading="lazy">
+<figcaption>Bilal's wallet address: 42 characters where one wrong digit means funds are gone forever.</figcaption>
+</figure>
+
+<p>Bilal wants a readable name instead—something clean like <strong>bilaldev.eth</strong> that anyone can type into a payment app, pointing directly to his wallet.</p>
+
+<p>So he opens a browser, navigates to the registration portal, connects his wallet, searches for the name, signs two transactions, waits about a minute, and pays five dollars for a year plus the network fee.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-name-instead.jpg" alt="From the video: 'A name instead.' Large card: 'bilaldev.eth → points to his wallet'. Process: Opens a website → Connect Wallet → Signs 2 transactions → Waits ≈ 1 minute → ≈ $5 a year + network fee." width="1600" height="900" loading="lazy">
+<figcaption>Turning a 42-character hex string into a human-readable name.</figcaption>
+</figure>
+
+<p>There is no account. No password. No company database holding his identity. The name now lives directly on the Ethereum blockchain, tied to his wallet's public key. Even if the website he used shuts down tomorrow, his ownership remains immutable.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-no-account.jpg" alt="From the video: 'No account. No password.' Strikethrough cards: 'Account', 'Password', 'Company database'. Green card: 'The name lives on the Ethereum blockchain, owned by his wallet'. Violet chip: 'No website can take it away'." width="1600" height="900" loading="lazy">
+<figcaption>Ownership enforced by cryptographic rules, not a company's database.</figcaption>
+</figure>
+
+<p><em>(Bilal, Amna, and bilaldev.eth are our illustrative teaching examples. The protocol he used—the Ethereum Name Service, or ENS—is real.)</em></p>
+
+<h2>Three quick ideas first</h2>
+
+<p>Before diving into the machinery of a DApp, let's establish three core building blocks:</p>
+
+<p><strong>1. A blockchain is a shared database that nobody owns.</strong> Instead of sitting on Amazon Web Services or Google Cloud, thousands of independent computers across the world (called <em>nodes</em>) each maintain an identical copy of the entire ledger. To update the ledger, you submit a transaction signed with your cryptographic private key. Once verified by nodes and baked into a block, nobody can silently tamper with or rewrite that record.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-blockchain-primer.jpg" alt="From the video: 'A shared database nobody owns.' White card: 'Nodes: thousands of computers, each with a full copy'. Gold card: 'Change = a transaction, signed with your private key'. Green chip: 'Confirmed → nobody can quietly edit it'." width="1600" height="900" loading="lazy">
+<figcaption>A globally synchronized ledger verified by thousands of nodes.</figcaption>
+</figure>
+
+<p><strong>2. A smart contract is a program that lives on the blockchain.</strong> It is composed of executable code and persistent storage residing at a specific address on the network. Anyone can call a smart contract's public functions. When called, every node on the network executes the exact same bytecode and arrives at the exact same output. No company can alter the rules mid-game or manipulate the outcome.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-smart-contract.jpg" alt="From the video: 'A smart contract.' Violet card: 'A program on the blockchain: code + data at an address'. White card: 'Every node runs it → same result'. Green chip: 'No company can change the rules'." width="1600" height="900" loading="lazy">
+<figcaption>Programs that execute deterministically on every node.</figcaption>
+</figure>
+
+<p><strong>3. A wallet holds keys, not coins.</strong> As we explored in our wallet explainer, your tokens never leave the blockchain. A wallet app (such as MetaMask, Rabby, or a hardware signer) simply stores the private key that proves you control an address, and uses that key to generate digital signatures. Your address is public, like an email address or IBAN; your private key is secret, acting like a signature that cannot be forged.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-wallet-keys.jpg" alt="From the video: 'A wallet holds keys, not coins.' Violet chip: 'Crypto stays on the blockchain'. Gold card: 'The wallet holds your private key and signs for you'. Side by side cards: Address (public, like an account number) vs Key (secret, like an unforgeable signature)." width="1600" height="900" loading="lazy">
+<figcaption>Your wallet manages signatures; the blockchain records balances.</figcaption>
+</figure>
+
+<h2>A DApp in one sentence</h2>
+
+<blockquote>A DApp is an application whose core business logic and state live inside smart contracts on a blockchain, accessed through a standard web interface using a cryptographic wallet rather than a username and password.</blockquote>
+
+<p>To understand the difference, think of a traditional web app as a private boutique shop. The shop has its own staff, security guard, and private back-office database. Management can raise prices arbitrarily, cancel your membership card, freeze your account, or lose your order history in a server crash.</p>
+
+<p>A DApp is like placing a glass storefront in front of a heavy public vending machine sitting on a public square. The glass storefront (the website) was built by someone to make browsing easy, but the vending machine (the smart contract) operates completely independently. Its operational rules are etched in steel for anyone to inspect, and it dispenses goods to anyone who inserts the right coins. If that storefront window gets boarded up or the shop owner walks away, the vending machine remains in the square—and you can walk up to it through any other window, or interact with it directly.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-vending-machine.jpg" alt="From the video: 'A shop window in front of a public machine.' Comparison: Normal app: a shop with its own staff and back office (can change prices, close account, lose records). DApp: a window in front of a public machine with rules everyone can read (one window closes → use another)." width="1600" height="900" loading="lazy">
+<figcaption>The website is just a window; the smart contract is the vending machine.</figcaption>
+</figure>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-vs-normal-app.jpg" alt="From the video: 'Normal app vs DApp' comparison table showing Log in, Your data, Rules, Cost, and Visibility." width="1600" height="900" loading="lazy">
+<figcaption>Key architectural differences between centralized applications and DApps.</figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Centralized App (Web2)</th>
+      <th>DApp (Web3)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Log In</strong></td>
+      <td>Email &amp; password / OAuth</td>
+      <td>Cryptographic wallet signature</td>
+    </tr>
+    <tr>
+      <td><strong>Data Storage</strong></td>
+      <td>Company's private database (SQL, NoSQL)</td>
+      <td>Smart contract state on the blockchain</td>
+    </tr>
+    <tr>
+      <td><strong>Execution of Rules</strong></td>
+      <td>Private company servers / cloud APIs</td>
+      <td>Consensus across decentralized network nodes</td>
+    </tr>
+    <tr>
+      <td><strong>Cost Model</strong></td>
+      <td>Free with ads, or monthly subscription</td>
+      <td>Reading is free; every write costs network gas</td>
+    </tr>
+    <tr>
+      <td><strong>Data Transparency</strong></td>
+      <td>Siloed, proprietary, private to company</td>
+      <td>Publicly verifiable by anyone on-chain</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>How a DApp works: step by step</h2>
+
+<p>To see how all these pieces fit together, let's trace Bilal's ENS name registration from the moment he loads the page to the moment his sister Amna sends him crypto by name.</p>
+
+<h3>Step 1: The front end loads</h3>
+
+<p>The <em>front end</em> is the visual user interface you interact with in your browser: the buttons, search inputs, pricing tables, and layout cards. Just like Twitter, YouTube, or your banking app, it is built with standard web technologies—HTML, CSS, and modern JavaScript frameworks (like React, Next.js, or Vue).</p>
+
+<p>The difference lies in where that code is hosted. A front end can live on standard centralized hosting (like Cloudflare, Vercel, or AWS S3), or it can be hosted on decentralized storage networks such as <strong>IPFS</strong> (the InterPlanetary File System), where web files are distributed across hundreds of independent peers and addressed by their cryptographic hash rather than a company's server IP.</p>
+
+<p>When Bilal opens the ENS website, his browser downloads static files. At this moment, <strong>nothing has touched the blockchain yet</strong>. He is simply viewing a local rendering of HTML and JavaScript.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-frontend-storage.jpg" alt="From the video: Diagram 'Where the front end lives'. Shows Web server and IPFS serving the Front end, which holds no money and no names, while the Blockchain on the right remains untouched yet." width="1600" height="900" loading="lazy">
+<figcaption>The front end is purely an interface window: it holds zero money and zero private data.</figcaption>
+</figure>
+
+<h3>Step 2: Connect Wallet</h3>
+
+<p>Bilal clicks the prominent <strong>Connect Wallet</strong> button. His browser extension (such as MetaMask or Rabby) springs to life with a prompt: <em>"Allow this site to view your account address?"</em> He clicks approve.</p>
+
+<p>Under the hood, browser wallets inject a standardized JavaScript interface into the web page, specified by Ethereum Improvement Proposal <strong>EIP-1193</strong>. A newer standard, <strong>EIP-6963</strong> (Multi Injected Provider Discovery), allows web pages to detect and list all installed wallets simultaneously, eliminating extension conflicts.</p>
+
+<p>Here is the crucial distinction: <strong>connecting your wallet does NOT grant the website access to your private key or your funds.</strong></p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-connect-shares.jpg" alt="From the video: Diagram 'Connecting shares your address, not your key'. Website learns public address 0x8f3a…c21e and sends requests to sign; the private key stays locked in the wallet; only Bilal can approve." width="1600" height="900" loading="lazy">
+<figcaption>Connecting a wallet is like providing your account number, not handing over your debit card and PIN.</figcaption>
+</figure>
+
+<p>The website merely learns Bilal's public address (<code>0x8f3a…c21e</code>) and gains permission to send transaction signing requests to his wallet. Every single action that requires authority still demands an explicit "Confirm" click from Bilal inside his wallet interface.</p>
+
+<h3>Step 3: Read from the blockchain (free)</h3>
+
+<p>Bilal types <code>bilaldev</code> into the search box. The front end immediately needs to resolve two questions: <em>Is this name available? And how much does it cost?</em></p>
+
+<p>To find out, the website initiates a <strong>read call</strong> to the blockchain via an <strong>RPC (Remote Procedure Call) node</strong>. Most web applications do not run their own full Ethereum nodes; instead, they route read queries through managed infrastructure providers like Infura, Alchemy, or QuickNode, or through the RPC endpoint configured in the user's wallet.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-free-reads.jpg" alt="From the video: Diagram 'Two reads, no signature'. Front end queries RPC node, which runs available('bilaldev') and gets price from the ENS contract. Annotated: Change nothing, Free, No signature." width="1600" height="900" loading="lazy">
+<figcaption>Read operations execute locally on node copies: they require no signature and cost zero gas.</figcaption>
+</figure>
+
+<p>The node queries its local copy of the Ethereum state, executes the ENS contract's <code>available("bilaldev")</code> view function, and returns <code>true</code>. A second query fetches the pricing schedule ($5/year for names with 5 or more characters, payable in ETH). Because read calls inspect existing state without changing a single bit on-chain, <strong>they require no digital signature and cost zero gas</strong>.</p>
+
+<h3>Step 4: Write to the blockchain (signed, paid, two steps)</h3>
+
+<p>Now Bilal wants to claim the name. Changing state on a public blockchain is a <strong>write operation</strong>. It requires a cryptographically signed transaction and payment of a network gas fee to compensate validators.</p>
+
+<p>However, ENS does not let you register a name in a single transaction. It intentionally requires a two-step <strong>commit–reveal</strong> protocol. Why?</p>
+
+<p>When you broadcast a transaction to Ethereum, it first enters the <strong>mempool</strong>—a public waiting room where unconfirmed transactions wait for block builders to include them. If Bilal simply broadcast <em>"Register bilaldev.eth"</em> in plain text, automated front-running bots watching the mempool could spot the request, copy it, pay a higher gas fee (a priority bribe), and steal the name milliseconds before Bilal's transaction is confirmed.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-mempool.jpg" alt="From the video: 'The mempool is public.' Amber card: 'Mempool: the public waiting area for transactions'. Coral red cards: 'Anyone can see the name he wants' and 'Someone pays a higher fee and gets there first (Front-running)'." width="1600" height="900" loading="lazy">
+<figcaption>The public mempool exposes pending transactions to predatory front-running bots.</figcaption>
+</figure>
+
+<p>To neutralize front-runners, the ENS smart contract enforces a commit–reveal scheme:</p>
+
+<ol>
+  <li><strong>Commit:</strong> The DApp hashes Bilal's chosen name together with a secret random salt: <code>hash("bilaldev" + salt)</code>. Bilal signs a transaction containing only this scrambled fingerprint. Watchers in the mempool see the commit, but cryptographically cannot reverse the hash to discover what name is being claimed.</li>
+  <li><strong>Wait:</strong> The contract enforces a mandatory minimum wait time of 60 seconds. The front end displays a visual countdown timer while the commit transaction confirms on-chain.</li>
+  <li><strong>Reveal &amp; Register:</strong> Once the 60-second window passes, Bilal signs a second transaction containing the plain text <code>"bilaldev"</code> and the secret salt. The contract hashes them, confirms they match the prior commitment, collects the registration fee, and records the registration.</li>
+</ol>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-commit.jpg" alt="From the video: Diagram 'Commit: hide the name'. Name + Secret combine into a scrambled Fingerprint, sent to ENS contract. Watchers can't tell the name; countdown waits ≥ 60 seconds." width="1600" height="900" loading="lazy">
+<figcaption>Step 4A: The commit transaction hides the desired name inside a cryptographic hash.</figcaption>
+</figure>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-reveal.jpg" alt="From the video: 'Reveal: register the name'. Gold card: 'Reveal: name + secret (signed)'. Green chips: Match fingerprint, Take fee, Register name. The DApp proposes; Bilal's key approves." width="1600" height="900" loading="lazy">
+<figcaption>Step 4B: The reveal transaction verifies the hash, pays the fee, and mints the registration.</figcaption>
+</figure>
+
+<p>Notice the relationship between the application and the user: <strong>the DApp can only propose a transaction; only Bilal's private key can approve it.</strong></p>
+
+<h3>Step 5: The contract runs everywhere and records the result</h3>
+
+<p>When the reveal transaction is included in a newly validated Ethereum block, every node on the decentralized network executes the ENS registrar contract bytecode using Bilal's inputs.</p>
+
+<p>Every node updates its internal state trie: <code>bilaldev.eth</code> now officially maps to owner address <code>0x8f3a…c21e</code> for an expiration timestamp 365 days in the future. No human administrator reviewed an application or clicked "approve". Pure, immutable code executed the contract logic.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-contract-runs.jpg" alt="From the video: 'The contract runs on every node.' White card: 'Every Ethereum node runs the code with his inputs'. Cyan monospace card: 'bilaldev.eth → 0x8f3a…c21e · 1 year'. Violet chip: 'No human approved it. The rules did.'" width="1600" height="900" loading="lazy">
+<figcaption>Every node independently executes the contract bytecode to verify state transitions.</figcaption>
+</figure>
+
+<p>Simultaneously, the contract emits an <strong>Event</strong>—a standardized log entry permanently recorded in the block receipts trie stating: <code>NameRegistered(name: "bilaldev", owner: 0x8f3a…c21e, cost: ...)</code>. Events are far cheaper to emit and store than contract storage variables, serving as an immutable signal beacon for external software.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-event-record.jpg" alt="From the video: 'An event, and a pointer.' Violet card: 'Event: a log entry: name registered, cheap to store, easy to search'. Cyan chip: 'bilaldev.eth → his wallet'. Gold card: 'His name is his the way his coins are: through his key'." width="1600" height="900" loading="lazy">
+<figcaption>Contract events notify the world of state updates without incurring heavy on-chain storage costs.</figcaption>
+</figure>
+
+<p>Bilal executes one final small transaction setting his resolver record, pointing <code>bilaldev.eth</code> to his Ethereum address. From this instant, the name is his exactly as his cryptocurrency is his: governed entirely by his private key.</p>
+
+<h3>Step 6: An indexer updates the app</h3>
+
+<p>Back on the ENS web portal, Bilal navigates to the "My Names" tab. He expects to see <code>bilaldev.eth</code> listed immediately.</p>
+
+<p>Herein lies a technical challenge: Ethereum nodes are optimized for state verification and fast transaction execution, not for relational search queries. Asking an Ethereum node <em>"Find every name owned by 0x8f3a…c21e across all history"</em> would require scanning hundreds of millions of past blocks—a process so slow it would render any modern web UI unusable.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-indexer.jpg" alt="From the video: Diagram 'An indexer updates the app'. Direct search across the whole blockchain is too slow; an Indexer reads contract events as they happen, builds a fast searchable database, and answers the front end." width="1600" height="900" loading="lazy">
+<figcaption>Indexers listen to on-chain event streams and maintain high-speed queryable databases.</figcaption>
+</figure>
+
+<p>To solve this, DApps utilize <strong>Indexers</strong>. An indexer (most commonly a decentralized subgraph deployed on <strong>The Graph</strong> protocol) monitors new blocks as they are minted, catches the <code>NameRegistered</code> event, parses the parameters, and indexes them into a high-speed GraphQL database. When Bilal loads his dashboard, the front end queries the subgraph via GraphQL in milliseconds, displaying <code>bilaldev.eth</code> on his screen.</p>
+
+<h3>The payoff: Amna pays by name</h3>
+
+<p>Now comes the real magic of decentralized infrastructure.</p>
+
+<p>Bilal's sister Amna opens her own wallet app—a completely different application built by a completely different company on a different continent. She wants to send Bilal 150 USDC. Instead of asking him to text his 42-character address, she types <strong>bilaldev.eth</strong> into her recipient bar.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-payoff-amna.jpg" alt="From the video: 'The payoff.' Amna types bilaldev.eth instead of the long 0x8f3a…c21e address; her wallet reads the contract and sends 150 USDC. Green card: 'A different app used his name, with no permission needed'." width="1600" height="900" loading="lazy">
+<figcaption>Interoperability without APIs: Amna's wallet resolves Bilal's name directly from Ethereum.</figcaption>
+</figure>
+
+<p>Amna's wallet makes a free read call directly to the ENS registry contract on Ethereum, resolves <code>bilaldev.eth</code> to <code>0x8f3a…c21e</code>, and packages the payment. Her app never contacted Bilal's front end. It never registered for an API key or paid a data licensing fee to ENS Labs. The data lives on an open, permissionless public protocol.</p>
+
+<h2>The whole journey in one glance</h2>
+
+<p>When you step back, the complete flow of an interaction with a DApp forms an elegant, synchronized pipeline:</p>
+
+<p><strong>Front end → Wallet connection (address shared, key safe) → Free read via RPC node → Commit transaction → 60-second wait → Reveal transaction (gas paid) → Smart contract executes on every node → Event emitted → Indexer stores data → Any third-party app reads the result.</strong></p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-whole-journey.jpg" alt="From the video: Diagram 'The whole journey' showing the complete lifecycle: Front end, Wallet, RPC node, Commit/60s/Register, Smart contract, Indexer, and Any app (Amna's wallet)." width="1600" height="900" loading="lazy">
+<figcaption>The six-layer architecture powering every modern decentralized application.</figcaption>
+</figure>
+
+<h2>How decentralized is a DApp, really?</h2>
+
+<p>Now let's examine the reality that marketing glosses over. The term "decentralized application" gives the impression that every single piece of the software runs in a decentralized, indestructible cloud. <strong>It does not.</strong></p>
+
+<p>In reality, modern DApps are hybrid architectures consisting of four distinct layers:</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-how-decentralized.jpg" alt="From the video: Diagram 'How decentralized is a DApp, really?' 4 layers: Smart contracts (Decentralized: every node), Front end (Often one company), Nodes RPC (Often a few big providers), Indexers & storage (Sometimes decentralized)." width="1600" height="900" loading="lazy">
+<figcaption>The DApp decentralization stack: only the base layer is genuinely decentralized by default.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Smart Contracts:</strong> Truly decentralized. Deployed across thousands of global validator nodes. If written without central admin backdoors, they cannot be edited, seized, or silenced by anyone.</li>
+  <li><strong>Front End:</strong> Usually centralized. Most DApp interfaces are traditional websites registered under centralized DNS (.com, .io, .domains) and hosted on centralized cloud servers (AWS, Vercel, Cloudflare).</li>
+  <li><strong>RPC Node Layer:</strong> Semi-centralized. Most wallets and web apps route their queries through a tiny handful of major infrastructure providers (Infura, Alchemy). In November 2020, an unannounced consensus bug caused an outage at Infura, temporarily crippling balances and interfaces across major wallets, even though the Ethereum blockchain itself was humming along unaffected.</li>
+  <li><strong>Indexers &amp; Storage:</strong> Mixed. Protocols like The Graph and IPFS provide decentralized indexing and storage, but many development teams still rely on centralized caching servers and proprietary database clusters for performance.</li>
+</ul>
+
+<p>Three landmark historical events illustrate why understanding these boundaries is critical for everyone who uses Web3:</p>
+
+<h3>Case 1: The website can go away; the contract cannot</h3>
+
+<p>In August 2022, the US Department of the Treasury's Office of Foreign Assets Control (OFAC) placed privacy mixer Tornado Cash on its sanctions list. Within hours, its centralized web domains were seized, its GitHub code repositories were deleted, and RPC providers blacklisted interactions with its web portal.</p>
+
+<p>Yet, on the Ethereum blockchain, <strong>the Tornado Cash smart contracts continued executing without interruption</strong>. Users who possessed technical knowledge could still interact with the contracts directly using local nodes or alternative command-line scripts.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-tornado-cash.jpg" alt="From the video: 'The website can go. The contract can't.' 2022: US Treasury sanctions Tornado Cash. Website went offline, but smart contracts kept running. 2024 appeals court ruled immutable contracts aren't property; March 2025 sanctions lifted." width="1600" height="900" loading="lazy">
+<figcaption>Centralized websites can be silenced by regulators; immutable smart contracts cannot.</figcaption>
+</figure>
+
+<p>In November 2024, the US Fifth Circuit Court of Appeals ruled that the Treasury had overstepped its statutory powers by classifying immutable smart contracts as "property" subject to sanctions. On 21 March 2025, the sanctions against the core Tornado Cash contracts were formally revoked.</p>
+
+<h3>Case 2: The website can impose its own rules</h3>
+
+<p>In October 2023, Uniswap Labs introduced a 0.15% interface fee (later adjusted to 0.25% in 2024) on swaps involving specific crypto assets executed through <em>its own official website</em> (app.uniswap.org).</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-uniswap-fee.jpg" alt="From the video: 'The website can add its own rules.' 2023: Uniswap Labs adds an interface fee on its own website. Uniswap smart contracts remained unchanged; users on other front ends paid no fee." width="1600" height="900" loading="lazy">
+<figcaption>A company running a web portal can charge fees; the underlying on-chain protocol remains neutral.</figcaption>
+</figure>
+
+<p>Crucially, <strong>the underlying Uniswap smart contracts never changed</strong>. The fee was injected strictly at the front-end web layer by the software company running the domain. Traders who connected through community-hosted aggregators, alternative front ends, or direct contract calls paid 0% in interface fees.</p>
+
+<h3>Case 3: The website can be the weapon</h3>
+
+<p>In February 2025, sophisticated cyberattackers associated with North Korea's Lazarus Group compromised a personal development machine belonging to an engineer at Safe (formerly Gnosis Safe), the multi-signature smart contract wallet standard securing hundreds of billions in capital.</p>
+
+<p>The attackers stealthily injected malicious JavaScript into Safe's web application front end. When operational personnel at crypto exchange Bybit loaded the official website to sign a routine treasury transfer, the compromised web interface displayed benign transaction details on-screen, but fed an authorization payload to their hardware signers that granted attackers control. Approximately <strong>$1.5 billion in crypto assets was drained</strong> (an incident we dissected in <a href="/blog/2026/11/12/nobody-hacked-the-blockchain/">Nobody Hacked the Blockchain</a>).</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-bybit-safe.jpg" alt="From the video: 'The website can be the attack.' Attackers breached a Safe developer's computer and planted malicious JS in the website. Bybit staff saw one thing and signed another, leading to a $1.5B theft. Contracts were fine; website was hacked." width="1600" height="900" loading="lazy">
+<figcaption>The Safe smart contracts were cryptographically flawless; the web browser interface was poisoned.</figcaption>
+</figure>
+
+<p>The lesson is stark: when someone claims that a DApp "can never be shut down or tampered with," the only technically accurate statement is: <strong>its smart contracts cannot, provided they were architected to be immutable. Everything surrounding them can.</strong></p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-accurate-version.jpg" alt="From the video: 'A DApp can't be shut down?' Crossed out claim. Green card: 'Its smart contracts can't, if they were built that way'. Coral red card: 'Everything around them can'." width="1600" height="900" loading="lazy">
+<figcaption>The accurate reality of decentralization.</figcaption>
+</figure>
+
+<h2>Four common myths</h2>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-myths-1-2.jpg" alt="From the video: Myths 1 and 2. Myth 1: A DApp runs entirely on the blockchain (Reality: Usually only contracts do). Myth 2: Connecting your wallet lets the site steal your money (Reality: Connecting only shares your address; danger is what you sign afterwards)." width="1600" height="900" loading="lazy">
+<figcaption>Debunking common misconceptions about DApp execution and wallet connections.</figcaption>
+</figure>
+
+<p><strong>Myth 1: "A DApp runs 100% on the blockchain."</strong><br>
+<strong>Reality:</strong> Almost never. The blockchain is an expensive, distributed computer. Storing a 2 MB image or running CSS on Ethereum would cost thousands of dollars. Only state-critical business logic lives on-chain; user interfaces, node communication, and search indexing operate on standard Web2 and decentralized p2p infrastructure.</p>
+
+<p><strong>Myth 2: "Clicking 'Connect Wallet' allows a site to drain your funds."</strong><br>
+<strong>Reality:</strong> Connecting a wallet only reveals your public address (so the site knows what data to fetch) and grants permission to prompt your wallet. The real danger is what you <em>sign</em> afterward: malicious signature requests, unexpected token approval allowances, or deceptive permit signatures. Always inspect the exact transaction payload before clicking confirm.</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-myths-3-4.jpg" alt="From the video: Myths 3 and 4. Myth 3: DApps can't be hacked (Reality: Contract bugs are permanent, front ends can be poisoned). Myth 4: Decentralized means private (Reality: Everything on a public blockchain is fully transparent)." width="1600" height="900" loading="lazy">
+<figcaption>Smart contracts are permanent, and public blockchains are transparent by default.</figcaption>
+</figure>
+
+<p><strong>Myth 3: "DApps cannot be hacked."</strong><br>
+<strong>Reality:</strong> Smart contracts are written by human developers, and bugs in Solidity code can be catastrophic. Worse, because immutable contracts cannot be patched with a hotfix, an on-chain bug is permanent until drained. Furthermore, as the Bybit heist proved, front-end supply chains remain highly vulnerable.</p>
+
+<p><strong>Myth 4: "Decentralized means anonymous and private."</strong><br>
+<strong>Reality:</strong> Ethereum and major smart contract chains are radically public ledgers. Anyone in the world can inspect Bilal's address <code>0x8f3a…c21e</code>, see that it holds <code>bilaldev.eth</code>, review every past transaction, calculate his net worth, and track every token transfer he receives from his sister.</p>
+
+<h2>Where DApps are used today</h2>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-where-used.jpg" alt="From the video: 'Where DApps are used today.' 4 cards: Uniswap (decentralized token swaps, $3T+ traded since 2018), Aave (lending and borrowing), ENS (human-readable names), Polymarket (prediction markets for real-world events)." width="1600" height="900" loading="lazy">
+<figcaption>Leading production DApps processing billions in daily on-chain activity.</figcaption>
+</figure>
+
+<p>Decentralized applications are no longer theoretical toys. They underpin critical global financial infrastructure:</p>
+
+<ul>
+  <li><strong>Uniswap:</strong> An automated market maker (AMM) enabling permissionless token exchanges directly from user wallets. It has settled over <strong>$3 trillion</strong> in cumulative volume since its launch in 2018 without ever taking custody of customer deposits.</li>
+  <li><strong>Aave:</strong> A decentralized liquidity protocol where users can lend assets to earn algorithmic interest or borrow against collateral, with liquidations governed entirely by smart contract math.</li>
+  <li><strong>ENS (Ethereum Name Service):</strong> The decentralized addressing protocol turning unwieldy cryptographic addresses into human-readable domain names across all of Web3.</li>
+  <li><strong>Polymarket:</strong> A decentralized prediction market running on Polygon where global participants trade outcome shares on geopolitics, elections, and macro events, settled transparently by on-chain oracles.</li>
+</ul>
+
+<p>At the same time, building sustainable businesses around DApps remains demanding. In November 2025, analytics pioneer <strong>DappRadar</strong>—which tracked decentralized application metrics across dozens of blockchains for over seven years—announced it was shutting down operations, noting that maintaining independent multi-chain indexing had become financially unsustainable.</p>
+
+<h2>Limits and trade-offs you must know</h2>
+
+<p>Before using or building decentralized applications, understand the trade-offs:</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-limits.jpg" alt="From the video: 'The limits.' Amber cards: Every write costs a fee and a wait (reads are free); Still clunky (pop-ups, two steps, gas, seed phrases); Coral red card: You're your own customer support (wrong signature, lost key, wrong address → no refund)." width="1600" height="900" loading="lazy">
+<figcaption>The real friction points: transaction latency, gas costs, and zero safety nets.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Latency and gas fees:</strong> Reading is free, but every write operation costs money and takes seconds (or minutes) to achieve finality. On Ethereum mainnet, congestion can drive transaction fees to noticeable levels, though Layer-2 networks mitigate this significantly.</li>
+  <li><strong>User experience hurdles:</strong> Managing seed phrases, paying gas in native tokens, approving two-step transactions, and handling network switching remain intimidating barriers for mainstream internet users.</li>
+  <li><strong>You are your own customer support:</strong> In Web3, there is no "Forgot Password" button. If you sign a phishing transaction, send funds to an incorrect contract address, or misplace your private keys, no customer support team can reverse the blockchain.</li>
+  <li><strong>Immutability vs. Upgradability:</strong> A truly immutable contract cannot be modified if a security vulnerability is discovered. Consequently, many development teams deploy <em>upgradeable proxy contracts</em>. However, this reintroduces counterparty risk: you must investigate who holds the multisig admin keys that control the contract upgrade logic.</li>
+  <li><strong>Token approval accumulation:</strong> When using DeFi DApps, contracts frequently request permission to spend tokens from your wallet. Many interfaces default to requesting "unlimited" spend allowances. If that contract is later exploited, dormant approvals can allow attackers to siphon funds months down the road. Regularly audit and revoke approvals using tools like Revoke.cash.</li>
+</ul>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-upgrades-approvals.jpg" alt="From the video: 'Permanent mistakes, piling permissions.' Coral red chips: Unchangeable = mistakes are permanent; Old token approvals → funds drained later. Amber card: Upgradeable contracts (someone holds power). Green chip: Review and cancel old approvals." width="1600" height="900" loading="lazy">
+<figcaption>Beware of accumulated token approvals and centralized admin upgrade keys.</figcaption>
+</figure>
+
+<h2>A note from building on Ethereum</h2>
+
+<p>As an engineer who designs both decentralized protocols and machine learning systems, my perspective on smart contracts is simple: <strong>in a DApp, the smart contract is the smallest codebase in the repository, but by far the most consequential.</strong></p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-practice.jpg" alt="From the video: 'A note from building DApps.' Violet card: The contract is the smallest part of code and the most important. Four principles: Emit clear events, Keep contract small and boring, Move non-trust off-chain, Check contract address." width="1600" height="900" loading="lazy">
+<figcaption>Engineering principles for building resilient, gas-efficient decentralized systems.</figcaption>
+</figure>
+
+<p>When engineering smart contracts, follow two iron rules:</p>
+
+<ol>
+  <li><strong>Emit explicit, descriptive events for every state change.</strong> Your front end, your subgraphs, external aggregators, and analytics pipelines depend entirely on contract event logs. A contract without rich events forces developers into brittle, computationally sluggish polling hacks.</li>
+  <li><strong>Keep contracts small, simple, and boring.</strong> Move everything that does not strictly require cryptographic consensus off-chain. Sorting lists, complex search queries, filtering, and rich metadata formatting belong in your front end or an indexer. Every byte stored on Ethereum costs gas indefinitely and expands your contract's audit attack surface.</li>
+</ol>
+
+<p>And for users: always verify the smart contract address against official documentation and inspect verified source code on explorers like Etherscan before broadcasting signatures.</p>
+
+<h2>What's next for DApps</h2>
+
+<p>Decentralized application architecture is actively evolving. These are real engineering trends currently unfolding:</p>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-next.jpg" alt="From the video: 'What's next: trends, not promises.' Smarter wallets (EIP-7702, one signature for many steps, gas sponsorship, passkeys) and fees falling (ENSv2 moves straight onto Ethereum as gas drops)." width="1600" height="900" loading="lazy">
+<figcaption>Emerging standards: account abstraction, falling transaction costs, and AI agents as users.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Smarter wallets via EIP-7702:</strong> Live on Ethereum following the Pectra upgrade (May 2025), EIP-7702 allows standard externally owned accounts (EOAs) to temporarily execute smart contract code during a transaction. This enables atomic transaction batching (approving and swapping in one single signature), gas sponsorship (apps paying fees for their users), and hardware passkey authentication replacing seed phrases.</li>
+  <li><strong>Plummeting on-chain fees:</strong> Ethereum protocol upgrades (including EIP-4844 blobs) and Layer-2 compression have driven transaction fees down by over 95%. In February 2026, ENS Labs announced it was shelving its plans to launch a dedicated Layer-2 chain (Namechain), opting instead to deploy ENSv2 directly onto Ethereum mainnet because execution costs had become so negligible.</li>
+  <li><strong>Decentralized front-end resilience:</strong> More developer communities are compiling web front ends into static builds distributed over IPFS and pinned to ENS names (accessible seamlessly via decentralized gateways like <code>eth.limo</code>), ensuring that the storefront window survives even if AWS or Cloudflare experience regional downtime.</li>
+  <li><strong>Autonomous AI agents as DApp users:</strong> The next wave of DApp users may not be humans clicking buttons in browsers. Autonomous AI agents equipped with programmatic crypto wallets are calling smart contract functions directly via JSON-RPC. For an AI agent, just like Bilal, the cryptographic key is the ultimate authority—and defining spending limits on agent keys is becoming a vital field of engineering.</li>
+</ul>
+
+<h2>The takeaway</h2>
+
+<figure>
+<img src="/assets/img/blog/what-is-a-dapp/dapp-takeaway.jpg" alt="From the video: 'The takeaway.' Violet card: A DApp: rules and data in smart contracts, used with a wallet. Chips: Connecting shares address not key; Reads free · writes cost a fee; Contract decentralized, website/nodes often not. Final card: The data belongs to the chain, so any app can build on it." width="1600" height="900" loading="lazy">
+<figcaption>The core lesson: ownership belongs to the blockchain, enabling open permissionless innovation.</figcaption>
+</figure>
+
+<ul>
+  <li>A DApp is an application whose core state and operational logic live inside smart contracts on a blockchain, accessed with a cryptographic wallet rather than a username and password.</li>
+  <li>Connecting your wallet shares your public address, never your private key. The danger lies in what you authorize afterward.</li>
+  <li>Reading from a DApp is instant and free; writing changes state, requires a cryptographic signature, and costs a network gas fee.</li>
+  <li>Smart contracts are decentralized. The websites, RPC nodes, and indexing services surrounding them frequently rely on centralized infrastructure.</li>
+  <li>Because data lives in an open smart contract rather than a company's private server, any developer in the world can build on top of it without permission—just as Amna's wallet resolved Bilal's name without ever contacting ENS Labs.</li>
+</ul>
+
+<p>So the next time you visit a Web3 website and click "Connect Wallet," you know what is happening under the hood: you aren't just opening a website. You are stepping up to a global, decentralized computer whose rules are public, whose records are permanent, and whose keys remain firmly in your hands.</p>
+
+<p><em>This article is for educational purposes only and does not constitute financial, investment, or legal advice. Facts and protocol specifications as of November 2026. Bilal and Amna are illustrative teaching examples.</em></p>
+
+<hr>
+
+<p><em>I'm Umer Majeed, a Ph.D. in Computer Science and Engineering, an AI engineer, full-stack Web3 developer, and CTO of InfiniteZero Foundation and Balkeum Labs. Watch the <a href="https://www.youtube.com/@AIchainVerse">full video explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>. For foundational explainers, see <a href="/blog/2026/11/09/your-crypto-wallet-holds-zero-crypto/">Your Crypto Wallet Holds Zero Crypto</a>, <a href="/blog/2026/11/11/who-checks-a-bitcoin-payment/">Who Checks a Bitcoin Payment When There's No Bank?</a>, and <a href="/blog/2026/11/12/nobody-hacked-the-blockchain/">Nobody Hacked the Blockchain</a>. I also publish short visual explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If this guide helped demystify DApps for you, follow along for the next deep dive.</em></p>
+
+<p><em>Sources: ENS documentation, .eth registrar (pricing, commit–reveal architecture, 60-second minimum); ENS support, How much does an ENS name cost?; ENS documentation, Subgraph architecture; eth.limo documentation, What is eth.limo?; EIP-1193 (Ethereum Provider JavaScript API); EIP-6963 (Multi Injected Provider Discovery); EIP-7702 (Set Code for EOA); Crypto Times, "ENS abandons Namechain, returns to Ethereum as gas fees drop 99%" (Feb 2026); Venable LLP, "Treasury lifts sanctions on Tornado Cash" (Apr 2025); Blockworks, "Uniswap Labs front-end interface fee structure" (Oct 2023); BleepingComputer, "Lazarus hacked Bybit via a breached Safe{Wallet} developer machine" (Mar 2025); Cointelegraph, "DappRadar shuts down citing financial unsustainability" (Nov 2025); Token Terminal, "Uniswap cumulative trading volume metrics" (Aug 2026). Facts checked 11 November 2026.</em></p>

@@ -1,0 +1,97 @@
+---
+title: "What Is Crypto Mining? Why Warehouses of Computers Keep Bitcoin Running"
+description: "Mining is not solving maths puzzles for fun. It's a race to win the right to add the next block, secured by real-world electricity. Here's how the whole loop works."
+date: 2026-12-29 16:00:00 +0500
+image: /assets/img/blog/what-is-crypto-mining/what-is-crypto-mining-cover.jpg
+image_alt: "AIChainVerse cover: What is crypto mining? Why warehouses of computers keep Bitcoin running."
+tags: ["Bitcoin", "Cryptocurrency", "Blockchain", "Mining", "Proof of Work"]
+youtube_id: PgZ5K0AA3G0
+video_date: 2026-10-06
+faq:
+  - q: "What is crypto mining?"
+    a: "Mining is the race to add the next block to a proof-of-work blockchain. Miners repeatedly hash candidate block data; the first to find a hash below the network's target wins the right to publish the block and earn the reward."
+  - q: "Why does mining need so much electricity?"
+    a: "The work is deliberately expensive. A network anyone can join needs a cost that makes attacking it impractical. Electricity is that cost, and it is why miners chase cheap power."
+  - q: "What happens if a miner cheats?"
+    a: "Other nodes check every block against the rules. A block with a bad reward, a double spend or invalid transactions is rejected, so cheating wastes the expensive work rather than producing a payout."
+  - q: "How does the difficulty adjustment work?"
+    a: "The network automatically changes the mining target, roughly every two weeks in Bitcoin, so blocks keep arriving about every ten minutes as total mining power rises or falls."
+---
+
+<p>Right now, warehouses full of specialised computers are making about a billion trillion guesses every second. They aren’t mining anything physical, and they aren’t solving useful equations. They are racing. Crypto mining is how Bitcoin, which has no central bank, agrees on which payments happened and in what order, and why that record is so hard to rewrite.</p>
+
+<p>By the end, you’ll be able to follow one payment from “pending” to “confirmed” and explain why the electricity is the point rather than a side effect. Running example: <strong>you pay a friend back 20 dollars in Bitcoin.</strong></p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/PgZ5K0AA3G0" title="What Is Crypto Mining? Why Warehouses of Computers Keep Bitcoin Running" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>Hash.</strong> A hash function turns any data into a short fingerprint of fixed length. Bitcoin uses SHA-256. The same input always gives the same fingerprint. Change one character and the fingerprint changes completely: SHA-256(“hello”) starts 2cf24dba5fb0a30e and SHA-256(“Hello”) starts 185f8db32271fe25. You can’t run it backwards. The only way to find an input that gives a particular kind of fingerprint is to keep guessing.</p>
+
+<p><strong>Block.</strong> Picture Bitcoin as a public ledger book. A block is one page. Its body is a list of transactions. Its header is a small summary that holds the fingerprint of the previous block, a fingerprint of all its transactions (the Merkle root), a timestamp, and a number called the nonce. Because each header points at the one before it, the pages form a chain.</p>
+
+<h2 id="crypto-mining-in-one-sentence">Crypto mining in one sentence</h2>
+
+<p>Mining is a competition in which computers repeatedly hash a candidate block until one finds a fingerprint below a target. The winner adds the next block to the chain and is paid in new coins plus fees. It’s a lottery where every ticket costs electricity, and the winning ticket is easy for anyone to check.</p>
+
+<h2 id="how-it-works">How it works</h2>
+
+<h3 id="step-1-the-waiting-room-mempool">Step 1: The waiting room (mempool)</h3>
+<p>Your wallet signs your 20-dollar payment and broadcasts it. Each node keeps it in its mempool, a waiting room of unconfirmed transactions; there is no single global one. Miners usually prefer transactions that pay higher fees.</p>
+
+<h3 id="step-2-build-a-candidate-block">Step 2: Build a candidate block</h3>
+<p>Each miner assembles its own candidate block from waiting transactions, yours included. At the top it adds a special “coinbase” transaction that pays the miner the block reward, if this block wins.</p>
+
+<h3 id="step-3-the-guessing-race">Step 3: The guessing race</h3>
+<p>The rule: the hash of the block header must be below a target number, which in practice means it must start with a long run of zeros. There’s no shortcut, so miners change the nonce (and other small fields), hash again and check, trillions of times a second per machine. Together the network passed 1 zettahash per second (10^21 guesses a second) in 2025–26.</p>
+
+<h3 id="step-4-win-verify-get-paid">Step 4: Win, verify, get paid</h3>
+<p>The first miner to find a valid hash broadcasts the block. Finding it took enormous effort, but checking it takes one hash. Nodes verify the proof of work and every transaction against the rules, add the block, and your payment now has its first confirmation. The winner’s coinbase pays the block subsidy, 3.125 BTC since the April 2024 halving, plus all the fees in the block.</p>
+
+<h3 id="step-5-the-difficulty-dial">Step 5: The difficulty dial</h3>
+<p>Every 2,016 blocks (about two weeks) the network adjusts the target, so that blocks keep arriving about every 10 minutes on average however many miners join or leave.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>Your payment waits in the mempool, gets packed into many miners’ candidate blocks, one miner wins the guessing race, every node verifies the winning block, and your payment is confirmed while the winner is paid. Mempool → candidate block → guessing race → verify → reward.</p>
+
+<h2 id="why-the-work-is-the-security">Why the work is the security</h2>
+
+<p>To change an old payment, an attacker must redo the proof of work for that block and every block after it, then overtake the honest chain while it keeps growing. Nodes follow the chain with the most accumulated work. In practice that means controlling more hash power than the rest of the network combined, which is why it’s called a 51% attack. The more work is stacked on top of a block, the safer it is.</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li><strong>Myth:</strong> Miners solve useful maths problems. <strong>Reality:</strong> The puzzle is deliberate brute-force guessing; its value is that it’s costly to do and cheap to check.</li>
+  <li><strong>Myth:</strong> You can mine Bitcoin profitably on a laptop. <strong>Reality:</strong> Mining is done by specialised ASIC chips; a laptop’s chance of winning a block is effectively zero.</li>
+  <li><strong>Myth:</strong> Miners decide what’s valid. <strong>Reality:</strong> Every full node checks the rules independently and rejects invalid blocks, whoever mined them.</li>
+</ul>
+
+<h2 id="energy-the-honest-trade-off">Energy: the honest trade-off</h2>
+
+<p>The Cambridge Digital Mining Industry Report (April 2025) estimated Bitcoin mining uses about 138 TWh a year, about 0.5% of global electricity. 52.4% of that comes from sustainable sources (42.6% renewables, 9.8% nuclear), up from 37.6% in 2022. Natural gas is now the largest single source, at 38.2%. Estimated emissions are about 39.8 MtCO2e a year. Other blockchains chose proof of stake instead: Ethereum switched on 15 September 2022 and cut its energy use by about 99.95%, while giving up proof of work’s specific security model.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>The block subsidy halves every 210,000 blocks, about every four years: 50 → 25 → 12.5 → 6.25 → 3.125 BTC. The next halving, at block 1,050,000, is expected around 2028 and cuts it to 1.5625 BTC. Issuance stops near the 21 million cap around 2140, after which fees alone pay for security. Whether fees will be enough is an open debate (a trend to watch, not a certainty).</p>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>Mining is a race to find a block hash below a target, by guessing.</li>
+  <li>Hard to find, easy to check: that asymmetry is the whole trick.</li>
+  <li>The winner earns new coins plus fees; difficulty keeps blocks about 10 minutes apart.</li>
+  <li>The energy spent is what makes rewriting history impractical.</li>
+  <li>Rewards halve about every four years; fees must eventually take over.</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=PgZ5K0AA3G0">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/11/11/who-checks-a-bitcoin-payment/">Who Checks a Bitcoin Payment?</a> and <a href="/blog/2026/11/09/your-crypto-wallet-holds-zero-crypto/">Your Crypto Wallet Holds Zero Crypto</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>Cambridge Judge Business School, “Cambridge study: sustainable energy rising in Bitcoin mining”: https://jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/ (checked 2026-10-06)</li>
+  <li>ethereum.org, The Merge: https://ethereum.org/roadmap/merge/ (checked 2026-10-06)</li>
+  <li>The Defiant, “Bitcoin hashrate hits new all-time high … 1 zettahash”: https://thedefiant.io/news/blockchains/bitcoin-hashrate-hits-new-all-time-high-920-quintillion-hashes-per-second-1-8368e3bf (checked 2026-10-06)</li>
+  <li>Bitcoin whitepaper, Satoshi Nakamoto: https://bitcoin.org/bitcoin.pdf</li>
+</ul>

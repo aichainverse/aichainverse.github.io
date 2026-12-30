@@ -223,6 +223,13 @@ p { margin: 0 0 1em; }
 .short-card h3 { margin: 0; }
 .short-icon svg { width: 28px; height: 28px; fill: var(--cyan); }
 
+/* FAQ block under a blog post */
+.post-faq { margin-top: 3rem; }
+.post-faq h2 { font-size: 1.5rem; }
+.faq-item { padding: 18px 0; border-top: 1px solid var(--border); }
+.faq-item h3 { font-size: 1.05rem; margin-bottom: .4em; }
+.faq-item p { color: var(--text-dim); margin: 0; }
+
 /* Shorts listed under a blog post */
 .post-shorts { margin-top: 3rem; }
 .post-shorts h2 { font-size: 1.5rem; }

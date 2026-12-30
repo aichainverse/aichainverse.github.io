@@ -1,0 +1,188 @@
+---
+title: "Nvidia Explained: How a Gaming Chip Company Built the Engine of AI"
+description: "From a Denny's booth in 1993 to a $3.6 trillion AI giant: how Nvidia's gaming GPUs, CUDA software and full-rack systems became the default engine of modern AI."
+date: 2026-12-29 13:00:00 +0500
+image: /assets/img/blog/nvidia-explained/nvidia-explained-cover.jpg
+image_alt: "AIChainVerse cover: Nvidia explained, how a gaming chip company built the engine of AI."
+tags: ["Nvidia", "Artificial Intelligence", "GPUs", "CUDA", "Semiconductors"]
+youtube_id: BZr7GMPyRNM
+video_date: 2026-12-06
+faq:
+  - q: "How did Nvidia become an AI company?"
+    a: "It spent years building CUDA so general-purpose parallel code could run on its gaming GPUs. When deep learning took off, researchers and frameworks already ran on Nvidia hardware, and Nvidia expanded into full data-centre systems."
+  - q: "Why can't rivals just copy Nvidia's chips?"
+    a: "The chip is only part of the moat. CUDA libraries, compilers, developer habits, networking and full-rack systems are hard to rebuild, and switching means rewriting and re-testing years of software."
+  - q: "What was the November 2026 governance shock?"
+    a: "Co-founder and CEO Jensen Huang resigned amid an independent board investigation linked to foreign-intelligence targeting and export-control scrutiny, then was unanimously reinstated by the board 11 days later."
+  - q: "What threatens Nvidia's lead?"
+    a: "Custom chips from cloud giants, export controls, customers trying to reduce dependence on one supplier, and the concentration of advanced chip manufacturing and networking."
+---
+
+<p>In April 1993, three engineers sat in a booth at a Denny’s diner in San Jose, California, drinking coffee and sketching plans for a graphics chip company. They didn’t even have a name yet, so they called their working files “NV” for “next version”, and later settled on <strong>Nvidia</strong>—from the Latin word <em>invidia</em>, meaning envy. Their goal was simple: make 3D graphics look better in PC video games.</p>
+
+<p>Thirty-three years later, in November 2026, that gaming-chip company reported <strong>$115.8 billion in revenue in a single quarter</strong>—more than double the year before—with <strong>$107.6 billion</strong> of that coming from data centres rather than gaming PCs. Its market value sat around <strong>$3.6 trillion</strong> in late November 2026, after touching roughly <strong>$5 trillion</strong> earlier in the year. And in the very same month, Nvidia experienced one of the sharpest governance shocks in modern tech: on <strong>11–12 November 2026</strong>, co-founder and CEO Jensen Huang resigned amid an independent board investigation linked to foreign-intelligence targeting and export-control scrutiny, only to be unanimously reinstated by the board 11 days later on <strong>22–23 November 2026</strong>.</p>
+
+<p>How did a company built for gamers become the most strategically important hardware maker on Earth? Why couldn’t Intel, AMD, or trillion-dollar cloud giants just copy its chips and walk away? And why is its biggest moat actually <strong>software</strong>, not silicon?</p>
+
+<p>In this article we follow <strong>Bilal, a software developer in Islamabad</strong> (from our OpenAI, Anthropic and xAI episodes). In 2016, Bilal buys an Nvidia GeForce card to play games and test a tiny student neural network. In 2020, he writes Python code that only runs smoothly because of Nvidia’s CUDA software. By late 2026, every time Bilal calls a frontier AI model over an API, his request lands on clusters of thousands of Nvidia Blackwell and Vera Rubin chips wired together like a single giant computer.</p>
+
+<p>By the end, you will understand how Nvidia turned a 1999 graphics chip into the standard engine of AI, why its 2006 software bet locked in an entire industry, how it shifted from selling chips to selling whole data-centre racks, and what threatens its lead next.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/BZr7GMPyRNM" title="Nvidia Explained: How a Gaming Chip Company Built the Engine of AI" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>CPU vs GPU.</strong> A <strong>CPU</strong> (central processing unit) is like a brilliant university professor: it has a few powerful cores built to solve complex, step-by-step tasks one after another—opening apps, running your operating system, branching through messy logic. A <strong>GPU</strong> (graphics processing unit) is like an army of thousands of schoolchildren doing simple arithmetic at the exact same time. Video games need GPUs because drawing millions of pixels on a screen 60 times a second is really millions of identical small multiplications happening in parallel.</p>
+
+<p><strong>Why AI needs parallel maths.</strong> Training or running a modern neural network—whether a vision model or a large language model—means multiplying enormous grids of numbers (matrices) billions of times. Those calculations don’t need to wait in single file; they can run side by side. The exact hardware built to shade triangles in video games turned out to be almost ideal for adjusting weights in neural networks.</p>
+
+<p><strong>Hardware vs software ecosystem (the moat).</strong> A fast chip is useless if programmers can’t easily write code for it. An <strong>ecosystem</strong> is the stack of compilers, code libraries, debuggers, and tutorials that sits on top of a chip. Once millions of engineers and millions of lines of code depend on one ecosystem, switching to a rival chip—even a fast one—means rewriting and re-testing years of work.</p>
+
+<p><strong>Full-stack data centre.</strong> Modern frontier AI doesn’t fit on one chip, or even eight chips in a single box. Training a top model requires tens of thousands of GPUs exchanging data nonstop. That means the <strong>interconnect</strong> (how chips talk to each other inside a server) and the <strong>networking</strong> (how thousands of servers talk across a building) matter almost as much as the chip itself.</p>
+
+<h2 id="nvidia-in-one-sentence">Nvidia in one sentence</h2>
+
+<p>Nvidia is the chip-and-software company that saw early on that graphics processors could do general parallel computing, spent twenty years building the <strong>CUDA</strong> software layer and full-rack networking around them, and turned that head start into the default engine of modern AI.</p>
+
+<p>Think of the California Gold Rush: Nvidia didn’t try to win by digging for gold itself. It built the fastest picks and shovels, wrote the only instruction manual everyone learned to use, and eventually built the railway carrying the ore out of the mine.</p>
+
+<h2 id="the-story-step-by-step">The story, step by step</h2>
+
+<h3 id="step-1-the-gaming-roots-and-inventing-the-gpu-19931999">Step 1: The gaming roots and inventing the GPU (1993–1999)</h3>
+
+<p>Nvidia was founded in <strong>April 1993</strong> by <strong>Jensen Huang</strong> (an electrical engineer who had worked at LSI Logic and AMD), <strong>Chris Malachowsky</strong>, and <strong>Curtis Priem</strong>. Its first chip, the NV1 in 1995, was a commercial flop—it used curved surfaces (quads) just as Microsoft and the PC industry standardized on triangles. Nvidia nearly ran out of money, laid off staff, and survived on a lifeline contract with Sega.</p>
+
+<p>The company learned from that near-death experience. In 1997 its <strong>RIVA 128</strong> chip aligned with standard triangle-based 3D graphics and saved the company. Then in <strong>1999</strong>, Nvidia launched the <strong>GeForce 256</strong>, marketing it as the world’s first <strong>GPU</strong>—shifting lighting and geometry calculations off the CPU onto the graphics card itself. By the mid-2000s, Nvidia was one of the top makers of PC gaming cards alongside ATI (later bought by AMD).</p>
+
+<h3 id="step-2-the-crazy-bet-on-cuda-2006">Step 2: The crazy bet on CUDA (2006)</h3>
+
+<p>This is the decision that changed computing history, and almost nobody outside graphics noticed at the time.</p>
+
+<p>In the early 2000s, a few university researchers noticed they could trick gaming GPUs into running scientific simulations by pretending matrix maths was a texture or pixel shader. It was awkward and fragile. Instead of ignoring those researchers, Jensen Huang made an expensive bet: every Nvidia gaming chip would include extra silicon so it could run <strong>general-purpose</strong> parallel code, not just graphics.</p>
+
+<p>In <strong>2006</strong>, Nvidia released <strong>CUDA</strong> (<em>Compute Unified Device Architecture</em>). CUDA gave C and C++ programmers a clean way to send parallel maths directly to an Nvidia GPU. It added cost to every chip during years when almost nobody used it, and Wall Street worried about Nvidia’s margins.</p>
+
+<p>For Bilal later on, CUDA is invisible—he writes Python in PyTorch—but underneath, PyTorch calls CUDA libraries (<code>cuBLAS</code>, <code>cuDNN</code>) that only speak fluently to Nvidia silicon.</p>
+
+<h3 id="step-3-deep-learnings-big-bang-20122018">Step 3: Deep learning’s “Big Bang” (2012–2018)</h3>
+
+<p>For six years, CUDA looked like a niche tool for physics labs and oil-and-gas imaging. Then came <strong>2012</strong>.</p>
+
+<p>Researchers Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton trained a convolutional neural network called <strong>AlexNet</strong> on <strong>two off-the-shelf Nvidia GeForce GTX 580 gaming GPUs</strong> using CUDA, and crushed the ImageNet visual-recognition contest. That single result proved that deep neural networks scaled dramatically when fed more data and GPU compute.</p>
+
+<p>Nvidia pivoted aggressively. It didn’t just make chips faster; it added specialized hardware just for AI:</p>
+<ul>
+  <li>In <strong>2017</strong> (Volta architecture), Nvidia added <strong>Tensor Cores</strong>—tiny circuits built specifically for the matrix multiplications inside neural networks.</li>
+  <li>It built <strong>cuDNN</strong> and tight integrations with TensorFlow and PyTorch so every new AI paper ran on Nvidia on day one.</li>
+  <li>In 2016, Huang hand-delivered one of the first <strong>DGX-1</strong> AI supercomputer boxes to a tiny nonprofit lab in San Francisco: <strong>OpenAI</strong>.</li>
+</ul>
+
+<p>When Bilal buys his first desktop GPU in Islamabad around 2016–2020, he notices something crucial: gaming GPUs from other brands might match Nvidia on raw graphics frames per second, yet almost every machine-learning tutorial assumes <code>cuda</code> is installed.</p>
+
+<h3 id="step-4-becoming-a-data-centre-company-not-just-a-chipmaker-20192024">Step 4: Becoming a data-centre company, not just a chipmaker (2019–2024)</h3>
+
+<p>As AI models grew from millions of parameters to hundreds of billions, one GPU—or even one server—was no longer enough. The bottleneck moved from <em>how fast one chip computes</em> to <em>how fast thousands of chips share numbers</em>.</p>
+
+<p>Nvidia solved this by buying its way into the network layer and turning the whole data-centre rack into one product:</p>
+<ul>
+  <li><strong>NVLink:</strong> Nvidia’s ultra-fast direct bridge letting GPUs inside a machine share memory far faster than standard PCIe slots.</li>
+  <li><strong>Mellanox acquisition (completed 2020, ~$6.9 billion):</strong> Nvidia bought Israeli-American networking leader Mellanox Technologies, gaining <strong>InfiniBand</strong> and high-speed Ethernet fabrics that connect thousands of servers into one coherent supercomputer.</li>
+  <li><strong>The Arm attempt (2020–2022):</strong> Nvidia also tried to buy British chip designer <strong>Arm</strong> from SoftBank for $40 billion, aiming to control CPU architecture too. Regulators in the US, UK, and EU pushed back hard, and Nvidia walked away in February 2022—building its own Arm-based <strong>Grace</strong> and <strong>Vera</strong> server CPUs instead.</li>
+</ul>
+
+<p>When ChatGPT exploded in late 2022, Nvidia already had the <strong>A100</strong> and <strong>H100</strong> Hopper GPUs, CUDA, NVLink, and InfiniBand ready in one integrated stack.</p>
+
+<h3 id="step-5-blackwell-vera-rubin-and-the-100b-quarter-20252026">Step 5: Blackwell, Vera Rubin, and the $100B+ quarter (2025–2026)</h3>
+
+<p>By 2025 and 2026, Nvidia sped up to a strict <strong>annual architecture cadence</strong> so rivals could never catch a stationary target:</p>
+<ul>
+  <li><strong>Blackwell &amp; Blackwell Ultra (2024–2026):</strong> Massive dual-die GPUs and liquid-cooled <strong>GB200 / GB300 NVL72</strong> racks—72 GPUs acting as a single giant accelerator—powering clusters like xAI’s Colossus 2 and major hyperscale clouds.</li>
+  <li><strong>Vera Rubin (late 2026):</strong> Nvidia’s next-generation platform pairing custom <strong>Vera</strong> CPUs with <strong>Rubin</strong> GPUs. In <strong>Q3 FY27</strong> (quarter ended 25 October 2026), Nvidia’s Rubin platform generated <strong>nearly $20 billion in its very first quarter of shipments</strong>—the fastest ramp in the company’s history.</li>
+</ul>
+
+<p>The financial scale in Q3 FY27 (reported November 2026) shows how completely the company transformed:</p>
+<ul>
+  <li><strong>Total quarterly revenue:</strong> <strong>$115.8 billion</strong> (up <strong>103% year-over-year</strong>).</li>
+  <li><strong>Data Centre revenue:</strong> <strong>$107.6 billion</strong> (over 92% of the entire company; gaming is now a tiny slice by comparison).</li>
+  <li><strong>Gross margin:</strong> <strong>~74.8%</strong> (GAAP), generating <strong>$65.29 billion</strong> in GAAP net income in three months—margins usually seen in software, not physical silicon.</li>
+  <li><strong>Q4 FY27 guidance:</strong> roughly <strong>$130 billion</strong> (±3%).</li>
+</ul>
+
+<p>When Bilal sends a prompt to an AI coding agent in November 2026, his laptop never touches Nvidia hardware—yet the inference cluster answering him is very likely an NVL72 rack humming in a hyperscale data centre.</p>
+
+<h3 id="step-6-geopolitics-concentration-and-the-november-2026-governance-shock">Step 6: Geopolitics, concentration, and the November 2026 governance shock</h3>
+
+<p>Being the world’s single chokepoint for AI compute also put Nvidia in the middle of global politics (covered in detail in our AI Chip War episode <code>#29</code> and China’s Side <code>#33</code>).</p>
+
+<ul>
+  <li><strong>The US–China squeeze:</strong> Before October 2022, China accounted for nearly a quarter of Nvidia’s revenue. Tightening US export controls blocked top chips (A100, H100, Blackwell, and eventually even China-tailored H20 chips), while Beijing steered Chinese tech firms away from US H200 imports toward domestic accelerators like Huawei’s Ascend line. By late 2026, Nvidia’s forecasts assumed zero data-centre compute revenue from China.</li>
+  <li><strong>The November 2026 leadership crisis:</strong> In November 2026, Nvidia’s board opened an independent investigation (with law firm Wachtell Lipton) into whether Jensen Huang had been targeted by a foreign intelligence operation, alongside Congressional inquiries and reporting on alleged chip-diversion networks. On <strong>11–12 November 2026</strong>, Huang resigned as CEO, President, and director, with CFO <strong>Colette Kress</strong> stepping in as interim CEO and <strong>Harvey C. Jones</strong> becoming Nvidia’s first independent board chair. Just eleven days later, on <strong>22–23 November 2026</strong>, after receiving input from senior U.S. government officials confirming no national-security compromise and reviewing the matter, the board unanimously <strong>reinstated Huang</strong> as CEO and director, with Kress returning to her CFO role.</li>
+</ul>
+
+<p>The episode underlined a key truth: Nvidia is no longer treated like a normal tech vendor. Its supply chain, its customers, and even its leadership are now treated as matters of national strategy.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>Nvidia began in 1993 making 3D graphics chips for PC gamers. By adding general-purpose parallel programming through <strong>CUDA</strong> in 2006, it accidentally built the software foundation that <strong>AlexNet</strong> used to spark the deep learning era in 2012. Rather than stopping at standalone chips, Nvidia added Tensor Cores, bought <strong>Mellanox</strong> for cluster networking, and packaged <strong>Blackwell</strong> and <strong>Vera Rubin</strong> into full-rack AI factories—turning a $6.9B networking deal and a 20-year software ecosystem into a $115.8-billion-a-quarter business that sits at the center of global AI competition.</p>
+
+<p>Gaming GPUs (1999) → CUDA software moat (2006) → AlexNet &amp; Tensor Cores (2012–2017) → Mellanox + full-rack scale (2020–2024) → Blackwell &amp; Vera Rubin AI factories ($115.8B/qtr in 2026).</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li><strong>Myth:</strong> Nvidia’s lead is just faster chip hardware that competitors can easily out-design. <strong>Reality:</strong> Hardware specs are only half the story. Nvidia’s real moat is 20 years of <strong>CUDA</strong> software, optimized math libraries, compiler tooling, and <strong>NVLink/InfiniBand</strong> cluster networking that make thousands of chips behave like one machine.</li>
+  <li><strong>Myth:</strong> Nvidia still makes most of its money from PC gamers. <strong>Reality:</strong> Gaming built the company, but by Q3 FY27, <strong>Data Centre revenue ($107.6B)</strong> made up over <strong>92%</strong> of Nvidia’s $115.8B quarterly sales.</li>
+  <li><strong>Myth:</strong> Nvidia manufactures its own chips in American factories. <strong>Reality:</strong> Nvidia is a <em>fabless</em> chip designer—it designs the architecture in California, while <strong>TSMC</strong> in Taiwan manufactures the silicon and South Korean firms (SK Hynix, Samsung) and Micron supply the <strong>HBM</strong> (high-bandwidth memory) stacked beside each GPU.</li>
+</ul>
+
+<h2 id="where-its-used-today">Where it’s used today</h2>
+
+<ul>
+  <li><strong>Frontier AI labs and hyperscalers:</strong> Microsoft, Meta, Google, Amazon, OpenAI, Anthropic, and xAI deploy hundreds of thousands of Blackwell and Rubin GPUs to train and serve frontier models (Hyperscalers alone accounted for <strong>$60.1 billion</strong> of Nvidia’s Q3 FY27 data-centre revenue).</li>
+  <li><strong>Sovereign AI and enterprise clouds:</strong> National governments, telecoms, and regional AI clouds—accounting for <strong>$47.5 billion</strong> in Q3 FY27 alongside enterprise and industrial buyers—build domestic compute clusters for science, healthcare, and local-language models.</li>
+  <li><strong>Robotics, simulation, and autonomous vehicles:</strong> Nvidia’s <strong>Omniverse</strong>, <strong>Cosmos</strong> world models, and <strong>DRIVE</strong> chips power factory digital twins, warehouse robots, and self-driving stacks.</li>
+</ul>
+
+<h2 id="limits-and-risks">Limits and risks</h2>
+
+<ul>
+  <li><strong>Customer concentration &amp; custom silicon:</strong> Nvidia’s biggest buyers—Google (Ironwood TPUs), Amazon (Trainium), Meta, Microsoft, and OpenAI—are all building their own in-house AI chips to cut costs and reduce dependence on Nvidia’s ~75% gross margins.</li>
+  <li><strong>Open software alternatives:</strong> PyTorch, Triton, JAX, and AMD’s ROCm increasingly abstract away raw CUDA code, slowly lowering the cost for developers to switch hardware, especially for AI inference.</li>
+  <li><strong>TSMC and HBM chokepoints:</strong> Because Nvidia relies on TSMC’s advanced packaging (CoWoS) and three memory makers for HBM, any fab disruption, Taiwan Strait crisis, or memory shortage directly caps how many systems Nvidia can ship.</li>
+  <li><strong>Cyclical capex &amp; geopolitics:</strong> If AI software revenue doesn’t keep pace with trillion-dollar data-centre spending, hyperscalers could slow GPU orders sharply—while US–China export controls have already locked Nvidia out of one of the world’s largest markets.</li>
+</ul>
+
+<h2 id="practitioners-note">Practitioner’s note</h2>
+
+<p>From building and deploying models in practice, the real difference shows up when something breaks or needs to scale across multiple GPUs. On a single GPU for a small inference job, alternatives work fine. The moment you hit distributed training, custom fused kernels, FP8/FP4 quantization, or mixed-node clusters, Nvidia’s tooling (<code>NCCL</code>, <code>TensorRT-LLM</code>, CUDA graphs, profiler diagnostics) saves weeks of debugging. Rivals don’t just have to beat Nvidia’s chip on paper—they have to match twenty years of edge-case bug fixes.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<ul>
+  <li><strong>Inference-first economics:</strong> As models spend more compute “thinking” at test time and running persistent agents, inference demand is overtaking training—opening space for specialized rivals unless Rubin and Nvidia’s networking keep total cost per token lower.</li>
+  <li><strong>Annual rack cadence &amp; co-packaged optics:</strong> Expect tighter integration between CPUs (Vera), GPUs (Rubin and successor platforms), and optical interconnects inside racks to manage megawatt-per-rack power and cooling limits.</li>
+  <li><strong>AI designing chips:</strong> Frontier labs are increasingly using AI models to optimize chip layouts and kernels, accelerating competition across custom ASICs and AMD.</li>
+</ul>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>Nvidia invented the modern <strong>GPU</strong> for gaming in 1999, then made its defining bet in <strong>2006</strong> by building <strong>CUDA</strong> so any developer could run parallel maths on those chips.</li>
+  <li><strong>AlexNet (2012)</strong> turned CUDA and Nvidia’s parallel silicon into the default foundation for deep learning and generative AI.</li>
+  <li>Buying <strong>Mellanox</strong> and building <strong>NVLink</strong> transformed Nvidia from a chip vendor into a full-rack AI factory builder—generating <strong>$115.8 billion</strong> in Q3 FY27 revenue (~92% Data Centre).</li>
+  <li>Its biggest risks aren’t just rival chips, but <strong>hyperscalers building custom silicon</strong>, <strong>TSMC/HBM supply chokepoints</strong>, and <strong>geopolitical export controls</strong>.</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=BZr7GMPyRNM">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/12/29/ai-chip-war-explained/">Why Are Nvidia Chips a National-Security Issue?</a> and <a href="/blog/2026/11/05/how-chatgpt-writes/">How ChatGPT Actually Writes</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>NVIDIA Q3 FY27 Financial Results (Nov 2026): https://nvidianews.nvidia.com/ (checked 2026-11-28)</li>
+  <li>NVIDIA Form 8-K, CEO transition (12 Nov 2026): https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm (checked 2026-11-28)</li>
+  <li>NVIDIA Form 8-K, Jensen Huang reinstatement (23 Nov 2026): https://www.sec.gov/edgar/browse/?CIK=0001045810 (checked 2026-11-28)</li>
+  <li>NVIDIA 10-Q, quarter ended July 2026 (China / H200 revenue share): https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm (checked 2026-11-28)</li>
+  <li>NVIDIA Corporate History &amp; CUDA Overview: https://www.nvidia.com/en-us/about-nvidia/ (checked 2026-11-28)</li>
+  <li>Krizhevsky, Sutskever &amp; Hinton, ImageNet Classification with Deep Convolutional Neural Networks (AlexNet, 2012): https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html (checked 2026-11-28)</li>
+  <li>Macrotrends / CompaniesMarketCap, NVIDIA Market Cap (Nov 2026): https://companiesmarketcap.com/nvidia/marketcap/ (checked 2026-11-28)</li>
+</ul>

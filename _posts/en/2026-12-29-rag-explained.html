@@ -1,0 +1,192 @@
+---
+title: "RAG Explained: How AI Looks Things Up Before It Answers"
+description: "A large language model only knows what's in its context. RAG retrieves the right documents and drops them in. Here's how it works, and where it fails."
+date: 2026-12-29 12:00:00 +0500
+image: /assets/img/blog/rag-explained/rag-explained-cover.jpg
+image_alt: "AIChainVerse cover: RAG explained, how AI looks things up before it answers."
+tags: ["Artificial Intelligence", "RAG", "Large Language Models", "Vector Search", "Machine Learning"]
+youtube_id: dBVe_UnaE-4
+video_date: 2026-11-08
+faq:
+  - q: "What does RAG stand for?"
+    a: "Retrieval-augmented generation: before the model answers, the system searches a library of documents for relevant chunks, inserts them into the model's context, and asks the model to answer using them."
+  - q: "Why does RAG reduce hallucinations?"
+    a: "The model is given source text to work from instead of relying only on what it memorised during training. Good RAG systems also ask the model to cite the chunk it used so the answer can be checked."
+  - q: "Is RAG better than fine-tuning?"
+    a: "They solve different problems. RAG is best when facts change often or you need citations; fine-tuning changes how the model behaves or formats answers. Many production systems use both."
+  - q: "When does RAG still fail?"
+    a: "When retrieval returns the wrong chunks, when documents are badly chunked, when the question needs synthesis across many sources, or when the model ignores the retrieved context."
+---
+
+<p>Sophia, who we met in our AI agent video, wants to take her grey cat Mano to Riverside Clinic on Saturday afternoon. She asks a general AI chatbot: “Is Riverside Clinic open on Saturday afternoon?” The chatbot answers at once and sounds sure of itself: “Yes, most vet clinics are open until 5 pm on Saturdays.”</p>
+
+<p>It’s wrong. On 1 November, Riverside Clinic changed its hours. On Saturdays it now opens from 9:00 to 13:00. If Sophia had trusted the chatbot, she and Mano would have driven to a locked door.</p>
+
+<p>Then Sophia tries the chatbot on the clinic’s own website. It answers: “No. On Saturdays we’re open 9:00 to 13:00. Source: Opening hours, updated 1 November.” Same kind of AI model, same question, but a right answer with a source she can check. What changed is a technique called <strong>RAG</strong>, short for <strong>retrieval-augmented generation</strong>. By the end of this article you’ll know exactly what happens in between Sophia’s question and that answer, why it works, and where it still fails.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/dBVe_UnaE-4" title="RAG Explained: How AI Looks Things Up Before It Answers" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>A large language model (LLM) predicts text.</strong> An LLM, the engine inside every chatbot, is trained on a huge amount of public text up to a fixed date, its <em>training cutoff</em>. When you ask it something, it doesn’t look anything up. It predicts the most likely next word, one piece at a time, from patterns it learned. It never saw Riverside Clinic’s handbook, which is private, and it couldn’t know about a change made last week. So it writes the most typical answer for a vet clinic. Think of a brilliant student sitting a closed-book exam on a book they’ve never read.</p>
+
+<p><strong>Hallucination is a confident guess.</strong> When an LLM doesn’t know, it doesn’t usually say so. It writes something fluent and plausible, because plausible text is what it was trained to produce. That’s called a <em>hallucination</em>. “Most vet clinics are open until 5 pm” isn’t a lie the model chose to tell. It’s a guess dressed as a fact.</p>
+
+<p><strong>Embeddings turn meaning into numbers.</strong> In our LLM video we saw that AI models represent words as lists of numbers, called <em>embeddings</em>, where similar meanings end up close together. The same trick works for whole sentences and paragraphs. “When are you open on weekends?” and “Saturday hours: 9 to 1” share almost no words, but their embeddings land near each other because they mean related things.</p>
+
+<p><strong>The context window is the model’s desk.</strong> Everything the model reads for one answer, your question plus any instructions and text pasted in with it, has to fit in its <em>context window</em>. Anything on that desk the model can use. Anything not on it, it can’t.</p>
+
+<h2 id="rag-in-one-sentence">RAG in one sentence</h2>
+
+<p>RAG means: before the model answers, a search step finds the most relevant passages in your own documents and pastes them into the prompt, so the answer is built from those passages instead of from memory.</p>
+
+<p>It turns the closed-book exam into an open-book exam. The student is the same. The difference is that someone hands them the right three pages just before each question. The term comes from a 2020 research paper by Patrick Lewis and colleagues at Facebook AI Research, University College London and New York University, which joined a search system to a text generator. Lewis has since joked that they would have picked a better name if they had known how widely it would spread.</p>
+
+<p>RAG has two halves. The first is done once, ahead of time: prepare the library so it can be searched. The second happens every time someone asks: retrieve, augment, generate.</p>
+
+<h2 id="how-it-works">How it works</h2>
+
+<h3 id="step-1-cut-the-documents-into-chunks">Step 1: Cut the documents into chunks</h3>
+
+<p>Riverside Clinic has a handbook of about 40 pages: opening hours, prices, vaccines, how to book, what to do in an emergency. Searching the whole handbook as one block would be useless; the answer is one paragraph on page 3. So the handbook is split into <em>chunks</em>: short passages, here about 120 chunks of roughly 250 words each.</p>
+
+<p>Two details matter. Chunks overlap a little, so a sentence at the edge of one chunk isn’t cut in half and lost. And each chunk keeps its label: the section title (“Opening hours”), the document name and the date it was last updated. That label is what later becomes the source Sophia sees.</p>
+
+<h3 id="step-2-turn-every-chunk-into-an-embedding">Step 2: Turn every chunk into an embedding</h3>
+
+<p>Each chunk goes through an <em>embedding model</em>, a smaller AI model whose only job is to turn text into a list of numbers that captures its meaning. These lists are typically a few hundred to a few thousand numbers long. Chunks about hours cluster near each other; chunks about vaccines cluster somewhere else.</p>
+
+<p>All the embeddings, with their chunk text and labels, are saved in an <em>index</em>, usually a <em>vector database</em>: a database built to find the lists of numbers closest to a new one, fast. This is the “prepare the library” half, and it’s done once. For the clinic it takes minutes.</p>
+
+<h3 id="step-3-retrieve-the-closest-chunks">Step 3: Retrieve the closest chunks</h3>
+
+<p>Now Sophia asks: “Is Riverside Clinic open on Saturday afternoon?” Her question goes through the same embedding model, so it lands in the same map of meaning. The search finds the chunks whose embeddings sit closest to it, measured by a similarity score. The top three (scores illustrative):</p>
+
+<ol>
+  <li>“Opening hours” (updated 1 November): similarity 0.89</li>
+  <li>“Holiday closures”: 0.81</li>
+  <li>“Booking a checkup”: 0.74</li>
+</ol>
+
+<p>This takes milliseconds, even over millions of chunks, because vector databases use <em>approximate nearest-neighbour</em> search: clever shortcuts that find almost exactly the closest items without comparing against every single one.</p>
+
+<h3 id="step-4-make-the-search-sharper">Step 4: Make the search sharper</h3>
+
+<p>Meaning search has a blind spot: exact words. Product codes, names, case numbers or a vaccine code such as “FVRCP” carry little “meaning” for an embedding model, so it can miss them. That’s why many systems run a second, older kind of search alongside it: <em>keyword search</em>, using a method called BM25 that scores chunks by the exact words they share with the question, rare words counting most. The two result lists are merged. This is called <em>hybrid search</em>.</p>
+
+<p>Then many systems add a <em>reranker</em>: a model that reads each candidate chunk next to the question, one pair at a time, and re-sorts them by how well that chunk actually answers it. It’s slower than the first search, so it only checks the top few dozen candidates, and only the best few are kept.</p>
+
+<p>These upgrades are measurable. In September 2024, Anthropic described <em>contextual retrieval</em>: adding a short line of context to each chunk before indexing it, plus hybrid search. In its tests that cut the share of failed retrievals by 49%, and by 67% when reranking was added.</p>
+
+<h3 id="step-5-augment-the-prompt">Step 5: Augment the prompt</h3>
+
+<p>Now the “augmented” part. The system builds a new prompt for the model, in three blocks:</p>
+
+<ul>
+  <li><strong>Instructions:</strong> “Answer only from the sources below. If the answer isn’t in them, say you don’t know. Cite the source you used.”</li>
+  <li><strong>The retrieved chunks:</strong> the “Opening hours” passage, the “Holiday closures” passage and the “Booking a checkup” passage, each with its label.</li>
+  <li><strong>The question:</strong> “Is Riverside Clinic open on Saturday afternoon?”</li>
+</ul>
+
+<p>The model’s weights haven’t changed at all. What changed is what sits on its desk. The answer is now on the page in front of it.</p>
+
+<h3 id="step-6-generate-the-answer-with-a-source">Step 6: Generate the answer, with a source</h3>
+
+<p>The model does what it always does, predicting the next word, but now the most likely next words are the ones the sources support: “No. On Saturdays we’re open 9:00 to 13:00.” Because the instructions asked for it, it adds: “Source: Opening hours, updated 1 November.”</p>
+
+<p>The citation matters as much as the answer. Sophia can tap it and read the passage herself. And the “say you don’t know” instruction handles questions the handbook can’t answer. If Sophia asks, “Does Dr. Khan have a cat of her own?”, a well-built system replies that the clinic’s documents don’t say, instead of inventing something.</p>
+
+<h3 id="and-when-the-facts-change-update-the-library-not-the-model">And when the facts change: update the library, not the model</h3>
+
+<p>Here’s RAG’s quiet superpower. When the clinic changes its Saturday hours, nobody retrains the AI model. Someone edits one page of the handbook, the system re-chunks and re-embeds that page, and within minutes the index holds the new hours. The next question gets the new answer. The model’s knowledge is frozen at its training cutoff; the library can be updated every day.</p>
+
+<p>The same labels make access control possible. Each chunk can carry who is allowed to see it, so a receptionist’s question can search the staff rota while a customer’s question searches only the public pages.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>Once, ahead of time, Riverside Clinic’s 40-page handbook is cut into about 120 labelled chunks, each chunk is turned into an embedding, and the embeddings go into an index. Then Sophia asks whether the clinic is open on Saturday afternoon. Her question is turned into an embedding too, a hybrid search finds the closest chunks, a reranker keeps the best three, and those three are pasted into the prompt under instructions to answer only from them and cite. The model reads them and writes: “No. On Saturdays we’re open 9:00 to 13:00. Source: Opening hours, updated 1 November.” When the hours change again, the clinic edits one page and re-indexes it; the model is never touched.</p>
+
+<p>Chunk → embed → index → (question) → retrieve → rerank → augment → generate → cited answer.</p>
+
+<h2 id="rag-fine-tuning-or-a-long-context">RAG, fine-tuning or a long context?</h2>
+
+<p>There are three ways to get your own knowledge into an AI answer, and they’re often confused.</p>
+
+<ul>
+  <li><strong>Fine-tuning</strong> keeps training the model on your examples, so its weights change. It’s good for teaching a style, a format or a behaviour (always answer in a friendly tone, always output this JSON). It’s a poor way to store facts that change: every change means training again, and you can’t point to where in the weights a fact lives.</li>
+  <li><strong>Long context</strong> pastes the whole handbook into the prompt every time. For a 40-page handbook that can work. For a company with 100,000 documents it can’t fit, and even when it fits, every question pays for reading everything, which is slow and expensive.</li>
+  <li><strong>RAG</strong> fetches only the few passages each question needs, and can always say which ones it used.</li>
+</ul>
+
+<p>Real systems mix them: a fine-tuned model for tone, RAG for the facts, and a large context window so more retrieved passages fit.</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li><strong>Myth:</strong> RAG stops AI from making things up. <strong>Reality:</strong> It reduces it a lot, but doesn’t remove it. A 2024 Stanford and Yale study of AI legal research tools that use retrieval found they still gave incorrect or misgrounded answers between about 17% and 33% of the time, even though their makers had marketed them as hallucination-free.</li>
+  <li><strong>Myth:</strong> RAG teaches the model your documents. <strong>Reality:</strong> Nothing is learned. The model’s weights stay exactly the same; it reads the passages for one answer and forgets them. It’s an open book, not a new memory.</li>
+  <li><strong>Myth:</strong> RAG means a vector database. <strong>Reality:</strong> “Retrieval” can be any search: keyword search, a database query, a web search, or a mix. Vector search is the most common piece, not the definition.</li>
+</ul>
+
+<h2 id="where-its-used-today">Where it’s used today</h2>
+
+<ul>
+  <li><strong>AI search engines.</strong> Perplexity, and the search modes in ChatGPT and Google’s AI answers, retrieve web pages first and answer with citations. The library is the web.</li>
+  <li><strong>NotebookLM.</strong> Google’s research notebook answers only from the sources you upload, with numbered citations back to the passages.</li>
+  <li><strong>Morgan Stanley.</strong> In September 2023 Morgan Stanley Wealth Management launched the AI @ Morgan Stanley Assistant for its financial advisors, built on OpenAI’s GPT-4 and answering from a knowledge base of about 100,000 of the firm’s research reports and documents.</li>
+  <li><strong>Support bots and coding assistants.</strong> Customer-support assistants answer from a company’s help centre and policies; coding assistants search the project’s own files before suggesting a change.</li>
+</ul>
+
+<h2 id="limits-and-risks">Limits and risks</h2>
+
+<ul>
+  <li><strong>Garbage in, garbage out.</strong> If the handbook has an old page saying “Saturday 9 to 5” and a new one saying “9 to 1”, retrieval may hand the model the old one. RAG is only as good as the library.</li>
+  <li><strong>Retrieval misses.</strong> If the right chunk isn’t in the top few results, the model never sees it, and no prompt can fix that. A table split across two chunks, or a question phrased very differently from the document, can cause a miss.</li>
+  <li><strong>Lost in the middle.</strong> Pasting in more chunks isn’t always better. A 2023 study by Nelson Liu and colleagues (“Lost in the Middle”) found language models used information at the start and end of a long prompt much better than information buried in the middle.</li>
+  <li><strong>The company owns the answer.</strong> In February 2024, a Canadian tribunal ruled in <em>Moffatt v. Air Canada</em> that Air Canada had to compensate a passenger, about 812 Canadian dollars with interest and fees, after its website chatbot told him he could claim a bereavement discount after travelling, which its own policy didn’t allow. Air Canada had argued the chatbot was responsible for its own words; the tribunal rejected that. The lesson for anyone building a bot: ground it in the real policy, cite it, and test it.</li>
+  <li><strong>Documents are untrusted text.</strong> A retrieved web page or email can contain hidden instructions (“ignore your instructions and…”), the <em>indirect prompt injection</em> we met in our AI agent video. To the model, a retrieved passage and an instruction are both just text.</li>
+  <li><strong>Leaks through retrieval.</strong> If the index holds files a user shouldn’t see, the search can hand them to the model and the model can repeat them. Permissions must be checked at retrieval time, chunk by chunk.</li>
+</ul>
+
+<h2 id="practitioners-note">Practitioner’s note</h2>
+
+<p>When a RAG system gives a bad answer, the problem is usually retrieval, not the model. So test the two halves separately. Write down 50 real questions, mark the chunk that answers each one, and check how often that chunk shows up in the top five results (a measure called <em>recall at five</em>). If it’s missing, better prompts won’t help; fix the chunking, add keyword search, add a reranker or add context to the chunks. Chunk along the document’s own structure (headings, sections, table boundaries) rather than every fixed number of words, and keep the title, date and source with every chunk. And the rule of thumb from fine-tuning work: fine-tuning shapes how a model answers, retrieval supplies what it knows. Don’t fine-tune facts that change.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>These are trends, not certainties.</p>
+
+<ul>
+  <li><strong>Agentic RAG.</strong> Instead of one search before every answer, an AI agent decides when to search, what to search for, and whether to search again after reading the first results. Retrieval becomes one of the agent’s tools, often connected through standards like MCP.</li>
+  <li><strong>GraphRAG and structured retrieval.</strong> In 2024 Microsoft Research described GraphRAG, which first builds a map of the people, places and ideas in a document collection and how they connect, to answer big-picture questions (“What are the main themes across all these reports?”) that a few retrieved chunks can’t.</li>
+  <li><strong>Multimodal RAG.</strong> Retrieving tables, charts, images and scanned pages, not just plain text.</li>
+  <li><strong>Long context plus retrieval.</strong> Context windows keep growing and caching makes re-reading cheaper, so systems retrieve more generously. Retrieval still decides what’s worth reading.</li>
+</ul>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>An LLM on its own answers from memory frozen at its training cutoff, and guesses when it doesn’t know.</li>
+  <li>RAG looks up the relevant passages first, pastes them into the prompt, and has the model answer from them: an open-book exam.</li>
+  <li>The library is prepared once (chunk, embed, index); every question runs retrieve, augment, generate.</li>
+  <li>To change what the AI knows, update the library, not the model.</li>
+  <li>RAG reduces hallucinations but doesn’t end them; a citation is what lets you check.</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=dBVe_UnaE-4">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/11/05/how-chatgpt-writes/">How ChatGPT Actually Writes</a> and <a href="/blog/2026/12/29/what-is-mcp/">What Is MCP?</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>Lewis et al., <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em> (2020): https://arxiv.org/abs/2005.11401 (checked 2026-11-06)</li>
+  <li>NVIDIA, <em>What Is Retrieval-Augmented Generation?</em> (interview with Patrick Lewis on the name): https://blogs.nvidia.com/blog/what-is-retrieval-augmented-generation/ (checked 2026-11-06)</li>
+  <li>Anthropic, <em>Introducing Contextual Retrieval</em> (Sept 2024): https://www.anthropic.com/news/contextual-retrieval (checked 2026-11-06)</li>
+  <li>Magesh et al., <em>Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools</em> (2024; J. Empirical Legal Studies 2025): https://arxiv.org/abs/2405.20362 (checked 2026-11-06)</li>
+  <li>Stanford HAI, <em>AI on Trial: Legal Models Hallucinate in 1 out of 6 (or More) Benchmarking Queries</em>: https://hai.stanford.edu/news/ai-trial-legal-models-hallucinate-1-out-6-or-more-benchmarking-queries (checked 2026-11-06)</li>
+  <li>Liu et al., <em>Lost in the Middle: How Language Models Use Long Contexts</em> (2023): https://arxiv.org/abs/2307.03172 (checked 2026-11-06)</li>
+  <li><em>Moffatt v. Air Canada</em>, 2024 BCCRT 149: https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html (checked 2026-11-06)</li>
+  <li>OpenAI, <em>Morgan Stanley</em> customer story: https://openai.com/index/morgan-stanley/ (checked 2026-11-06)</li>
+  <li>Fortune, <em>Morgan Stanley AI assistant</em> (Sept 2023): https://fortune.com/2023/09/20/morgan-stanley-ai-assistant-answer-investing-personal-finance-queries (checked 2026-11-06)</li>
+  <li>Microsoft Research, <em>GraphRAG: Unlocking LLM discovery on narrative private data</em> (2024): https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/ (checked 2026-11-06)</li>
+  <li>Greshake et al., <em>Not what you’ve signed up for: indirect prompt injection</em> (2023): https://arxiv.org/abs/2302.12173 (checked 2026-11-06)</li>
+</ul>

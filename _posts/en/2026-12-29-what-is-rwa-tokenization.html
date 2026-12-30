@@ -1,0 +1,184 @@
+---
+title: "What Is RWA Tokenization? How Stocks, Gold and Treasuries End Up on a Blockchain"
+description: "Tokenized stocks can trade on a Sunday and settle in seconds. Here's who holds the real asset, what rules travel with the token, and what you actually own."
+date: 2026-12-29 17:00:00 +0500
+image: /assets/img/blog/what-is-rwa-tokenization/what-is-rwa-tokenization-cover.jpg
+image_alt: "AIChainVerse cover: What is RWA tokenization? How stocks, gold and treasuries end up on a blockchain."
+tags: ["RWA", "Tokenization", "Blockchain", "Cryptocurrency", "Web3"]
+youtube_id: 93OGBwzR0Yc
+video_date: 2026-11-16
+faq:
+  - q: "What is RWA tokenization?"
+    a: "It is putting a claim on a real-world asset, such as a share, bond, fund or gold bar, onto a blockchain as a token. The token trades on-chain, while the real asset sits with a custodian or legal vehicle."
+  - q: "What do you actually own when you buy a tokenized asset?"
+    a: "It depends on the legal structure. You may own a direct claim on the asset, a share in a fund or only a contractual promise from the issuer. Read the terms before assuming the token is the asset."
+  - q: "How does the price stay honest?"
+    a: "Oracles feed market prices and proof that the backing exists. If the oracle or custodian is wrong or dishonest, the token can trade away from its real value."
+  - q: "Can tokenized stocks trade 24/7?"
+    a: "The token can trade around the clock on-chain, but the underlying market, custody and settlement rules still have opening hours and legal constraints. You may not be able to redeem at 3 a.m. on a Sunday."
+---
+<blockquote>
+  <p><strong>Which “tokenization”?</strong> This article is about <strong>asset tokenization</strong>: putting real-world assets (RWAs) such as shares, bonds, funds and gold on a blockchain. It is <strong>not</strong> about tokenization in AI, where a large language model splits text into small pieces called tokens. Same word, two unrelated ideas. Everywhere below, “tokenization” means asset tokenization.</p>
+</blockquote>
+
+<p>It’s Saturday morning. The New York Stock Exchange has been closed since Friday evening, and it won’t open again until Monday. But Bilal, who has followed AIChainVerse from stablecoins to wallets to gas fees, opens the same crypto wallet he uses for USDC and buys $50 of Apple. Not a whole Apple share, just a slice of one. The trade settles in seconds, and the “Apple” now sits in his wallet next to his dollars.</p>
+
+<p>How is that possible? Apple didn’t move to a blockchain. No one cut a share certificate into pieces. What Bilal bought is a <strong>token</strong>: a digital record on a blockchain that stands for a real thing that lives somewhere else. Turning real things into tokens like this is called <strong>asset tokenization</strong> (not the AI kind, where language models split text into tokens), and the things themselves (shares, bonds, gold, property, funds) are called <strong>real-world assets</strong>, or <strong>RWAs</strong>.</p>
+
+<p>By the end of this article you’ll know exactly what happens between “a real Apple share in a custodian’s account” and “a token in Bilal’s wallet”: who holds the real asset, how the token is created, what rules travel with it, how the price stays honest, how it trades all weekend, and how Bilal gets his money back out. You’ll also know the question that matters most with any tokenized asset: <strong>what do you actually own?</strong></p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/93OGBwzR0Yc" title="What Is RWA Tokenization? How Stocks, Gold and Treasuries End Up on a Blockchain" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>A token.</strong> A token is an entry on a blockchain that says “this address holds this many units of this thing”. It’s like a line in a shared ledger that everyone can read but only the rules can change. Bitcoin is the blockchain’s own coin; a token is something created on top of a blockchain by a program. USDC, the digital dollar from our stablecoins video, is a token. A token is only as meaningful as the promise behind it.</p>
+
+<p><strong>A smart contract.</strong> A smart contract is a small program that lives on the blockchain and runs exactly as written. It’s like a vending machine: put in the right input and you get the output, with no clerk deciding. Token contracts keep the balances, create (mint) new tokens, destroy (burn) old ones, and can refuse transfers that break their rules.</p>
+
+<p><strong>How you own a share today.</strong> When you “own” Apple through a broker, you usually don’t hold a paper certificate. Your broker keeps a record that you own it, and behind the broker, a central securities depository (in the US, the Depository Trust Company, DTC) holds the shares in its own name. A US stock trade takes one business day to settle (called T+1, since May 2024). Tokenization changes where that ownership record lives and how fast it can move.</p>
+
+<h2 id="rwa-tokenization-in-one-sentence">RWA tokenization in one sentence</h2>
+
+<p>Asset tokenization is putting the ownership record of a real asset onto a blockchain as a token, so it can be held, split and moved like any other token, while the asset itself stays in the real world.</p>
+
+<p>Think of a cloakroom. You hand over your jacket (the real asset), and you get a numbered ticket (the token). The ticket is small, easy to carry and easy to hand to a friend. But the ticket is only worth something because someone trustworthy is holding the jacket, and because the rules say whoever has the ticket gets the jacket. Tokenization is a very fast, programmable cloakroom ticket. Everything good and everything risky about it comes back to two questions: who is holding the jacket, and what does the ticket really promise?</p>
+
+<h2 id="how-it-works">How it works</h2>
+
+<h3 id="step-1-the-real-asset-gets-a-legal-home">Step 1: The real asset gets a legal home</h3>
+
+<p>Before any code runs, there’s paperwork. An <strong>issuer</strong> (a company that creates the token) buys the real asset and puts it with a <strong>custodian</strong>, a regulated institution that holds assets safely for others. The issuer writes a legal document that says what each token gives its holder.</p>
+
+<p>For Bilal’s Apple token, the issuer buys real Apple shares and keeps them with a custodian, so that for every token in circulation there’s a real share (or the right fraction of one) sitting in an account. This is called <strong>1:1 backing</strong>. The xStocks tokens Bilal is using work this way: each token is backed one-to-one by a real share held with a regulated custodian.</p>
+
+<p>This step is why tokenization is not just “putting a stock on the blockchain”. The blockchain records the claim. The law and the custodian make the claim real.</p>
+
+<h3 id="step-2-a-smart-contract-mints-the-tokens">Step 2: A smart contract mints the tokens</h3>
+
+<p>Now the issuer deploys a token smart contract on a blockchain, such as Solana or Ethereum, and <strong>mints</strong> tokens: one token for each share it holds. When more people buy, it buys more shares and mints more tokens; when people cash out, it burns tokens and sells shares. The goal is that the number of tokens always matches the number of shares in custody.</p>
+
+<p>Tokens can be split into tiny pieces. That’s how Bilal can buy $50 of Apple: his wallet receives a fraction of one token, for example 0.2 of a token if one share costs $250 (illustrative numbers). With an ordinary broker, fractional shares depend on whether the broker offers them; with a token, splitting is built in.</p>
+
+<p>In the running example: Bilal swaps 50 USDC for a fraction of an Apple token. His wallet now shows two lines, USDC and Apple, both just tokens on the same blockchain.</p>
+
+<h3 id="step-3-the-rules-travel-with-the-token">Step 3: The rules travel with the token</h3>
+
+<p>A tokenized asset is still a financial product, so it comes with rules: who may buy it, in which countries, and what happens if a court orders a freeze. Tokenization can put those rules inside the token’s smart contract, so they’re checked on every transfer.</p>
+
+<p>On Ethereum there’s a standard for this called <strong>ERC-3643</strong>. It ties each holder’s wallet to a verified identity and checks a list of rules (identity checks, investor type, country) before every transfer goes through. If Bilal tried to send a token like this to a wallet that hasn’t been verified, the contract would simply refuse.</p>
+
+<p>Other tokens are looser. xStocks can move between ordinary wallets, but they’re offered only in permitted countries and <strong>not in the United States or to US persons</strong>, because they aren’t registered under US securities law. Whatever the design, most issuers keep some admin powers in the contract, such as pausing transfers or freezing a wallet. That isn’t a bug; it’s how the issuer obeys the law. But it means a tokenized stock is never as “unstoppable” as bitcoin.</p>
+
+<p>In the running example: Bilal can buy because his exchange offers the token in his region and the law there allows it. A friend in New York couldn’t buy the same token.</p>
+
+<h3 id="step-4-oracles-keep-the-price-and-the-backing-honest">Step 4: Oracles keep the price and the backing honest</h3>
+
+<p>A blockchain can’t see the stock market or a custodian’s vault by itself. <strong>Oracles</strong> bring outside data on-chain: the current price of Apple, and reports showing how many real shares the custodian holds. A check that the tokens in circulation match the assets in custody is called <strong>proof of reserves</strong>, and it’s often published regularly or fed on-chain by an oracle network such as Chainlink.</p>
+
+<p>Price data lets apps value Bilal’s token correctly. Reserve checks let anyone confirm that the jacket is still in the cloakroom.</p>
+
+<h3 id="step-5-it-trades-247-and-settles-in-seconds">Step 5: It trades 24/7 and settles in seconds</h3>
+
+<p>Because the token lives on a blockchain, it can move whenever the blockchain runs, which is always. On Saturday morning, Bilal’s trade settles in seconds, with no T+1 wait. He could send the token to another wallet, or, where apps allow it, use it as collateral in a DeFi app, just like USDC.</p>
+
+<p>There’s a catch hidden in “24/7”. The real Apple market is closed on Saturday. So the token’s weekend price comes from token traders guessing what Apple will open at on Monday. If big news breaks over the weekend, the token can drift away from the real share and then jump when the real market reopens. Bilal’s Saturday price is a good estimate, not the official one.</p>
+
+<h3 id="step-6-getting-out">Step 6: Getting out</h3>
+
+<p>When Bilal wants his money back, he usually sells the token on the exchange or swaps it back for USDC. The token itself goes to another buyer; nothing happens to the real share.</p>
+
+<p>Turning the token back into the real asset (called <strong>redemption</strong>) is often limited to verified, usually professional, customers who deal with the issuer directly. They return tokens, the issuer burns them, and they receive the share or its cash value. Retail holders like Bilal rely on someone else, usually the exchange or professional traders, standing ready to buy. That’s why the issuer’s ability to redeem matters even if Bilal never redeems himself: it’s what keeps the token’s price close to the real share.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>On Saturday, Bilal’s $50 of Apple went through every step. A real Apple share sits with a regulated custodian (Step 1). The issuer’s smart contract minted a token for it, and Bilal bought a fraction (Step 2). The token’s rules let him buy because his country is allowed (Step 3). Oracles priced it and reserve checks confirm the backing (Step 4). The trade settled in seconds while New York was closed (Step 5). When he sells, he swaps the token back to USDC; professional traders who can redeem with the issuer keep the price in line with the real share (Step 6).</p>
+
+<p>Real asset → custodian → token minted → rules checked → priced by oracles → traded 24/7 → sold or redeemed.</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li>
+    <p><strong>Myth:</strong> A stock token is the stock. <strong>Reality:</strong> It depends on the design. Many stock tokens are <strong>wrapped</strong>: you own a claim on the issuer (often a debt certificate or a contract that tracks the price), not a share in the company, and you usually can’t vote. In July 2025, Robinhood gave EU customers tokens linked to OpenAI and SpaceX. OpenAI said publicly that the tokens were “not a stake in the company” and that it hadn’t approved any transfer of its shares. Robinhood’s own terms said the tokens were contracts that follow the price. Other tokens are <strong>native</strong>: on 3 September 2025, Galaxy Digital put its actual SEC-registered Class A shares on Solana, with a registered transfer agent keeping the official shareholder list on-chain. Same word, “tokenized stock”, very different ownership.</p>
+  </li>
+  <li>
+    <p><strong>Myth:</strong> Tokenizing something makes it easy to sell. <strong>Reality:</strong> A token makes an asset easier to transfer, not easier to sell. Selling needs a buyer. A token for a slice of a building can sit unsold for months. Even Galaxy’s native shares started small: in early September 2025, 21 investors had tokenized 32,374 shares.</p>
+  </li>
+  <li>
+    <p><strong>Myth:</strong> Tokenization is just crypto speculation. <strong>Reality:</strong> The biggest and oldest use is boring on purpose: tokenized US Treasury bills and money market funds, held by funds, companies and crypto firms that want a safe, interest-earning asset that moves like a token. Wall Street’s own plumbing is joining in, too: in December 2025 the SEC gave the Depository Trust Company permission to pilot a tokenization service for large US stocks, Treasuries and major ETFs.</p>
+  </li>
+</ul>
+
+<h2 id="where-its-used-today">Where it’s used today</h2>
+
+<ul>
+  <li>
+    <p><strong>Tokenized Treasury funds.</strong> BlackRock launched BUIDL, a tokenized fund holding cash and US Treasury bills, on Ethereum in March 2024. It has since spread to other blockchains, including Solana and Avalanche, and held roughly $2.8–2.9 billion in mid-2026. Franklin Templeton’s money market fund, known by its token BENJI, has used a public blockchain to record its share ownership since 2021, the first US-registered fund to do so. Across the market, tokenized Treasuries passed $15 billion in May 2026.</p>
+  </li>
+  <li>
+    <p><strong>Tokenized stocks.</strong> Backed’s xStocks went live on 30 June 2025 with more than 60 tokenized US stocks and ETFs on Bybit, Kraken and Solana apps, each backed 1:1 by a real share. In December 2025, Kraken agreed to buy Backed. Tokenized stocks were the fastest-growing slice of the market in 2026, rising from about $0.68 billion in January to about $3.15 billion in September, and they make up about 82% of all RWA holders, because they’re the product ordinary people actually buy.</p>
+  </li>
+  <li>
+    <p><strong>Tokenized gold and commodities.</strong> Gold tokens, each tied to physical gold bars in a vault, let people hold a fraction of a bar and move it like any other token.</p>
+  </li>
+  <li>
+    <p><strong>The whole market.</strong> Tokenized real-world assets on public blockchains (not counting stablecoins) were worth roughly $38–39 billion in September–October 2026, up from about $10 billion at the start of 2025. Counts differ by data provider, because some include private credit and other assets, so treat the number as a size, not a precise score.</p>
+  </li>
+</ul>
+
+<h2 id="limits-and-risks">Limits and risks</h2>
+
+<ul>
+  <li><strong>The token is only as good as the promise behind it.</strong> If the custodian loses the asset, or the issuer fails or breaks its promise, no smart contract can conjure the share back. Read who the issuer is and what the legal document says you own.</li>
+  <li><strong>Where you live decides what you can buy.</strong> Many stock tokens are not offered to US persons, and rules differ country by country. Most tokenized funds also require identity checks, so this is permissioned finance, not open crypto.</li>
+  <li><strong>Weekend prices are guesses.</strong> When the real market is closed, the token’s price can drift from the real asset and jump when trading resumes.</li>
+  <li><strong>Selling needs buyers.</strong> Thinly traded tokens can be hard to sell at a fair price.</li>
+  <li><strong>Code and admin risk.</strong> Smart contracts can have bugs, oracles can fail, and bridges between blockchains have been hacked before. Issuers usually keep powers to pause, freeze or upgrade the token.</li>
+  <li><strong>Fakes.</strong> Anyone can create a token called “Apple”. When Galaxy launched its shares, it published the one official contract address and warned that tokens from any other address were fraudulent. Always check the contract address.</li>
+</ul>
+
+<h2 id="practitioners-note">Practitioner’s note</h2>
+
+<p>From the smart-contract side, a tokenized asset is a program with a legal department attached. The code enforces who can hold and transfer the token; the law enforces what the token is worth. So before trusting one, read the contract like an auditor would: who can mint new tokens, who can pause or freeze, whether it can be upgraded and by whom, and whether the total supply matches the custodian’s published reserves. The most important lines in a tokenized-asset contract are often not the transfer logic, but the admin roles.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>These are trends, not promises.</p>
+
+<ul>
+  <li><strong>Wall Street’s plumbing goes on-chain.</strong> The DTC said it expected to start rolling out its tokenization service in the second half of 2026, and Nasdaq has asked the SEC to let its members trade tokenized versions of stocks and ETFs alongside that pilot.</li>
+  <li><strong>More native shares.</strong> Galaxy showed that a public company can put its real shares on-chain. If more follow, “tokenized stock” will more often mean a real share, not a wrapper.</li>
+  <li><strong>Tokens as collateral.</strong> Expect tokenized Treasuries and stocks to be used more as collateral in trading and DeFi, because they move instantly and never close.</li>
+  <li><strong>Smaller slices of bigger things.</strong> Funds, bonds, private credit and property are next in line, but only where the law and the buyers are ready.</li>
+</ul>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>Tokenization moves the ownership record of a real asset onto a blockchain; the asset itself stays with a custodian.</li>
+  <li>Each token is created by a smart contract, often backed 1:1 by a real asset, and can be split into tiny pieces.</li>
+  <li>Rules (who may hold it, where, and whether it can be frozen) travel inside the token.</li>
+  <li>It trades 24/7 and settles in seconds, but weekend prices are estimates, and selling needs buyers.</li>
+  <li>Always ask: is this a wrapped claim or a native share, who holds the asset, and what is the official contract address?</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=93OGBwzR0Yc">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/11/09/your-crypto-wallet-holds-zero-crypto/">Your Crypto Wallet Holds Zero Crypto</a> and <a href="/blog/2026/11/18/what-is-a-dapp/">What Is a DApp?</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>Backed, xStocks go live on Bybit, Kraken and Solana DeFi (30 June 2025): https://backed.fi/news-updates/xstocks-are-going-live-tokenized-stocks-for-the-defi-era (checked 2026-11-10)</li>
+  <li>Solana Foundation, xStocks case study: https://solana.com/news/case-study-xstocks (checked 2026-11-10)</li>
+  <li>Kraken, agreement to acquire Backed (2 December 2025), incl. US-persons restriction: https://www.businesswire.com/news/home/20251202666578/en/Kraken-to-Acquire-Backed-Accelerating-xStocks-Expansion-and-Unlocking-Global-Demand-for-Tokenized-Equities (checked 2026-11-10)</li>
+  <li>The Block, Galaxy Digital tokenizes its SEC-registered shares on Solana: https://www.theblock.co/post/369186/galaxy-digital-tokenizes-shares-solana (checked 2026-11-10)</li>
+  <li>Blockworks, Galaxy tokenizes SEC-registered shares: https://blockworks.co/news/galaxy-tokenizes-sec-shares (checked 2026-11-10)</li>
+  <li>TechCrunch, OpenAI condemns Robinhood’s OpenAI tokens (2 July 2025): https://techcrunch.com/2025/07/02/openai-condemns-robinhoods-openai-tokens (checked 2026-11-10)</li>
+  <li>Ledger Insights, SEC green-lights stock tokenization via DTCC subsidiary (December 2025): https://www.ledgerinsights.com/sec-green-lights-stock-tokenization-via-dtcc-subsidiary/ (checked 2026-11-10)</li>
+  <li>SEC, Nasdaq tokenized securities filing (SR-NASDAQ-2025-072): https://www.sec.gov/files/rules/sro/nasdaq/2026/34-105047.pdf (checked 2026-11-10)</li>
+  <li>Franklin Templeton, five years of BENJI: https://www.franklintempleton.com/press-releases/news-room/2026/franklin-templeton-stellar-development-foundation-mark-five-years-of-benji-the-first-u.s.-registered-tokenized-money-market-fund (checked 2026-11-10)</li>
+  <li>Bitcoin.com News, BlackRock BUIDL ~$2.8B: https://news.bitcoin.com/finance/blackrock-buidl-2-8-billion-tokenized-treasury-crown/ (checked 2026-11-10)</li>
+  <li>Crypto Briefing, tokenized US T-bills pass $15B: https://cryptobriefing.com/tokenized-us-t-bills-all-time-high-15b/ (checked 2026-11-10)</li>
+  <li>Crypto Briefing, tokenized stocks are 82% of on-chain RWA holders: https://cryptobriefing.com/tokenized-stocks-82-percent-rwa-holders/ (checked 2026-11-10)</li>
+  <li>The Block Research, RWA tokenization in 2026: https://www.theblock.co/research/tokenization/rwa-tokenization-2026-tokenized-stocks-drive-next-phase-417702 (checked 2026-11-10)</li>
+  <li>ERC-3643 Association: https://www.erc3643.org/ (checked 2026-11-10)</li>
+</ul>

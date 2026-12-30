@@ -1,0 +1,240 @@
+---
+title: "Who Actually Runs a Blockchain? Nodes, Explained"
+description: "Every wallet depends on machines that check the rules. Here's what full, mining, light and archive nodes do, step by step, and why the network is harder to stop than you think."
+date: 2026-12-29 14:00:00 +0500
+image: /assets/img/blog/who-actually-runs-a-blockchain/who-actually-runs-a-blockchain-cover.jpg
+image_alt: "AIChainVerse cover: Who actually runs a blockchain? Nodes explained."
+tags: ["Blockchain", "Bitcoin", "Crypto", "Nodes", "Web3"]
+youtube_id: qjH414kFYS0
+video_date: 2026-10-21
+faq:
+  - q: "What is a blockchain node?"
+    a: "A computer that runs the blockchain's software: it keeps a copy of the rules and history, checks new transactions and blocks, and passes valid data to other nodes."
+  - q: "What is the difference between a full node and a light node?"
+    a: "A full node downloads and checks the whole chain for itself. A light node keeps only block headers and asks full nodes for proofs, which is useful on a phone but trusts other machines for some data."
+  - q: "Do you need to run a node to use Bitcoin?"
+    a: "No. Most people use wallets that talk to someone else's node. Running your own full node gives you the strongest check that the rules are being followed, but it costs disk space and bandwidth."
+  - q: "Who runs a blockchain?"
+    a: "No company. Thousands of independent people and organisations run nodes and, where the chain uses proof of work or staking, compete to produce blocks."
+---
+
+<p>Your bank has a headquarters, a server room and an admin who can freeze your account. Bitcoin and Ethereum have none of those. No head office, no master server, no admin password. And yet every few seconds, payments are checked, ordered and written down, and nobody gets to change them later.</p>
+
+<p>So who actually does that work? The answer is thousands of ordinary computers spread across the world, called <strong>nodes</strong>. Some sit in data centres, some sit under desks, and some are as small as a shoebox. None of them is in charge, and that’s exactly the point.</p>
+
+<p>Our running example: <strong>Ayesha pays her brother back 0.02 ETH from the wallet app on her phone.</strong> We’ll follow that one payment from her phone, through the network, into a block, and into history, and meet every kind of node along the way: the full node, the validator, the light node and the archive node.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/qjH414kFYS0" title="Who Actually Runs a Blockchain? Nodes, Explained" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>A blockchain is a shared ledger.</strong> A ledger is just a record of who paid whom. On a blockchain, that record is grouped into blocks, and each block is chained to the one before it with a cryptographic fingerprint (a hash). Change an old block and its fingerprint changes, which breaks the chain after it.</p>
+
+<p><strong>Rules, not referees.</strong> Every blockchain has rules written into its software: you can only spend coins you own, every payment needs a valid digital signature from the owner, and blocks must follow a fixed format. There is no referee to enforce them. Instead, each node enforces them for itself.</p>
+
+<p><strong>Peer-to-peer network.</strong> “Peer-to-peer” means computers talk directly to each other, with no central server in the middle. Each node connects to a handful of others (its peers) and passes messages along, a bit like news spreading through a group of friends. Within seconds, a message reaches the whole network.</p>
+
+<h2 id="a-blockchain-node-in-one-sentence">A blockchain node in one sentence</h2>
+
+<p>A node is any computer running the blockchain’s software, keeping its own copy of the ledger, checking everything against the rules, and passing valid data on to its peers.</p>
+
+<p>Think of a group project where every student keeps their own copy of the shared notebook. Nobody trusts a single “official” copy. When someone proposes a new page, every student checks it against the class rules before adding it to their own notebook. If someone tries to sneak in a fake page, everyone else simply refuses to copy it. The notebook is the blockchain; the students are the nodes.</p>
+
+<p>The software a node runs is called a <strong>client</strong>. Bitcoin’s most used client is Bitcoin Core. Ethereum has several independent clients written by different teams: execution clients such as Geth, Nethermind, Besu, Erigon and Reth, and consensus clients such as Lighthouse, Prysm, Teku, Nimbus, Lodestar and Grandine. Since Ethereum moved to Proof of Stake in 2022, a full Ethereum node runs one of each, side by side.</p>
+
+<p>Not every node does the same job. The four you’ll hear about most:</p>
+
+<ul>
+  <li><strong>Full node:</strong> downloads and verifies every block and transaction itself.</li>
+  <li><strong>Light node:</strong> keeps only block headers and asks full nodes for proofs.</li>
+  <li><strong>Archive node:</strong> a full node that also keeps every past state of the chain.</li>
+  <li><strong>Validator:</strong> on Proof of Stake chains, a node that locks up crypto to propose and vote on new blocks.</li>
+</ul>
+
+<h2 id="how-it-works">How it works</h2>
+
+<h3 id="step-1-the-phone-hands-the-payment-to-a-node">Step 1: The phone hands the payment to a node</h3>
+
+<p>Ayesha types her brother’s address and 0.02 ETH, then taps send. Her wallet signs the payment with her private key, producing a digital signature only she could have made.</p>
+
+<p>But here’s something most people don’t realise: her phone is almost certainly <strong>not</strong> a full node. A typical wallet app sends the signed payment to a node run by someone else, through what’s called an <strong>RPC endpoint</strong> (a remote procedure call: a web address where a node accepts requests). Often that node belongs to an infrastructure company such as Infura or Alchemy. If you run your own node, you can point your wallet at it instead.</p>
+
+<p>In our example: Ayesha’s signed payment leaves her phone and lands at a full node.</p>
+
+<h3 id="step-2-a-full-node-checks-the-rules-and-passes-it-on">Step 2: A full node checks the rules and passes it on</h3>
+
+<p>The full node doesn’t take the payment on trust. It checks it:</p>
+
+<ul>
+  <li>Is the signature valid, so it really came from Ayesha’s account?</li>
+  <li>Does her account hold at least 0.02 ETH plus the fee?</li>
+  <li>Is the <strong>nonce</strong> right? (A nonce here is a counter on each account. It makes every payment unique, so the same signed payment can’t be replayed twice.)</li>
+  <li>Is it well formed and within the size and fee limits?</li>
+</ul>
+
+<p>If anything fails, the node drops the payment and does <strong>not</strong> pass it on. Bad data dies at the first honest node it meets.</p>
+
+<p>Ayesha’s payment passes. The node puts it in its <strong>mempool</strong>, its waiting room of valid but unconfirmed payments, and gossips it to its peers. Each peer runs the same checks independently and passes it on again. Within seconds, thousands of nodes have Ayesha’s payment waiting in their own mempools. There is no single global mempool; every node keeps its own.</p>
+
+<h3 id="step-3-a-validator-puts-it-in-a-block">Step 3: A validator puts it in a block</h3>
+
+<p>On Ethereum, time is cut into 12-second <strong>slots</strong>. In each slot, the protocol picks one validator at random to <strong>propose</strong> the next block. That validator takes valid payments from its mempool, Ayesha’s among them, and assembles a block. Other validators, organised into committees, then check the block and <strong>attest</strong> to it, which means they sign a vote saying it’s valid.</p>
+
+<p>To become a validator you deposit at least <strong>32 ETH</strong> as a <strong>stake</strong>. Since the Pectra upgrade in 2025, a single validator can hold up to 2,048 ETH. The stake is the security deposit. Validators earn rewards for doing their job. Going offline costs small penalties. Cheating, such as signing two different blocks for the same slot, gets a validator <strong>slashed</strong>: part of its stake is destroyed and it is forced out of the validator set.</p>
+
+<p>Bitcoin does this step differently: instead of validators chosen at random, miners race to solve a guessing puzzle (Proof of Work), and the winner adds the block. Everything else in this article applies to Bitcoin nodes too.</p>
+
+<p>In our example: a randomly chosen validator includes Ayesha’s 0.02 ETH payment in its block, and committees of validators vote for it.</p>
+
+<h3 id="step-4-every-full-node-re-checks-the-block-for-itself">Step 4: Every full node re-checks the block for itself</h3>
+
+<p>This is the step that makes the whole system trustworthy. When the new block arrives, every full node <strong>re-executes every transaction in it</strong> and recalculates the result itself. It doesn’t matter who proposed the block or how many validators voted for it. If the block breaks a rule, for example by creating 1,000 ETH out of nowhere, every honest full node rejects it, and it never enters their copy of the ledger.</p>
+
+<p>The Bitcoin community has a slogan for this: <strong>“Don’t trust, verify.”</strong></p>
+
+<p>Ayesha’s block passes. Every full node adds it to its own copy, and the network now agrees that her brother has his 0.02 ETH. After about two epochs (an epoch is 32 slots, so about 13 minutes in all), the block is <strong>finalized</strong>: undoing it would require at least a third of all staked ETH to be destroyed.</p>
+
+<h3 id="step-5-a-light-node-confirms-it-on-the-phone">Step 5: A light node confirms it on the phone</h3>
+
+<p>How can Ayesha’s brother check the payment on his phone without storing the whole chain? With a <strong>light node</strong> (also called a light client).</p>
+
+<p>A light node downloads only the <strong>block headers</strong>, the short summaries at the top of each block. Every header contains a <strong>state root</strong>: a single fingerprint of every account balance on the chain, built with a Merkle tree (see our Merkle tree explainer). The light node asks a full node for a <strong>Merkle proof</strong>, a short chain of hashes linking one account’s balance to that root. If the proof fits the header, the balance is genuine, even though the full node that sent it isn’t trusted.</p>
+
+<p>On Ethereum, a light client also needs to know which headers are real. For that, the protocol randomly picks 512 validators about every 1.1 days to form a <strong>sync committee</strong>. Light clients accept headers signed by at least two-thirds of that committee. Helios, an open-source light client, uses this to turn data from an untrusted provider into data your device has checked itself.</p>
+
+<p>Light nodes can’t act as validators, and they rely on full nodes to answer their questions, but they can’t be fooled into accepting a fake balance.</p>
+
+<h3 id="step-6-an-archive-node-remembers-every-past-state">Step 6: An archive node remembers every past state</h3>
+
+<p>A year later, Ayesha opens a block explorer and asks: “What was my balance at the exact block where I paid my brother?”</p>
+
+<p>A regular full node can’t answer that easily. It keeps the current state of every account plus only recent history of the state (for example, Geth keeps about the last 128 blocks of state), and older states would have to be rebuilt. An <strong>archive node</strong> is a full node that verifies every block from the very first one and never deletes anything, so it can answer questions about any account at any point in history.</p>
+
+<p>That makes archive nodes the engines behind block explorers like Etherscan, analytics dashboards, tax tools and researchers. The cost is disk space: ethereum.org notes that the Erigon client can run a full Ethereum archive node in about 2 terabytes, and with other clients the archive state runs to many terabytes.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>Ayesha signs a 0.02 ETH payment on her phone, and her wallet hands it to a full node. That node checks the signature, balance and nonce, then gossips it to its peers, and within seconds thousands of nodes hold it in their mempools. A randomly chosen validator puts it in a block, and committees of validators vote for it. Every full node re-runs the block and adds it to its own copy, and about 13 minutes later it’s final. Her brother’s light wallet confirms the payment with headers and a Merkle proof, and an archive node can show the exact balance at that block forever.</p>
+
+<p>Phone → full node checks → gossip to peers → validator adds block → every full node re-checks → light node confirms → archive node remembers.</p>
+
+<h2 id="the-four-kinds-of-node-side-by-side">The four kinds of node, side by side</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Node</th>
+      <th>What it stores</th>
+      <th>What it does</th>
+      <th>Who runs it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Full node</td>
+      <td>Every block, current state</td>
+      <td>Verifies everything itself</td>
+      <td>Hobbyists, exchanges, wallets, RPC providers</td>
+    </tr>
+    <tr>
+      <td>Light node</td>
+      <td>Block headers only</td>
+      <td>Checks proofs against headers</td>
+      <td>Phone and browser wallets</td>
+    </tr>
+    <tr>
+      <td>Archive node</td>
+      <td>Every block and every past state</td>
+      <td>Answers any historical question</td>
+      <td>Block explorers, analytics, researchers</td>
+    </tr>
+    <tr>
+      <td>Validator</td>
+      <td>A full node plus a staking key</td>
+      <td>Proposes and votes on blocks, earns rewards</td>
+      <td>Solo stakers, staking services</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="how-big-is-the-network">How big is the network?</h2>
+
+<ul>
+  <li><strong>Ethereum:</strong> around 863,000 active validators with about 43.7 million ETH staked, according to beaconcha.in data reported in early October 2026. The count has been falling since Pectra let operators merge many 32 ETH validators into bigger ones, while the amount staked keeps rising. A validator is a key, not a machine: one computer can run many validator keys, so the number of physical machines is much smaller.</li>
+  <li><strong>Bitcoin:</strong> the Bitnodes crawler counted roughly 22,000 publicly reachable Bitcoin nodes in mid-2025, about two-thirds of them on the Tor network, and many more nodes that don’t accept incoming connections can’t be counted at all. (Bitnodes is being rebuilt in 2026 and had no live count when we checked.)</li>
+  <li><strong>Storage:</strong> the full Bitcoin blockchain was about 768 GB in September 2026 and grows by roughly 75 GB a year. For Ethereum nodes, the current hardware guidance (EIP-7870) is a 4 TB NVMe SSD, 64 GB of RAM, a modern multi-core CPU and about 50 Mbps down and 25 Mbps up.</li>
+</ul>
+
+<p>Why the number matters: the more independent nodes there are, in more places and running more different clients, the harder the network is to shut down, censor or rewrite. More nodes don’t make the chain faster; they make it harder to kill.</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li><strong>Myth:</strong> Every node is a miner or validator. <strong>Reality:</strong> Most nodes only verify. Every validator needs a node, but most full nodes never propose a block. A Bitcoin full node that doesn’t mine is still a full participant: it enforces the rules.</li>
+  <li><strong>Myth:</strong> Running a node pays you. <strong>Reality:</strong> Only miners and validators earn rewards. People run plain full nodes to verify their own payments, for privacy, to build apps, and to help keep the network independent.</li>
+  <li><strong>Myth:</strong> My wallet app is a node. <strong>Reality:</strong> Most mobile and browser wallets rely on someone else’s node through an RPC endpoint. That’s convenient, but you’re trusting that node to answer honestly, unless your wallet checks proofs like a light client.</li>
+  <li><strong>Myth:</strong> More nodes make the blockchain faster. <strong>Reality:</strong> Speed is set by the protocol’s rules (block time, block size). More nodes add resilience, not speed.</li>
+</ul>
+
+<h2 id="where-its-used-today">Where it’s used today</h2>
+
+<ul>
+  <li><strong>The Infura outage, November 11, 2020.</strong> Infura, the default provider behind MetaMask at the time, was running an outdated version of the Geth client. A long-dormant consensus bug split the chain at block 11234873, Infura’s nodes got stuck on the minority chain, MetaMask users had trouble, and exchanges including Binance paused ETH withdrawals. People running their own up-to-date nodes were unaffected. It became the textbook example of why depending on a single provider and a single client is risky.</li>
+  <li><strong>Client diversity on Ethereum.</strong> Because one client’s bug can split the chain, Ethereum aims for no single execution client to run more than a third of the network. Several independent teams (Geth, Nethermind, Besu, Erigon, Reth and others) maintain separate implementations of the same rules.</li>
+  <li><strong>Block explorers.</strong> Sites like Etherscan answer “what happened at block X?” questions, which needs archive data.</li>
+  <li><strong>Home nodes.</strong> Plug-and-play node kits and small home servers let non-experts run a Bitcoin or Ethereum node at home on a modest computer with a large SSD.</li>
+</ul>
+
+<h2 id="limits-and-risks">Limits and risks</h2>
+
+<ul>
+  <li><strong>The chain keeps growing.</strong> More data means bigger disks and longer sync times, which pushes out people with modest hardware. Every chain trades this off against capacity (see our Blockchain Trilemma post).</li>
+  <li><strong>Cloud concentration.</strong> Many nodes run in a few big cloud providers’ data centres. If those providers go down or are pressured, a large share of nodes goes with them.</li>
+  <li><strong>RPC dependence.</strong> Most users never touch a node directly. A handful of RPC providers serve a huge share of wallet traffic, which is a privacy concern (they see your IP address and requests) and a single point of failure, as 2020 showed.</li>
+  <li><strong>The validator entry ticket.</strong> 32 ETH is a lot of money for most people, so many stake through pooled services instead, which concentrates validator power.</li>
+  <li><strong>Light clients still lean on full nodes.</strong> They can’t be fooled about data, but they can be starved of it if they only connect to a few dishonest or offline peers.</li>
+</ul>
+
+<h2 id="practitioners-note">Practitioner’s note</h2>
+
+<p>When you build a dApp, the RPC endpoint is the most trusted piece of your stack that you didn’t write. Your app believes whatever balances and contract results it returns. Two habits help. First, ask for proofs where they matter: Ethereum’s <code>eth_getProof</code> call returns a Merkle proof for an account or storage slot that you can check against a block’s state root yourself. Second, don’t depend on one provider: fall back to a second endpoint or your own node. And if your app needs historical queries, such as balances or contract calls at old blocks, check that your provider actually serves archive data, because a regular full node won’t.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>These are directions the networks are moving in, not guarantees:</p>
+
+<ul>
+  <li><strong>Smaller nodes through history expiry.</strong> In July 2025, all Ethereum execution clients started supporting partial history expiry (EIP-4444), letting nodes drop pre-Merge block data and save roughly 300 to 500 GB. Full rolling history expiry is still being worked on.</li>
+  <li><strong>Sharing the data load.</strong> Ethereum’s Fusaka upgrade, live since December 3, 2025, introduced PeerDAS: instead of every node downloading all the extra “blob” data that rollups post, each node stores about one-eighth of it and samples small random pieces to confirm the rest is available.</li>
+  <li><strong>Stateless nodes.</strong> Researchers are working toward nodes that verify blocks without storing the whole state, using compact proofs. Proposals such as EIP-7864 (moving Ethereum’s state to a binary Merkle tree) are part of that path. This is active research, not a scheduled upgrade.</li>
+  <li><strong>Light clients everywhere.</strong> Projects like Helios aim to put a verifying light client inside everyday wallets, so “my wallet trusts someone’s node” becomes “my wallet checks for itself”.</li>
+</ul>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>No company runs a blockchain: thousands of independent nodes each keep a copy and check every rule themselves.</li>
+  <li>A full node verifies everything; a light node checks proofs against headers; an archive node remembers every past state; a validator stakes crypto to propose and vote on blocks.</li>
+  <li>Validators add blocks, but full nodes decide whether those blocks are valid. “Don’t trust, verify.”</li>
+  <li>Your wallet probably isn’t a node; it trusts someone else’s, unless it checks proofs.</li>
+  <li>More independent nodes and clients make a network harder to shut down or rewrite, not faster.</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=qjH414kFYS0">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/11/11/who-checks-a-bitcoin-payment/">Who Checks a Bitcoin Payment?</a> and <a href="/blog/2026/11/09/your-crypto-wallet-holds-zero-crypto/">Your Crypto Wallet Holds Zero Crypto</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>ethereum.org, Nodes and clients: https://ethereum.org/en/developers/docs/nodes-and-clients/ (checked 2026-10-21)</li>
+  <li>ethereum.org, Light clients: https://ethereum.org/en/developers/docs/nodes-and-clients/light-clients/ (checked 2026-10-21)</li>
+  <li>ethereum.org, Solo staking (32 ETH minimum, 2,048 ETH maximum, slashing, EIP-7870 hardware): https://ethereum.org/en/staking/solo/ (checked 2026-10-21)</li>
+  <li>ethereum.org, Client diversity: https://ethereum.org/en/developers/docs/nodes-and-clients/client-diversity/ (checked 2026-10-21)</li>
+  <li>Ethereum Foundation blog, Partial history expiry (July 8, 2025): https://blog.ethereum.org/2025/07/08/partial-history-exp (checked 2026-10-21)</li>
+  <li>The Block, Vitalik Buterin on Fusaka’s PeerDAS: https://www.theblock.co/post/372266/vitalik-buterin-fusaka-peerdas-ethereum-scaling (checked 2026-10-21)</li>
+  <li>a16z crypto, Building Helios: https://a16zcrypto.com/building-helios-ethereum-light-client/ (checked 2026-10-21)</li>
+  <li>The Block, Infura outage (Nov 11, 2020): https://www.theblock.co/post/84232/infura-outage-metamask-issues (checked 2026-10-21)</li>
+  <li>CryptoBriefing, Ethereum validator count falls to 863,000: https://cryptobriefing.com/ethereum-validator-count-falls-staked-eth-rises/ (checked 2026-10-21)</li>
+  <li>Bitnodes: https://bitnodes.io/ (live count unavailable 2026-10-21; mid-2025 snapshots used)</li>
+  <li>YCharts, Bitcoin blockchain size: https://ycharts.com/indicators/bitcoin_blockchain_size (checked 2026-10-21)</li>
+  <li>Bitcoin whitepaper (Simplified Payment Verification): https://bitcoin.org/bitcoin.pdf</li>
+</ul>

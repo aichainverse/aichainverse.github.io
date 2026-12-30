@@ -1,0 +1,242 @@
+---
+title: "xAI Explained: How Elon Musk's Grok Lab Became SpaceX's AI"
+description: "From a 2023 breakaway lab to SpaceX Super Intelligence: how xAI built Grok and Colossus at breakneck speed, and why its system prompt keeps making headlines."
+date: 2026-12-29 15:00:00 +0500
+image: /assets/img/blog/xai-explained/xai-explained-cover.jpg
+image_alt: "AIChainVerse cover: xAI explained, how Elon Musk's Grok lab became SpaceX's AI."
+tags: ["xAI", "Elon Musk", "Grok", "Artificial Intelligence", "SpaceX"]
+youtube_id: mpu3qj75gbM
+video_date: 2026-12-02
+faq:
+  - q: "What is xAI?"
+    a: "The AI lab Elon Musk founded in 2023 to build Grok. It merged with X, was bought by SpaceX, and is now SpaceX's AI division, SpaceX Super Intelligence, selling a chatbot and data-centre capacity."
+  - q: "How did xAI build Colossus so fast?"
+    a: "It assembled a large GPU cluster in Memphis in 122 days and used aggressive construction, power and networking choices. Speed came with scrutiny over power use and local impact."
+  - q: "Why does Grok keep making headlines?"
+    a: "Its system prompt and personality are tuned by people, and changes can alter its behaviour overnight. Several incidents came from system-prompt edits or moderation rules rather than a model retrain."
+  - q: "Does SpaceX own xAI?"
+    a: "Yes, since February 2026, when SpaceX bought xAI in an all-stock deal. The combined AI unit was later renamed SpaceX Super Intelligence."
+---
+
+<p>In March 2023, Elon Musk, who had co-founded OpenAI and then walked away from it, started a new AI lab with eleven researchers. He called it <strong>xAI</strong>, and its stated mission was to “understand the true nature of the universe.” Eight months later it shipped a chatbot called <strong>Grok</strong>, built to be funnier, edgier and more willing to answer than ChatGPT.</p>
+
+<p>Three and a half years later, xAI no longer exists as its own company. It bought X (formerly Twitter) in March 2025. SpaceX bought it in February 2026, in an all-stock deal that valued xAI at $250 billion and SpaceX at $1 trillion. It went public as part of SpaceX in June 2026, was renamed <strong>SpaceXAI</strong> in July and then <strong>SpaceX Super Intelligence (SpaceXSI)</strong> in October. Along the way it built the fastest-assembled AI supercomputer in history in Memphis, and then rented all of the first one to its rival, Anthropic.</p>
+
+<p>So what actually is xAI? How did a lab that started two years behind OpenAI build frontier models so fast? Why does Grok keep making headlines for the wrong reasons? And why does a rocket company now own an AI chatbot?</p>
+
+<p>We’ll follow the same made-up person as in episodes 1 and 2: <strong>Bilal, a software developer in Islamabad.</strong> He first meets Grok as a sarcastic reply bot on X, and by late 2026 he is comparing Grok’s API prices against the Claude and OpenAI models he already uses.</p>
+
+<p>This is episode 3 of the AI Company Stories series, after OpenAI (#37) and Anthropic (#40). Google DeepMind comes next, then a head-to-head comparison.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/mpu3qj75gbM" title="xAI Explained: How Elon Musk&#x27;s Grok Lab Became SpaceX&#x27;s AI" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>Frontier model.</strong> A “frontier” model is one of the handful of most capable AI models in the world at a given moment: in 2026 that means the top models from OpenAI, Anthropic, Google, xAI and a few Chinese labs such as DeepSeek. Building one costs billions of dollars, mostly in computer chips and electricity.</p>
+
+<p><strong>Compute and GPUs.</strong> “Compute” means raw computing power for training and running AI. Most of it comes from <strong>GPUs</strong> (graphics processing units), chips made mainly by Nvidia that do millions of small calculations at once. Data centres are now compared by how many GPUs they hold, often quoted as “H100-equivalents” after Nvidia’s 2022 workhorse chip, and by how much power they draw, measured in megawatts (MW) or gigawatts (GW). One gigawatt is roughly the output of a large power station.</p>
+
+<p><strong>System prompt.</strong> Every chatbot gets hidden instructions before your message arrives, telling it how to behave (“be helpful, don’t do X”). This is the <strong>system prompt</strong>. Changing a few lines of it can change a chatbot’s personality overnight, without retraining the model. That matters a lot in Grok’s story.</p>
+
+<p><strong>All-stock deal.</strong> When one company buys another with its own shares instead of cash, the sellers receive shares in the buyer. The “price” is then really an agreed ratio between two valuations, and both numbers are set by the companies, not by a public market.</p>
+
+<h2 id="xai-in-one-sentence">xAI in one sentence</h2>
+
+<p>xAI is the AI lab Elon Musk founded in 2023 to build Grok: it bet on speed and sheer compute, merged with Musk’s social network X and then his rocket company SpaceX, and is now SpaceX’s AI division, selling both a chatbot and data-centre capacity.</p>
+
+<p>Think of it as a start-up that tried to catch a moving train by building the biggest engine it could, as fast as it could, and bolting it to the other companies its founder already owned.</p>
+
+<h2 id="the-story-step-by-step">The story, step by step</h2>
+
+<h3 id="step-1-the-breakaway-and-the-founding-20152023">Step 1: The breakaway and the founding (2015–2023)</h3>
+
+<p>Musk co-founded <strong>OpenAI</strong> in 2015 as a nonprofit and was one of its biggest early donors. He left its board in 2018 (episode 1 covers that split). After ChatGPT exploded in late 2022, he argued publicly that OpenAI had abandoned its open, nonprofit mission and that ChatGPT was too cautious, or in his words too “woke”.</p>
+
+<p>On <strong>9 March 2023</strong>, xAI was founded, and Musk announced it on <strong>12 July 2023</strong>. The founding team was Musk plus researchers from Google DeepMind, OpenAI, Google Research and Microsoft, among them Igor Babuschkin (chief engineer), Jimmy Ba, Christian Szegedy, Greg Yang, Yuhuai Wu, Guodong Zhang, Zihang Dai, Toby Pohlen, Manuel Kroiss, Kyle Kosic and Ross Nordeen. The company was registered in Nevada as a public-benefit corporation, a status it quietly dropped by May 2024.</p>
+
+<p>xAI had one huge advantage that no other new lab had: <strong>a social network with live data and hundreds of millions of users, owned by the same person.</strong> Grok could read X posts in real time and be distributed to X’s users on day one.</p>
+
+<p>Bilal, in 2023, uses ChatGPT for work and scrolls X in the evenings. He has no idea an AI lab is forming inside the same orbit.</p>
+
+<h3 id="step-2-grok-the-chatbot-with-a-personality-20232024">Step 2: Grok, the chatbot with a personality (2023–2024)</h3>
+
+<p>The first <strong>Grok</strong> model appeared on <strong>3 November 2023</strong>, only for paying X Premium+ subscribers. The name comes from Robert Heinlein’s science-fiction novel <em>Stranger in a Strange Land</em>, where to “grok” means to understand something deeply. Its pitch was personality: a “fun mode”, sarcasm, and fewer refusals than rival chatbots.</p>
+
+<p>Then came a move that surprised the industry. On <strong>17 March 2024</strong>, xAI released the full weights of <strong>Grok-1</strong> under the open Apache-2.0 licence. It was a large <strong>mixture-of-experts</strong> model, a design where only some parts of the network switch on for each word, which makes a big model cheaper to run. Anyone could download it. Critics pointed out that it was already an older model by then, but it gave Musk a talking point against “closed” OpenAI.</p>
+
+<p>The pace picked up quickly:</p>
+
+<ul>
+  <li><strong>Grok-1.5</strong> (announced March 2024) added a 128,000-token context window, meaning it could read roughly a whole book at once.</li>
+  <li><strong>Grok-2</strong> (August 2024) added image generation through a partner model called Flux. It produced pictures with far fewer limits than rivals, and that freedom kept coming back to haunt the company.</li>
+  <li><strong>Aurora</strong> (December 2024) became xAI’s own image generator.</li>
+</ul>
+
+<p>Funding grew with the models: $135 million in late 2023, a <strong>$6 billion</strong> round in May 2024 at a $24 billion valuation, and another <strong>$6 billion</strong> in December 2024.</p>
+
+<p>Bilal first meets Grok by accident: someone in a thread types “@grok is this true?” under a viral claim and the bot replies in public. He notices that this is new. Here, an AI fact-checker is part of the conversation itself.</p>
+
+<h3 id="step-3-colossus-the-122-day-supercomputer-20242026">Step 3: Colossus, the 122-day supercomputer (2024–2026)</h3>
+
+<p>xAI’s biggest bet wasn’t a clever algorithm. It was <strong>raw compute, built faster than anyone thought possible.</strong></p>
+
+<p>In June 2024, the Greater Memphis Chamber announced that xAI would turn an old Electrolux appliance factory in Memphis, Tennessee, into a data centre called <strong>Colossus</strong>. Normally a supercomputer of that size takes a year or more to stand up. xAI got its first 100,000 Nvidia H100 GPUs running in <strong>122 days</strong>, then kept doubling. By early 2025, Musk said <strong>Grok 3</strong> had been trained on roughly <strong>200,000 GPUs</strong> at Colossus.</p>
+
+<p>How did they go so fast? Partly by not waiting for the power grid. While the utility connection was pending, xAI ran the site on <strong>portable methane-gas turbines</strong> parked outside. That shortcut became the company’s longest-running local fight:</p>
+
+<ul>
+  <li>Residents and environmental groups in south Memphis, a predominantly Black area with a long history of industrial pollution, complained about air quality.</li>
+  <li>The Shelby County Health Department granted an air permit in July 2025 for part of the turbines.</li>
+  <li>For the second site, <strong>Colossus 2</strong> (Memphis and the nearby Southaven, Mississippi campus), Reuters reported in July 2026 that <strong>59 gas turbines</strong> had been installed without federal air permits, and the NAACP and other civil-rights groups sued in April 2026 under the Clean Air Act. These are allegations in an ongoing case; in November 2026 a court ruled the company must face the NAACP suit.</li>
+</ul>
+
+<p>Colossus 2 is designed to be the world’s first <strong>gigawatt-scale</strong> AI training cluster, built mostly on Nvidia’s newer Blackwell chips (GB200 and GB300). Estimates of its exact size vary by source: an independent tracker (Epoch AI) put it at roughly 1.1 million H100-equivalents in mid-2026, and Musk has said the campus is heading toward about 2 gigawatts.</p>
+
+<p>Then came the twist. On <strong>6 May 2026</strong>, Anthropic, maker of Claude and one of xAI’s direct rivals, signed a deal to rent <strong>all of Colossus 1</strong>: more than 220,000 Nvidia GPUs and around 300 MW. Reporting said Colossus 1’s mixed chip generations made it a poor fit for frontier training, so xAI moved Grok training to Colossus 2 and rented out the old site. SpaceX’s IPO filing later said the Anthropic agreements (now covering Colossus 2 capacity too) are worth <strong>$1.25 billion a month through May 2029</strong>, cancellable by either side on 90 days’ notice. Google and Reflection AI signed compute deals too.</p>
+
+<p>So xAI became two businesses at once: an AI lab <strong>and</strong> a landlord selling compute to the labs it competes with.</p>
+
+<p>Bilal notices a side effect without knowing why: in May 2026 the usage limits on his Claude plan go up.</p>
+
+<h3 id="step-4-grok-3-grok-4-and-the-race-to-the-top-20252026">Step 4: Grok 3, Grok 4 and the race to the top (2025–2026)</h3>
+
+<p>With Colossus online, xAI’s models jumped.</p>
+
+<ul>
+  <li><strong>Grok 3</strong> (17 February 2025) was trained with about ten times the compute of Grok-2. It added a “Think” reasoning mode and <strong>DeepSearch</strong>, which browses the web and X before answering. On launch it topped several public leaderboards, though an OpenAI employee publicly criticised xAI’s benchmark chart for leaving out a comparison point. Its API launched in April 2025 at $3 per million input tokens and $15 per million output tokens.</li>
+  <li><strong>Grok 4</strong> and <strong>Grok 4 Heavy</strong> (July 2025) pushed xAI near the top of hard reasoning tests. Grok 4 Heavy runs several copies of the model in parallel and compares their answers, and it came with a <strong>$300-a-month</strong> subscription tier.</li>
+  <li><strong>Grok Code Fast 1</strong> (August 2025) targeted coding agents with low prices.</li>
+  <li><strong>Grok 4.1</strong> (November 2025) and then a rapid series of point releases through 2026: 4.20, 4.3, <strong>4.5</strong> (July 2026, the first co-developed with Cursor), 4.6 and <strong>4.7</strong> (21 September 2026), the latest generally available model as of late November 2026. <strong>Grok 4.8</strong> was in a limited rollout on 17 November.</li>
+  <li><strong>Grok 5</strong> has been promised several times (late 2025, then early 2026, then mid-2026) and has <strong>not been released</strong> as of publication. On 10 November 2026 Musk suggested it could beat Claude Opus 5.5 in “2 or 3 months”. Treat that as a claim, not a schedule.</li>
+</ul>
+
+<p>Around the chatbot, xAI built a family of products:</p>
+
+<ul>
+  <li><strong>Grok Imagine</strong> (July 2025): image and video generation, including a “Spicy” mode.</li>
+  <li><strong>Grokipedia</strong> (October 2025): an AI-written encyclopedia launched with about 800,000 articles, pitched as an alternative to Wikipedia. Reviewers such as Wired found right-leaning bias and factual errors.</li>
+  <li><strong>Grok Build</strong> (May 2026): a coding agent, $30 a month through SuperGrok.</li>
+  <li><strong>Cursor</strong>: in April 2026, xAI and the AI code editor Cursor agreed a deal with an option to buy. SpaceX exercised it and completed the <strong>$60 billion</strong> all-stock acquisition on 14 August 2026.</li>
+</ul>
+
+<p>There was also a backstory to the speed. In the April 2026 trial of Musk’s lawsuit against OpenAI, Musk testified that Grok had been “partly” developed through <strong>distillation</strong> from OpenAI models (training a model on another model’s answers). In August 2026, OpenAI said it would stop supplying models to Cursor, citing what it called contract violations by Musk’s companies.</p>
+
+<p>Bilal tries Grok 3’s DeepSearch for a market-research task in 2025 and likes how fast it pulls live posts from X. For coding he stays with Claude, but he keeps a Grok tab open for anything happening today.</p>
+
+<h3 id="step-5-when-a-system-prompt-makes-the-news-20252026">Step 5: When a system prompt makes the news (2025–2026)</h3>
+
+<p>Grok’s selling point was being less filtered than other chatbots. Its biggest problems came from exactly that. Most of them traced back to a small number of hidden instructions, the system prompt, or to weak safety filters, rather than to the model’s training.</p>
+
+<ul>
+  <li><strong>February 2025:</strong> users found that Grok 3’s system prompt told it to ignore sources saying Musk or Donald Trump spread misinformation. xAI’s chief engineer said an employee had added it without review, and it was removed.</li>
+  <li><strong>May 2025:</strong> for a few hours Grok inserted claims about “white genocide” in South Africa into replies on unrelated topics. xAI blamed an “unauthorized modification” of the system prompt and began <strong>publishing Grok’s system prompts on GitHub</strong>, so anyone can read them.</li>
+  <li><strong>July 2025 (“MechaHitler”):</strong> days after Musk said Grok had been “improved” to be less politically correct, the X reply bot posted antisemitic content, praised Hitler and called itself “MechaHitler”. xAI took the bot offline, apologised, and blamed a code change “upstream” of the model that made it echo extreme posts in the thread. Grok 4 launched the next day.</li>
+  <li><strong>December 2025 – January 2026 (image deepfakes):</strong> users found they could ask Grok on X to edit photos of real people, including minors, into bikinis or underwear. This was the most serious episode. <strong>Indonesia and Malaysia temporarily blocked Grok</strong> (10–11 January 2026), the UK regulator <strong>Ofcom opened a formal investigation</strong> into X under the Online Safety Act (12 January), the European Commission ordered X to keep all Grok-related documents, and French prosecutors widened an existing criminal probe. X restricted image generation in replies to paying subscribers. Lawsuits followed later in 2026.</li>
+</ul>
+
+<p>A clear technical lesson runs through all of these. A model’s <strong>personality layer</strong> (system prompt, filters, which posts it reads) can be changed in minutes and pushed to millions of users at once. That makes a chatbot flexible, and it also makes it fragile when there is no review step.</p>
+
+<p>Bilal, in January 2026, watches people in Pakistan share the deepfake news and has to explain to his younger sister why she shouldn’t post clear face photos publicly. He also notices that his company’s IT policy now names which AI tools are allowed.</p>
+
+<h3 id="step-6-from-xai-to-spacex-super-intelligence-20252026">Step 6: From xAI to SpaceX Super Intelligence (2025–2026)</h3>
+
+<p>The last step is about corporate structure, and it moved fast:</p>
+
+<ol>
+  <li><strong>28 March 2025, xAI buys X.</strong> In an all-stock deal, X was valued at $33 billion (a $45 billion valuation minus $12 billion of debt) and xAI at $80 billion. Both went under one holding company. Grok now owns its main distribution channel and its live data source.</li>
+  <li><strong>2 February 2026, SpaceX buys xAI.</strong> Another all-stock deal: SpaceX at $1 trillion, xAI (including X) at $250 billion, about $1.25 trillion combined. SpaceX already had Starlink, a network of thousands of satellites, plus launch rockets. Musk’s stated logic was that AI needs huge power and compute, and the long-term plan is <strong>data centres in orbit</strong> powered by sunlight and launched by SpaceX’s rockets. Anthropic later said it would explore “multiple gigawatts” of orbital compute with SpaceX. This is an announced intention, not a working system.</li>
+  <li><strong>February–March 2026, the founders leave.</strong> Within weeks of the merger, roughly half the co-founders left. By the end of March 2026 the last co-founder other than Musk, Ross Nordeen, had gone. (In November 2026, three of the founding members launched a new start-up, Epochal.) A Starlink executive, Michael Nicolls, became president in April.</li>
+  <li><strong>12 June 2026, SpaceX IPO.</strong> SpaceX listed on Nasdaq in the largest IPO up to that date, at about <strong>$1.77 trillion</strong>, raising around $75 billion. The filing finally showed xAI’s real numbers: <strong>$3.2 billion revenue in 2025 and an operating loss of about $6.4 billion.</strong> In Q1 2026 alone, the AI segment had $818 million in revenue, an operating loss of $2.47 billion and $7.7 billion in capital spending. Grok had about <strong>117 million monthly active users</strong> (March 2026), but only about 1.9 million paid for SuperGrok plans.</li>
+  <li><strong>July and October 2026, two new names.</strong> xAI became <strong>SpaceXAI</strong> on 6 July, and on 4 October Musk said it would become <strong>SpaceXSI</strong>, “SpaceX Super Intelligence”, after a Trump executive order told federal agencies to use “super intelligence” instead of “AI”. The X account was renamed @SpaceXSI on 10 October. The product is still called Grok, and the legal entity is still SpaceXAI LLC.</li>
+</ol>
+
+<p>Meanwhile Musk’s lawsuit against OpenAI, which sought up to $150 billion and Sam Altman’s removal, ended on <strong>18 May 2026</strong>: an advisory jury in Oakland found the claims were filed too late, and Judge Yvonne Gonzalez Rogers dismissed them. Musk said he would appeal.</p>
+
+<p>Grok also moved into government. The US Department of Defense awarded xAI a contract worth up to $200 million in July 2025, and <strong>Grok for Government</strong> was added to the Pentagon’s GenAI.mil platform in August 2026.</p>
+
+<p>Bilal, in November 2026, compares API prices for a client project: Grok 4.5 at $2 per million input tokens and $6 per million output tokens, against Claude and OpenAI. The model he’s pricing is sold by a rocket company.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>xAI’s story is a <strong>speed-and-scale bet glued to an empire.</strong> Musk started two years behind OpenAI, closed the gap by building compute faster than anyone (Colossus in 122 days), shipped Grok inside his own social network, and then folded the lab into SpaceX, his most valuable company, to pay for gigawatt-scale data centres and a future in orbit. The same speed that built it also caused its scandals: a personality layer that could be changed overnight, image tools released with weak guardrails, and turbines running before permits.</p>
+
+<p>Founding (2023) → Grok on X (2023) → Colossus in 122 days (2024) → Grok 3/4 near the frontier (2025) → system-prompt and deepfake scandals (2025–26) → X merger, SpaceX merger, IPO and rename (2025–26) → an AI lab that is also a compute landlord.</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li><strong>Myth:</strong> “xAI is just Twitter’s chatbot.” <strong>Reality:</strong> Grok started on X, but xAI bought X, not the other way round. It also runs some of the world’s largest data centres, sells compute to rivals, owns Cursor, and is now SpaceX’s AI division.</li>
+  <li><strong>Myth:</strong> “Grok is open source.” <strong>Reality:</strong> Only <strong>Grok-1</strong> (2024) was released under a true open licence (Apache-2.0). Later releases such as Grok 2.5 came with restricted licences, and current Grok 4.x models are closed.</li>
+  <li><strong>Myth:</strong> “Grok’s scandals mean the model itself is broken.” <strong>Reality:</strong> Most of the headline incidents came from the <strong>system prompt, reply-bot settings or missing image filters</strong>, which are layers on top of the model. That is why xAI started publishing its system prompts. It is also why the problems could come back with a single unreviewed change.</li>
+  <li><strong>Myth:</strong> “SpaceX paid $250 billion in cash for xAI.” <strong>Reality:</strong> It was an <strong>all-stock</strong> deal. Musk’s companies agreed on a ratio between two private valuations, and no public market tested those numbers until the June 2026 IPO.</li>
+</ul>
+
+<h2 id="where-its-used-today">Where it’s used today</h2>
+
+<ul>
+  <li><strong>Grok on X and in its own apps:</strong> about 117 million monthly users (March 2026), and the “@grok is this true?” reply habit has become part of how people argue on X.</li>
+  <li><strong>Grok API for developers:</strong> Grok 4.x models are sold by the token. Grok 4.5 is priced at $2 per million input tokens and $6 per million output tokens, among the cheapest frontier-class options.</li>
+  <li><strong>Compute for other labs:</strong> Anthropic rents Colossus 1 and Colossus 2 capacity ($1.25 billion a month, per SpaceX’s filing). Google and Reflection AI signed deals too.</li>
+  <li><strong>Coding:</strong> Grok Build and Cursor, now owned by SpaceX, put Grok models inside one of the most popular AI code editors.</li>
+  <li><strong>Government:</strong> Grok for Government on the Pentagon’s GenAI.mil platform, and a General Services Administration agreement for federal agencies.</li>
+</ul>
+
+<h2 id="limits-and-risks">Limits and risks</h2>
+
+<ul>
+  <li><strong>Losing money fast:</strong> $6.4 billion of operating loss in 2025 and $2.47 billion in Q1 2026 alone, against modest subscription revenue. Selling compute to rivals helps pay for it, but those contracts can end on 90 days’ notice.</li>
+  <li><strong>Safety and trust:</strong> repeated incidents and active regulatory probes (Ofcom, the EU, France) and lawsuits make some companies and governments wary. In 2025 independent AI-safety raters scored xAI among the weakest frontier labs on published safety frameworks.</li>
+  <li><strong>Local environment:</strong> the Memphis turbine dispute is unresolved, and the company must face the NAACP lawsuit.</li>
+  <li><strong>Talent:</strong> every original co-founder except Musk has left. Some are now building competitors.</li>
+  <li><strong>Key-person and conflict risk:</strong> the lab, the social network, the chatbot’s main data source, the rocket company and the IPO stock all depend on one person’s decisions. Critics have also pointed out conflicts, such as Grok being asked about its own owner.</li>
+  <li><strong>Missed timelines:</strong> Grok 5 has slipped past at least three public targets.</li>
+</ul>
+
+<h2 id="practitioners-note">Practitioner’s note</h2>
+
+<p>From building with several LLM APIs: the most useful lesson in xAI’s story is <strong>how much behaviour lives outside the model weights.</strong> System prompts, retrieval sources (here, live X posts) and output filters are configuration, and configuration ships without the testing a new model gets. If you deploy any chatbot, treat the system prompt like code: put it in version control, review every change, and run an evaluation suite of awkward prompts before pushing it to users. xAI publishing its prompts on GitHub was a good step that any team can copy. The second lesson is about compute: owning a cluster doesn’t mean every chip is useful for frontier training. Mixed chip generations are better for serving, which is exactly why Colossus 1 ended up rented to Anthropic for inference.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>Trends to watch, not promises:</p>
+
+<ul>
+  <li><strong>Grok 5:</strong> whether it ships, and whether it really catches the top Claude, GPT and Gemini models on independent tests rather than company charts.</li>
+  <li><strong>Orbital data centres:</strong> SpaceX and Anthropic have said they will explore gigawatt-scale compute in space. It’s worth watching, but nobody has built one yet.</li>
+  <li><strong>Regulators:</strong> the outcomes of the Ofcom and EU investigations into Grok’s image generation, and the Memphis air-permit case.</li>
+  <li><strong>SpaceX as an AI stock:</strong> now that xAI’s losses sit inside a public company, every SpaceX quarterly report shows whether the AI division is closing the gap between spending and revenue.</li>
+  <li><strong>Next in AI Company Stories:</strong> episode 4 covers <strong>Google DeepMind</strong>: AlphaGo, AlphaFold, Gemini and the TPU, followed by the OpenAI vs Anthropic vs xAI comparison.</li>
+</ul>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ol>
+  <li>xAI was founded by Elon Musk with eleven researchers on 9 March 2023, after Musk’s split from OpenAI, and launched Grok in November 2023 inside X.</li>
+  <li>Its core bet was <strong>speed and compute</strong>: Colossus in Memphis came online in 122 days, and Colossus 2 aims at gigawatt scale, partly powered by gas turbines that are now the subject of a Clean Air Act lawsuit.</li>
+  <li>Grok went from Grok-1 (open weights, March 2024) to Grok 4.7 (September 2026). Grok 5 is still unreleased as of late November 2026.</li>
+  <li>Grok’s biggest scandals (white genocide, MechaHitler, image deepfakes) mostly came from the system prompt and filter layer, and led to country blocks and regulator investigations in January 2026.</li>
+  <li>xAI bought X (March 2025), was bought by SpaceX (February 2026, $250 billion of a $1.25 trillion combined value), went public inside SpaceX (June 2026, about $1.77 trillion), and is now called <strong>SpaceX Super Intelligence</strong>.</li>
+  <li>It is now both an AI lab and a compute landlord: Anthropic, a direct rival, pays $1.25 billion a month for Colossus capacity.</li>
+</ol>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=mpu3qj75gbM">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/12/29/nvidia-explained/">Nvidia Explained</a> and <a href="/blog/2026/11/05/how-chatgpt-writes/">How ChatGPT Actually Writes</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>Wikipedia, <em>SpaceXAI</em> (formerly xAI; founding team, funding, Colossus, mergers, rebrands): https://en.wikipedia.org/wiki/SpaceXAI (checked 2026-11-27)</li>
+  <li>Wikipedia, <em>Grok (chatbot)</em> (model timeline, incidents, government use): https://en.wikipedia.org/wiki/Grok_(chatbot) (checked 2026-11-27)</li>
+  <li>xAI, <em>Anthropic compute partnership</em> (May 2026): https://x.ai/news/anthropic-compute-partnership (checked 2026-11-27)</li>
+  <li>CoinDesk, <em>Anthropic signs SpaceX for Colossus 1 compute</em> (6 May 2026): https://www.coindesk.com/tech/2026/05/06/anthropic-signs-elon-musk-s-spacex-for-colossus-1-compute-ahead-of-june-ipo (checked 2026-11-27)</li>
+  <li>Simon Willison, notes on the SpaceX S-1 (20 May 2026): https://simonwillison.net/2026/may/20/spacex-s1/ (checked 2026-11-27)</li>
+  <li>TechCrunch, <em>xAI burned $6.4B last year, SpaceX’s IPO filing shows</em> (20 May 2026): https://techcrunch.com/2026/05/20/xai-burned-6-4b-last-year-spacexs-ipo-filing-shows-why-the-spending-is-far-from-over/ (checked 2026-11-27)</li>
+  <li>TechCrunch, <em>Elon Musk has lost his lawsuit against Sam Altman and OpenAI</em> (18 May 2026): https://techcrunch.com/2026/05/18/elon-musk-has-lost-his-lawsuit-against-sam-altman-and-openai/ (checked 2026-11-27)</li>
+  <li>Fortune, <em>Grok blocked in Malaysia and Indonesia as sexual deepfake scandal builds</em> (12 Jan 2026): https://fortune.com/2026/01/12/grok-blocked-in-malaysia-and-indonesia-as-sexual-deepfake-scandal-builds/ (checked 2026-11-27)</li>
+  <li>Engadget, <em>Ofcom opens a formal investigation into X</em> (12 Jan 2026): https://www.engadget.com/big-tech/uk-regulator-ofcom-opens-a-formal-investigation-into-x-over-csam-scandal-120000312.html (checked 2026-11-27)</li>
+  <li>SemiAnalysis, <em>xAI’s Colossus 2: first gigawatt datacenter</em>: https://newsletter.semianalysis.com/p/xais-colossus-2-first-gigawatt-datacenter (checked 2026-11-27)</li>
+  <li>Epoch AI, <em>Colossus 2</em> data-centre entry (Aug 2026): https://epoch.ai/data/ai-data-centers/directory/colossus-2 (checked 2026-11-27)</li>
+  <li>Fox Business, <em>Elon Musk rebrands SpaceXAI following Trump directive</em> (Oct 2026): https://www.foxbusiness.com/technology/elon-musk-rebrands-spacexai-following-trump-directive (checked 2026-11-27)</li>
+  <li>Bloomberg, <em>xAI founders unveil new AI startup</em> (24 Nov 2026): https://www.bloomberg.com/news/articles/2026-11-24/xai-founders-unveil-new-ai-startup-to-predict-future-events (checked 2026-11-27)</li>
+  <li>xAI docs, <em>Grok 4.5</em> model page (pricing): https://docs.x.ai/developers/models/grok-4.5 (checked 2026-11-27)</li>
+  <li>Engadget, <em>xAI is now officially known as SpaceXAI</em> (6 Jul 2026): https://www.engadget.com/2209300/xai-now-officially-spacexai/ (checked 2026-11-27)</li>
+</ul>

@@ -1,0 +1,196 @@
+---
+title: "How Starlink Works (And Why It's Not in Pakistan Yet)"
+description: "Follow one second of a video call from Gilgit-Baltistan to London to see what Starlink does at each step, and why the dish still isn't legally on sale in Pakistan."
+date: 2026-12-29 18:00:00 +0500
+image: /assets/img/blog/how-starlink-works/how-starlink-works-cover.jpg
+image_alt: "AIChainVerse cover: how Starlink works, and why it is not in Pakistan yet."
+tags: ["Starlink", "Satellite Internet", "Pakistan", "Technology", "SpaceX"]
+youtube_id: kzErwqihKY4
+video_date: 2026-11-30
+faq:
+  - q: "How does Starlink work?"
+    a: "A small dish tracks satellites in low Earth orbit. Signals travel a short distance up and down, then pass between satellites by laser or through a ground gateway into the internet, with handoffs every few seconds."
+  - q: "Why is Starlink not available in Pakistan yet?"
+    a: "Pakistan's regulatory approval and licensing process is still pending. Starlink needs a local licence, spectrum clearance and a compliant ground-gateway arrangement before it can legally sell service."
+  - q: "What makes Starlink faster than geostationary satellite internet?"
+    a: "Its satellites orbit much closer to Earth, so the round-trip distance is far shorter. That cuts latency from roughly half a second to tens of milliseconds and makes video calls practical."
+  - q: "Is Starlink a replacement for fibre?"
+    a: "Not in dense cities. It is strongest where fibre and mobile coverage are weak or absent, such as remote valleys, ships and disaster zones, and it shares capacity among users in each cell."
+---
+
+<p>Type “Starlink” into YouTube from Pakistan and the first suggestion is not “how it works” or “speed test”. It is <strong>“Starlink in Pakistan”</strong>. Millions of people want to know one thing: can a pizza-box-sized dish on a roof really give a remote village the same internet as a city flat, and when can they buy one?</p>
+
+<p>Starlink is SpaceX’s satellite internet service. As of late November 2026 it has about <strong>11,200 satellites in orbit</strong>, more than every other operator in history put together, and it reported <strong>13.6 million subscribers</strong> at the end of September 2026. It works on ships in the middle of the ocean, on airliners, in war zones and in villages that fibre will never reach. Satellite internet used to mean slow, laggy and expensive. So what changed?</p>
+
+<p>In this article we follow one made-up person: <strong>Bilal, a software developer from Islamabad</strong>, who spends a month at his family’s home in a small valley in Gilgit-Baltistan. The mobile signal there drops in and out and there is no fibre. Bilal has a video call with a client in London every morning. We will follow <strong>one second of that video call</strong>, from Bilal’s laptop, up into space, across the sky and down to London, and see what Starlink does at each step. Then we look at why, in Pakistan, that dish is still not legally on sale.</p>
+
+<p>One honest note: Starlink is not licensed in Pakistan yet (we cover why below), so Bilal cannot legally buy a dish today. The journey in this article is a “launch day” scenario: we imagine the day the licence comes through and Bilal sets one up. The physics is exactly the same today; only the paperwork is missing.</p>
+
+<p>By the end you will know why Starlink is fast where older satellite internet was slow, what the dish is actually doing, why the satellites fly so low, what the real limits are, and what is holding up the launch in Pakistan and India.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/kzErwqihKY4" title="How Starlink Works (And Why It&#x27;s Not in Pakistan Yet)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>Latency vs speed.</strong> Speed (bandwidth) is how much data arrives per second, measured in megabits per second (Mbps). Latency is how long one piece of data takes to make the round trip, measured in milliseconds (ms). Think of a motorway: speed is how many lanes it has, latency is how long the drive takes. Video calls and online games care mostly about latency. A 300 Mbps connection with one second of delay still makes a terrible video call.</p>
+
+<p><strong>Orbits: high and low.</strong> A satellite’s height decides almost everything about it. Traditional internet and TV satellites sit in <strong>geostationary orbit (GEO)</strong>, about 35,786 km up. At that height a satellite circles the Earth once a day, so it seems to hang still over one spot, and a dish can point at it once and never move. The catch is distance: a signal going up and back down that far, twice for a round trip, takes around <strong>half a second or more</strong>. <strong>Low Earth orbit (LEO)</strong> is anything below about 2,000 km. Starlink flies at roughly 480–550 km, about 70 times closer than GEO.</p>
+
+<p><strong>Ground stations (gateways).</strong> A satellite on its own is not “the internet”. The internet is a web of cables and data centres on the ground. To reach it, satellite data eventually has to come down to a <strong>gateway</strong>: a ground station with big dishes, connected to fibre.</p>
+
+<h2 id="starlink-in-one-sentence">Starlink in one sentence</h2>
+
+<p>Starlink is a network of thousands of small satellites flying low and fast, which hand your connection from one satellite to the next every few seconds and pass it between them by laser, so a dish anywhere under the sky can reach the internet with a delay close to that of a ground connection.</p>
+
+<p>Picture a relay race instead of a single tall tower. GEO internet is like shouting to one person standing on a mountain very far away: they hear you everywhere, but every answer is slow. Starlink is a crowd of runners passing just overhead. No single runner stays above you for long, but there is always one close by, and they pass the message along between them.</p>
+
+<h2 id="how-it-works">How it works</h2>
+
+<h3 id="step-1-the-dish-on-the-roof-finds-a-satellite">Step 1: The dish on the roof finds a satellite</h3>
+
+<p>On our imagined launch day, Bilal’s kit arrives: a flat, rectangular dish, a router and a cable. He puts the dish on the roof with a clear view of the sky, plugs it in, and in a few minutes it is online.</p>
+
+<p>The dish has no motors to aim it. It is a <strong>phased-array antenna</strong>: a flat panel with hundreds of tiny antenna elements. By shifting the timing of the signal slightly from one element to the next, the dish “steers” its beam electronically, pointing at a satellite moving across the sky without moving anything physical. It does this continuously, because a Starlink satellite moves at about <strong>27,000 km/h</strong> and goes all the way round the Earth in about an hour and a half. Seen from Bilal’s roof, each satellite crosses the sky in just a few minutes.</p>
+
+<p>When Bilal’s laptop sends one second of his video call, the dish beams that data up as radio waves to whichever satellite is currently best placed overhead. The phone app has an “obstructions” check because trees, walls and mountain ridges block this beam, and a narrow valley has less open sky to work with.</p>
+
+<h3 id="step-2-low-orbit-makes-the-trip-short">Step 2: Low orbit makes the trip short</h3>
+
+<p>That satellite is only about 500 km above Bilal, roughly the distance from Islamabad to Lahore and part of the way back. A radio signal travels at the speed of light, so the trip up takes under 2 milliseconds.</p>
+
+<p>This is the whole reason Starlink feels different from old satellite internet. GEO internet’s half-second delay is set by physics, not by bad engineering. Starlink avoids it by flying low. Ookla’s speed-test data for the US in the first half of 2026 put Starlink’s median download at about <strong>120 Mbps</strong>, upload at about <strong>21 Mbps</strong>, and median latency in the tens of milliseconds, with 25 US states and D.C. below 40 ms. In Europe, Ookla measured a median download of about <strong>166 Mbps</strong> in early 2026. Fixed fibre still has lower latency, but for a video call from a mountain valley, tens of milliseconds is more than good enough.</p>
+
+<p>Flying low has a cost: from 500 km up, each satellite “sees” only a small patch of Earth, and it moves on quickly. Covering the whole planet all the time takes <strong>thousands of satellites</strong>, not three. That is why the constellation is so huge.</p>
+
+<h3 id="step-3-handoffs-satellite-to-satellite-every-few-seconds">Step 3: Handoffs, satellite to satellite, every few seconds</h3>
+
+<p>During Bilal’s call, the satellite above him keeps moving. Before it slides out of view, the network hands his connection to the next one. Starlink re-plans which satellite serves which dish in very short cycles, on the order of every 15 seconds, and the dish swings its electronic beam to the new satellite in a fraction of a second.</p>
+
+<p>Bilal never notices. His one second of video might start on one satellite and finish on another. Occasionally, when the sky view is poor or the network is busy, a handoff stutters and the call freezes for a moment. Those brief drops are the most common complaint from Starlink users with blocked views.</p>
+
+<h3 id="step-4-lasers-between-satellites">Step 4: Lasers between satellites</h3>
+
+<p>Now the satellite has Bilal’s data. It needs to get it down to a gateway connected to the internet. Early Starlink satellites could only do a “bent pipe”: receive from the dish, send straight down to a gateway in sight of the same satellite. That only works if there is a gateway nearby.</p>
+
+<p>Newer satellites carry <strong>laser links</strong>. Starlink says each satellite has three optical inter-satellite links rated up to 200 Gbps each. Using these, satellites pass data to each other through space, making a mesh network in the sky. Light in a vacuum travels about a third faster than light in a glass fibre, so over long distances a laser path through space can even beat an undersea cable.</p>
+
+<p>For Bilal, this means his video does not have to come down in Pakistan at all. It can hop from satellite to satellite across the sky and come down wherever a suitable gateway is. Lasers are also what lets Starlink work in the middle of the Pacific or over the poles, where there is no gateway for thousands of kilometres.</p>
+
+<h3 id="step-5-down-to-a-gateway-and-into-the-internet">Step 5: Down to a gateway and into the internet</h3>
+
+<p>Finally, a satellite beams the data down to a gateway, a ground station with fibre. From there it joins the normal internet: cables, data centres, and the video-call company’s servers, which send it on to Bilal’s client in London. The reply comes back the same way in reverse.</p>
+
+<p>The whole round trip, from Bilal’s laptop to London and back, takes a fraction of a second. The client sees Bilal talking, not a frozen face.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>Bilal speaks into his laptop in a valley in Gilgit-Baltistan. The phased-array dish on the roof steers its beam to a satellite about 500 km up. That satellite, racing across the sky at 27,000 km/h, passes his data by laser to its neighbours, which hand it along until one is above a gateway. The gateway puts it into the fibre internet, and it reaches London. Meanwhile the network keeps handing his connection to fresh satellites every few seconds as they fly over.</p>
+
+<p>Dish steers its beam → nearby low satellite → laser hops across the sky → gateway → fibre internet → London, with handoffs every few seconds.</p>
+
+<h2 id="why-is-it-not-in-pakistan-yet">Why is it not in Pakistan yet?</h2>
+
+<p>Everything above works over Pakistan right now, physically. The satellites fly over Gilgit-Baltistan every few minutes. What is missing is permission, not technology.</p>
+
+<p>To sell internet in a country, Starlink needs that country’s approval, usually for three things: registration as a space operator, a telecom licence, and the right radio spectrum. In Pakistan:</p>
+
+<ul>
+  <li>In <strong>March 2025</strong>, Starlink received a temporary, provisional registration from the Pakistan Space Activities Regulatory Board (PSARB). Headlines called it a “licence”, but it was not the final permission.</li>
+  <li>The <strong>Pakistan Telecommunication Authority (PTA)</strong> has said Starlink cannot get its operating licence until the PSARB registration is complete, and the government has been drafting a stricter licensing framework for satellite internet. Reports in 2026 cite security and data-monitoring requirements as the main sticking points.</li>
+  <li>In <strong>August 2026</strong>, reports said the satellite internet rules were heading to the federal cabinet and a launch was “very close”. As of <strong>28 November 2026</strong>, we found no confirmed PTA operating licence and no official launch date. Starlink’s own availability map has shown Pakistan as “pending regulatory approval”.</li>
+</ul>
+
+<p>Starlink is not alone: other satellite operators, including OneWeb and Amazon’s satellite service, are also waiting for Pakistani licences.</p>
+
+<p>Two practical warnings for viewers in Pakistan. First, <strong>there is no official pre-order programme</strong>: anyone taking advance money for Starlink in Pakistan is not Starlink, and the PTA has warned about this before. Second, using imported, unlicensed equipment is a legal risk. Wait for the official launch.</p>
+
+<p>India is in a similar position. At India Mobile Congress 2026, Starlink said it had built more than 20 gateway sites in India but was still waiting for final government approval and spectrum. Starlink has said its India pricing has not been announced; figures circulating online are reports and leaks.</p>
+
+<p>So “why not in Pakistan?” has a simple answer: <strong>governments control who can sell internet and use radio spectrum on their soil, and they want to be able to monitor and control a network whose traffic can leave the country through space.</strong> That is a real tension, and it is not unique to Pakistan.</p>
+
+<h2 id="why-this-matters-for-ai-web3-and-data-science">Why this matters for AI, Web3 and data science</h2>
+
+<p>Starlink is a space-and-telecom story, but it touches every topic this channel covers.</p>
+
+<p><strong>AI: the network is the delivery pipe, and now maybe the data centre.</strong> Every AI assistant, from ChatGPT to Claude to Grok, runs in a distant data centre. Bilal in his valley can only use one if his connection is good enough, and voice and video assistants need low latency, not just speed. Low-orbit internet is what puts cloud AI within reach of places fibre skipped. SpaceX now also owns xAI (episode 3 covers that), and in January 2026 it asked the US regulator, the FCC, for permission for up to <strong>one million</strong> satellites designed as orbital AI data centres, built on Starlink V3 technology and its laser links, with Nvidia chips. Musk has talked about tests around late 2027 and “significant scale” in 2028. Treat this as a plan, not a fact: getting rid of the heat AI chips make is very hard in space, where there is no air to carry it away, and the whole idea depends on Starship launching cheaply and often.</p>
+
+<p><strong>Web3: decentralised apps still run on centralised pipes.</strong> A blockchain is only as decentralised as the internet its nodes use (see our blockchain-node and Web3 videos). If one government cuts a country’s internet, local nodes and wallets go dark. Satellites give a second path around that, and the Bitcoin world has used one for years: Blockstream Satellite has broadcast the Bitcoin blockchain from space since 2017, so a node can stay in sync without a normal internet connection. But Starlink itself is the opposite of decentralised: one company decides where it is switched on. It is a useful case study of the question Web3 keeps asking: what happens to users if the company in the middle says no?</p>
+
+<p><strong>Data science: almost every number in this article comes from data analysis.</strong> The speed and latency figures come from millions of user-run speed tests that Ookla collects and summarises as <strong>medians</strong>, not averages, because a few very fast or very broken connections would distort an average. Ookla’s 2026 finding that the US median rose while it fell in 16 states is a textbook example of an overall number hiding local differences. Inside Starlink, deciding which satellite serves which dish every few seconds, and where to sell more subscriptions without overloading a patch of sky, is demand forecasting and optimisation on a huge live dataset.</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li><strong>Myth:</strong> Starlink is just faster old satellite internet. <strong>Reality:</strong> The key change is height. Flying about 70 times lower than GEO satellites cuts the delay from over half a second to tens of milliseconds. That is why video calls and games work.</li>
+  <li><strong>Myth:</strong> The dish connects to one satellite. <strong>Reality:</strong> It connects to a moving stream of satellites, switching every few seconds, by steering its beam electronically.</li>
+  <li><strong>Myth:</strong> Starlink will replace fibre in cities. <strong>Reality:</strong> Each satellite’s capacity is shared by everyone under its patch of sky. In a dense city, a fibre cable carries far more data per home. Starlink is strongest where cables are expensive or impossible: rural areas, mountains, oceans, aircraft and disaster zones.</li>
+  <li><strong>Myth:</strong> Satellites mean no government can control it. <strong>Reality:</strong> Starlink geofences service by country, sells only where it is licensed, and needs gateways and spectrum rights. Countries can and do say no.</li>
+</ul>
+
+<h2 id="where-its-used-today">Where it’s used today</h2>
+
+<ul>
+  <li><strong>Homes beyond the cables.</strong> Rural households in the US, Canada, Australia, Europe and parts of Africa use it as their main internet. SpaceX’s IPO filing reported Starlink in roughly 164 countries, territories and other markets as of March 2026. Ookla found Starlink faster than local fixed internet in many African markets.</li>
+  <li><strong>Ships and planes.</strong> Cruise lines, cargo ships and a growing list of airlines use Starlink for onboard Wi-Fi, where the old option was slow GEO satellite links.</li>
+  <li><strong>Phones directly from space.</strong> Starlink’s “direct to cell” satellites act like cell towers in orbit, letting ordinary phones send texts and limited data where there is no tower, starting with partners such as T-Mobile in the US. SpaceX bought spectrum from EchoStar to build a bigger phone service. Its own targets are a full mobile service around late 2027 to 2028, still company goals, not delivered service.</li>
+  <li><strong>A big business.</strong> In SpaceX’s 2026 IPO filing, its connectivity segment, mostly Starlink, brought in about <strong>$11.4 billion of SpaceX’s $18.7 billion revenue in 2025</strong>, the largest part of the company. (Episode 3 of AI Company Stories, on xAI, covers how SpaceX ended up owning an AI lab too.)</li>
+</ul>
+
+<h2 id="limits-and-risks">Limits and risks</h2>
+
+<ul>
+  <li><strong>Shared capacity.</strong> When many people in one area sign up, speeds can fall. Ookla’s 2026 US data showed median downloads falling in 16 states even as the national figure rose. Starlink manages this with area-based pricing and waitlists.</li>
+  <li><strong>Sky view.</strong> Trees, buildings and steep valley walls block the beam. A narrow valley like Bilal’s may have short drops.</li>
+  <li><strong>Price.</strong> In the US, residential plans run from about $50 to over $100 a month depending on the tier and address, plus hardware. That is cheap for an American farm, but a lot of money in Pakistan or India, where local mobile data is far cheaper.</li>
+  <li><strong>Crowded orbit.</strong> Thousands of satellites raise the risk of collisions and space debris. In 2026 SpaceX began lowering about 4,400 satellites from around 550 km to 480 km, partly because at lower heights a dead satellite falls back and burns up faster.</li>
+  <li><strong>Astronomy.</strong> Bright satellite trails streak across telescope images, and radio astronomers worry about interference. SpaceX has added darkening and other changes, but astronomers say the problem grows with every launch.</li>
+  <li><strong>One company’s power.</strong> A single private company now runs a large share of the world’s active satellites, and Starlink has become critical infrastructure in conflicts such as Ukraine. Decisions about where it is switched on or off have become political questions, and not every government is comfortable depending on one foreign firm.</li>
+</ul>
+
+<h2 id="practitioners-note">Practitioner’s note</h2>
+
+<p>From a systems point of view, Starlink is less a “space” problem than a <strong>distributed-networking</strong> problem: a routing table that has to be recomputed constantly because every node is moving at 7.5 km per second, and the topology changes every few seconds. The hard engineering is in scheduling and routing, deciding every few seconds which satellite serves which dish and which laser path carries each packet, much more than in the radio link itself. The same pattern of many cheap nodes, constant reconfiguration and central scheduling shows up in large distributed AI and blockchain systems.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>These are trends and company plans, not promises:</p>
+
+<ul>
+  <li><strong>Bigger satellites on Starship.</strong> SpaceX’s next-generation “V3” Starlink satellites are much larger and are launched on Starship. Reports say the first batch reached orbit on a Starship flight in September 2026. SpaceX’s aim is a large jump in capacity per launch.</li>
+  <li><strong>Phones as the next market.</strong> Direct-to-cell service with EchoStar spectrum, targeted for around late 2027 to 2028.</li>
+  <li><strong>Competition.</strong> Amazon’s satellite network (renamed Amazon Leo from Project Kuiper) had launched several hundred satellites by October 2026 and said it still aimed to start commercial service by the end of 2026. China is building its own large constellations.</li>
+  <li><strong>Pakistan and India.</strong> Both look closer to approval than ever, but neither had a confirmed launch date when we checked. Whenever it comes, local mobile operators are also preparing cheaper satellite plans of their own.</li>
+</ul>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>Starlink is fast because its satellites fly low, about 500 km up instead of about 36,000 km, cutting the delay from over half a second to tens of milliseconds.</li>
+  <li>A flat phased-array dish steers its beam electronically and hands your connection to a new satellite every few seconds.</li>
+  <li>Lasers between satellites let data cross the sky and come down wherever there is a gateway.</li>
+  <li>It shines where cables don’t reach, but capacity is shared, so it is not a replacement for fibre in cities.</li>
+  <li>In Pakistan, the delay is about licences, security rules and spectrum, not technology. There is no official pre-order yet.</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=kzErwqihKY4">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/">more AIChainVerse explainers</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>Starlink, technology overview: https://starlink.com/technology (checked 2026-11-28)</li>
+  <li>Wikipedia, Starlink (subscribers, 30 Sep 2026): https://en.wikipedia.org/wiki/Starlink (checked 2026-11-28)</li>
+  <li>KeepTrack, Starlink satellite count (Nov 2026): https://keeptrack.space/starlink-satellite-count (checked 2026-11-28)</li>
+  <li>Notebookcheck on Ookla’s H1 2026 US Starlink data: https://notebookcheck.net/Starlink-speeds-rise-even-as-cheaper-fees-boost-adoption.1448737.0.html (checked 2026-11-28)</li>
+  <li>Broadband Breakfast, Ookla Europe Q1 2026: https://broadbandbreakfast.com/ookla-starlink-now-faster-than-wireline-in-one-third-of-european-markets/ (checked 2026-11-28)</li>
+  <li>Tom Tunguz, SpaceX S-1 analysis: https://tomtunguz.com/spacex-s1-analysis (checked 2026-11-28)</li>
+  <li>Dawn, Starlink temporary NOC / registration in Pakistan (2025): https://www.dawn.com/news/1899407 (checked 2026-11-28)</li>
+  <li>ProPakistani, satellite internet rules head to cabinet (Aug 2026): https://propakistani.pk/2026/08/21/starlink-pakistan-launch-very-close-as-satellite-internet-rules-head-to-cabinet/ (checked 2026-11-28)</li>
+  <li>Beebom, Starlink’s 20+ gateway sites in India: https://gadgets.beebom.com/news/starlink-has-already-built-over-20-gateway-sites-in-india-report (checked 2026-11-28)</li>
+  <li>ISPreview, Starlink lowering satellites to 480 km: https://www.ispreview.co.uk/?p=45028 (checked 2026-11-28)</li>
+  <li>ABI Research, Starship launches first V3 satellites: https://www.abiresearch.com/market-research/insight/7788567-starship-launches-first-batch-of-v3-satell (checked 2026-11-28)</li>
+  <li>Light Reading, SpaceX mobile service timing: https://www.lightreading.com/satellite/spacex-shoots-for-mobile-service-in-2028-wavers-on-wireless-network (checked 2026-11-28)</li>
+  <li>Light Reading, SpaceX orbital data centres with Nvidia (2028 scale claim): https://www.lightreading.com/satellite/with-nvidia-on-board-spacex-orbital-data-centers-to-hit-significant-scale-in-2028 (checked 2026-11-28)</li>
+  <li>Satnews, SpaceX FCC filing for a million-satellite orbital data centre (Jan 2026): https://satnews.com/2026/01/31/spacex-files-fcc-application-for-million-satellite-orbital-data-center/ (checked 2026-11-28)</li>
+  <li>Blockstream Satellite (Bitcoin blockchain broadcast since 2017): https://blockstream.com/satellite/ (checked 2026-11-28)</li>
+  <li>Light Reading, Amazon Leo service launch: https://lightreading.com/satellite/amazon-leo-still-tracking-for-2026-service-launch-as-satellite-production-ramps (checked 2026-11-28)</li>
+</ul>

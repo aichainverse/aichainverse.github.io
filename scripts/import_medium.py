@@ -70,12 +70,16 @@ ARTICLES = {
     }},
     "06-who-checks-a-bitcoin-payment": {"date": "2026-11-11 09:00:00 +0500"},
     "07-nobody-hacked-the-blockchain": {"date": "2026-11-12 09:00:00 +0500"},
+    "08-what-is-a-dapp": {"date": "2026-11-18 09:00:00 +0500", "links": {
+        "YouTube: DApp explainer": "https://www.youtube.com/watch?v=uE3ExzhKpbw",
+    }},
 }
 
 # Links to the Medium copy of an article point at the copy on this site instead.
 MEDIUM_TO_FOLDER = {
     "your-crypto-wallet-holds-zero-crypto-cf44c00861bf": "05-your-crypto-wallet-holds-zero-crypto",
     "who-checks-a-bitcoin-payment-when-theres-no-bank-ff59f7aeda4b": "06-who-checks-a-bitcoin-payment",
+    "nobody-hacked-the-blockchain": "07-nobody-hacked-the-blockchain",
 }
 
 YOUTUBE = re.compile(r"https://(?:www\.)?(?:youtube\.com/(?:watch\?v=|shorts/)|youtu\.be/)([\w-]{11})")

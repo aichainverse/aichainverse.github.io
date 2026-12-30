@@ -13,6 +13,17 @@ layout: default
     <div class="prose">
       {{ content }}
     </div>
+    {%- if page.faq %}
+    <section class="post-faq">
+      <h2>{{ t.sections.faq | default: "Frequently asked questions" }}</h2>
+      {%- for item in page.faq %}
+      <div class="faq-item">
+        <h3>{{ item.q }}</h3>
+        <p>{{ item.a }}</p>
+      </div>
+      {%- endfor %}
+    </section>
+    {%- endif %}
     {%- if page.shorts %}
     <section class="post-shorts">
       <h2>{{ t.sections.shorts }}</h2>
@@ -31,3 +42,30 @@ layout: default
     {%- endif %}
   </div>
 </article>
+{%- if page.faq %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+  {%- for f in page.faq %}
+    {"@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ f.a | jsonify }}}}{% unless forloop.last %},{% endunless %}
+  {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+{%- if page.youtube_id %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "thumbnailUrl": [{{ page.image | absolute_url | jsonify }}],
+  "uploadDate": {{ page.video_date | date_to_xmlschema | jsonify }},
+  "embedUrl": "https://www.youtube-nocookie.com/embed/{{ page.youtube_id }}",
+  "contentUrl": "https://www.youtube.com/watch?v={{ page.youtube_id }}"
+}
+</script>
+{%- endif %}

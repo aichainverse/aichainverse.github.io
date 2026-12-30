@@ -1,0 +1,180 @@
+---
+title: "Why Are Nvidia Chips a National-Security Issue?"
+description: "Follow one rack of eight GPUs from a Malaysian data centre to see how the AI chip war works, and why people are now part of the attack surface."
+date: 2026-12-29 11:00:00 +0500
+image: /assets/img/blog/ai-chip-war-explained/ai-chip-war-explained-cover.jpg
+image_alt: "AIChainVerse cover: the AI chip war and why Nvidia chips are a national-security issue."
+tags: ["Artificial Intelligence", "Nvidia", "Semiconductors", "Geopolitics", "Export Controls"]
+youtube_id: cE2Av36mZMs
+video_date: 2026-11-15
+faq:
+  - q: "Why are Nvidia chips a national-security issue?"
+    a: "Top-end GPUs can train military and surveillance AI, and the advanced chips and manufacturing tools needed to make them sit in a few allied companies and countries. Export controls treat them as strategic assets."
+  - q: "How do chips still reach China despite export controls?"
+    a: "Official channels for lower-end chips, third-country transshipment and smuggling, and older or repurposed hardware. Each route creates a trail that investigators follow."
+  - q: "Can the US track a chip after it is sold?"
+    a: "Nvidia has built optional fleet-management software that can roughly estimate a GPU's location from reply timing, but customers must install it, it cannot switch a chip off, and it had not been released as of the latest reporting."
+  - q: "Who is targeted by the chip war?"
+    a: "Not only companies. Executives, board members and their meetings, travel and contacts are treated as national-security questions because a single person can influence who gets chips and how investigations are handled."
+---
+
+<p>On Monday 9 November 2026, Nvidia’s shares fell about 4.3%, wiping close to 200 billion dollars off the company’s value in a day. The trigger was not a bad product or a weak quarter. Over the weekend, Nvidia’s board had opened an independent investigation into whether its chief executive, Jensen Huang, had been targeted by a foreign intelligence operation. Within days, three committees of the US House of Representatives asked Huang for a closed-door briefing. On Thursday 12 November, Nvidia announced that Huang, who co-founded the company in 1993 and had run it for 33 years, had resigned as CEO and left the board. Nvidia’s shares fell about 12% in early trading that day.</p>
+
+<p>Why would a company that makes computer chips be treated like a defence contractor? Because the chips Nvidia designs, called GPUs, have become the engine of modern AI, and the United States and China both believe that whoever controls AI computing power will shape the economy and the military balance of the coming decades. Nvidia sits in the middle of that fight.</p>
+
+<p>This article explains the “chip war” by following one machine. Call it <strong>Server S-1</strong>: a rack server with eight top-end Nvidia GPUs, ordered for a data centre in Johor, Malaysia. Server S-1 is a teaching example, not a real machine, but every route it could take below has really happened, according to court cases, company filings and news investigations. By the end you will know why a chip can be a national-security issue, how the US tries to control where chips go, the three ways chips still reach China, and why the people at the top of these companies have become targets too.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/cE2Av36mZMs" title="Why Are Nvidia Chips a National-Security Issue?" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="what-you-need-to-know-first">What you need to know first</h2>
+
+<p><strong>Why AI needs GPUs.</strong> A GPU (graphics processing unit) was built to draw video-game graphics by doing thousands of small calculations at the same time. Training an AI model is the same kind of work: trillions of multiplications, done in parallel, over weeks. In our large language model video we saw that a model learns by adjusting billions of numbers; GPUs are the machines that do that adjusting. Today’s frontier AI models are trained on tens of thousands of GPUs at once. The amount of this computing power you can get, called <em>compute</em>, is one of the biggest limits on how good your AI can be.</p>
+
+<p><strong>The chip supply chain has chokepoints.</strong> No single country makes an advanced AI chip alone. Nvidia, an American company, designs the GPU. TSMC in Taiwan manufactures it. TSMC’s most advanced factories depend on lithography machines (machines that print circuits with light) made by ASML in the Netherlands, and on American chip-design software. The fastest memory stacked next to the GPU comes mostly from South Korea. A <em>chokepoint</em> is a step that only one or two companies in the world can do. Control a chokepoint, and you can decide who gets the finished product.</p>
+
+<p><strong>What an export control is.</strong> An <em>export control</em> is a government rule that says certain goods can’t be sent to certain countries or customers without a licence. In the US, the Commerce Department’s Bureau of Industry and Security (BIS) writes and enforces these rules for technology. It also keeps the <em>Entity List</em>, a blacklist of foreign companies and institutions that need special permission to receive American technology. Because almost every advanced chip uses American designs, software or tools somewhere, US rules can reach chips that are made and sold entirely outside the US.</p>
+
+<h2 id="the-chip-war-in-one-sentence">The chip war in one sentence</h2>
+
+<p>The chip war is the US using its control of a few chokepoints in the chip supply chain to slow China’s access to the most powerful AI computing, while China tries to buy it, rent it, route around the rules, or build its own.</p>
+
+<p>Think of it like the rules on enriched uranium, but for computing. The material itself isn’t a weapon, but it’s the scarce ingredient that decides who can build the most powerful things. So governments track who sells it, who buys it, and where it ends up. The difference is that a GPU is the size of a book, sells by the hundreds of thousands, and can be used from the other side of the world over the internet.</p>
+
+<h2 id="how-it-works">How it works</h2>
+
+<h3 id="step-1-the-chokepoint-why-nvidia-matters-so-much">Step 1: The chokepoint (why Nvidia matters so much)</h3>
+
+<p>Nvidia’s GPUs, together with its CUDA software that most AI developers write their code for, have become the standard tool for training large AI models. That makes Nvidia one of the most valuable companies in the world, worth about 5 trillion dollars in mid-2026, and it makes Nvidia’s product line a strategic map: the newest generation (called Blackwell) is the most powerful, the previous one (Hopper, including the H100 and H200) is still extremely capable, and older or cut-down chips sit below.</p>
+
+<p>Server S-1 holds eight Blackwell-class GPUs. They were designed in California, manufactured by TSMC in Taiwan, and assembled into a server by a server maker. At this point the machine is perfectly legal. The question is where it goes next.</p>
+
+<h3 id="step-2-the-rulebook-2022-to-2025">Step 2: The rulebook (2022 to 2025)</h3>
+
+<p>In October 2022, the US imposed sweeping limits on selling advanced AI chips, and the tools to make them, to China. Before those rules, China made up nearly a quarter of Nvidia’s revenue, according to CNBC. The rules set performance thresholds: chips above a certain speed and connection bandwidth need a licence for China, and licences are generally refused.</p>
+
+<p>Nvidia responded by designing China-only chips that stayed just under the limits, such as the A800 and H800. In October 2023 the US tightened the thresholds to catch those too. Nvidia designed another China chip, the H20. In April 2025 the US required licences for the H20 as well, and Nvidia warned of about 5.5 billion dollars in charges for orders it couldn’t fill. By October 2025, Huang said Nvidia was “100% out of China” for its top data-centre chips.</p>
+
+<p>China pushed back in its own ways. In July 2025 China’s internet regulator summoned Nvidia over what it called security concerns with the H20. In September 2025 China’s market regulator announced a preliminary finding that Nvidia had broken China’s anti-monopoly law in connection with an earlier acquisition.</p>
+
+<p>For Server S-1, this means one thing: it cannot legally be shipped to a data centre in China. Malaysia, though, is not China, and in 2024 and 2025 shipping a server to Malaysia did not need the same licence.</p>
+
+<h3 id="step-3-the-bargaining-chip-2025-to-2026">Step 3: The bargaining chip (2025 to 2026)</h3>
+
+<p>The rules then became a negotiation. In December 2025, President Trump said Nvidia could sell its H200 chip to Chinese customers if the US government received a 25% cut of the sales. In January 2026 the Commerce Department moved H200 applications for China to case-by-case review, and the US went on to license H200 sales to large Chinese firms including Alibaba, Tencent and ByteDance. The newest Blackwell chips stayed restricted.</p>
+
+<p>Then Beijing said no. In January 2026, Reuters reported that Chinese customs had been told not to let H200 chips into the country, and Chinese companies were told to avoid buying them unless necessary, steering them toward domestic chips such as Huawei’s Ascend line. In Nvidia’s quarter ending July 2026, H200 shipments to China were less than 1% of its data-centre revenue, according to its SEC filing. China, including Hong Kong, was about 8% of Nvidia’s revenue that quarter, and Nvidia’s forecasts assume zero from China.</p>
+
+<p>So by late 2026, Washington is willing to sell a slightly older chip, Beijing is refusing to buy it in bulk, and both sides want the newest chips: the US to keep them, China to get them. Server S-1, full of the newest chips, is exactly the kind of machine both sides care about.</p>
+
+<h3 id="step-4-three-ways-chips-still-reach-china">Step 4: Three ways chips still reach China</h3>
+
+<p>Export controls leak. There are three main routes, and Server S-1 could take any of them.</p>
+
+<p><strong>Route 1, the reroute (smuggling).</strong> Ship the server legally to a country with looser rules, then quietly send it on to China. US prosecutors have brought several cases like this. In October 2026, a California businessman was arrested and charged with smuggling about 300 million dollars of Nvidia-equipped servers to China via Malaysia and Singapore. In March 2026, prosecutors charged a co-founder of server maker Supermicro and two others with allegedly routing about 2.5 billion dollars of servers with Nvidia H200 and B200 GPUs to China through a Southeast Asian front company. Prosecutors allege that thousands of dummy servers were staged to fool auditors and that serial-number labels were removed with hair dryers. He has pleaded not guilty; one co-defendant reportedly pleaded guilty in October 2026. Supermicro itself was not charged and says it is cooperating. These are charges, not convictions.</p>
+
+<p><strong>Route 2, the remote rental (cloud access).</strong> Don’t move the server at all. Leave Server S-1 in Johor and let a customer in China rent it over the internet. The chips never cross China’s border, so for a long time no export rule clearly applied. In May 2026, according to reports, the Commerce Department issued guidance that China-headquartered companies need a licence to use Blackwell and H200 chips abroad, including through the cloud. Bills in Congress, such as the Remote Access Security Act, would write remote access into the law.</p>
+
+<p><strong>Route 3, the paper trail (opaque buyers).</strong> Sell to a company whose ownership and customers are hard to see. This is where <strong>Megaspeed</strong> comes in. Megaspeed is a Singapore-based cloud company, originally incorporated in 2015 as 7Road International. In October 2025, US Senator Tom Cotton described it as a spin-off of a Chinese state-linked company and asked the Commerce Department to investigate it. According to New York Times reporting, a company linked to Megaspeed bought at least 4.8 billion dollars of advanced AI equipment, including Nvidia systems, between June 2024 and February 2026, with nearly 2 billion dollars of chips in data centres in Malaysia and Indonesia that are alleged to serve Chinese customers remotely. Bloomberg reported in December 2025 that Megaspeed had imported 50,000 more Nvidia chips than Nvidia had counted in its data centres. Singapore police opened an investigation in October 2025, and US authorities are reported to be investigating too.</p>
+
+<p>Megaspeed denies wrongdoing, says inspections by US and Malaysian authorities and by Nvidia found no violations, and has said it will cooperate with US investigations. Nvidia has said it visited Megaspeed, found no evidence of diversion, and has called the diversion allegations “thoroughly investigated and debunked”. Malaysia’s trade minister said his ministry had not been shown evidence that the linked Malaysian company broke Malaysian law. None of this has been proven in court.</p>
+
+<h3 id="step-5-can-you-track-a-chip">Step 5: Can you track a chip?</h3>
+
+<p>If chips leak through reroutes, rentals and opaque buyers, why not just track every chip? That’s the idea behind the <strong>Chip Security Act</strong>, a bill first introduced in May 2025. It would require advanced AI chips to carry location verification before they are exported. One proposed method is delay-based: a server sends the chip a message and measures how long the answer takes to come back. Signals can’t travel faster than light, so a chip that answers too slowly can’t be where it claims to be. The bill doesn’t prescribe a method.</p>
+
+<p>As of publication, the bill has not become law; the full House and Senate have not voted on it. The Semiconductor Industry Association, whose members include Nvidia, opposes it, arguing that rushing “complex, costly, and unproven” security features could undermine trust in American chips. Nvidia has said it can’t track its hardware after it’s sold. In December 2025 it confirmed it had built optional fleet-management software that could estimate a GPU’s location, roughly to the country, from reply timing; customers would choose to install it, it can’t switch chips off, and it hadn’t been released as of the latest reports.</p>
+
+<p>For Server S-1, location verification could catch Route 1, a server that physically moved to China. It would do nothing about Route 2: a server that stays in Johor, exactly where it says it is, while someone in China rents it.</p>
+
+<h3 id="step-6-people-are-part-of-the-attack-surface">Step 6: People are part of the attack surface</h3>
+
+<p>When a product is this strategic, the people who run the company become intelligence targets too. That’s why boards and governments talk about <em>key-person risk</em>: the danger that one person’s judgement, access or relationships can affect a whole company, or a country’s policy.</p>
+
+<p>In November 2026, Jensen Huang acknowledged a personal relationship that press reports linked to a former Megaspeed executive. US officials, as reported by the New York Times, believe she was working for Chinese intelligence; those claims are unconfirmed, China calls them “groundless smears”, and she has not been charged. Nvidia’s board formed a committee of independent directors, with the law firm Wachtell Lipton, to investigate whether Huang was targeted by a foreign intelligence operation. Nvidia says it has no reason to believe US national security or its confidential information was compromised. The FBI is reportedly looking into the matter, and three House committees asked Huang for a closed-door briefing on Megaspeed.</p>
+
+<p>On 12 November 2026, Nvidia announced that the board had accepted Huang’s resignation as President, CEO and director, effective immediately. The company’s filing gives no reason. Chief financial officer Colette Kress is interim CEO while staying CFO, the board is searching for a permanent CEO among internal and external candidates, and former Synopsys CEO Harvey Jones became Nvidia’s first-ever board chair. Who leads Nvidia next, and whether that changes its approach to China, is now one of the open questions of the chip war.</p>
+
+<p>The point here is not anyone’s private life. It’s that in the chip war, a CEO’s meetings, travel and contacts are treated as national-security questions, because a CEO can influence who gets chips, how investigations are handled, and what a government decides.</p>
+
+<h2 id="putting-it-together">Putting it together</h2>
+
+<p>Server S-1 starts as eight Blackwell-class GPUs designed in California and made in Taiwan. US export rules say it can’t go to a data centre in China. Washington has offered China an older chip, the H200, for a 25% cut, and Beijing has largely refused it while pushing its own chips. So Server S-1 ships legally to Johor. From there it could stay and be rented honestly to local customers. It could be relabelled and smuggled into China, the route in the court cases above. It could stay in Johor and be rented remotely by a lab in China, the gap regulators are now trying to close. Or it could be bought by a company whose owners and customers are hard to see, which is what the Megaspeed allegations are about. Location tracking might catch the smuggled server, but not the rented one. And because so much depends on decisions at the top, the people running the companies become targets as well.</p>
+
+<p>Chokepoint → rulebook → bargaining → reroute, rental or paper trail → tracking → people as targets.</p>
+
+<h2 id="common-misconceptions">Common misconceptions</h2>
+
+<ul>
+  <li><strong>Myth:</strong> “Export controls have stopped China’s AI.” <strong>Reality:</strong> They have slowed and raised the cost of access to the newest chips, but they leak, and Chinese labs have adapted. DeepSeek reported training its V3 model in late 2024 on about 2,000 H800 chips, a China-specific Nvidia GPU, by squeezing more out of each chip. Huawei is building its own AI chips and systems.</li>
+  <li><strong>Myth:</strong> “If a chip never enters China, China can’t use it.” <strong>Reality:</strong> Through the cloud, a chip in Malaysia, Indonesia or Europe can be rented from Beijing. Remote access is now the main gap the rules are trying to close.</li>
+  <li><strong>Myth:</strong> “Every chip can already be tracked like a phone.” <strong>Reality:</strong> Today, chipmakers say they can’t follow a GPU after it’s sold. Location verification is a proposal, not the law, and even if it passes it wouldn’t stop remote rental.</li>
+</ul>
+
+<h2 id="where-it-shows-up-today">Where it shows up today</h2>
+
+<ul>
+  <li><strong>US court cases.</strong> The Supermicro co-founder case (charged March 2026, about 2.5 billion dollars, trial moved to March 2027) and the California smuggling case (arrested October 2026, about 300 million dollars) show the reroute route. Both are charges, not convictions.</li>
+  <li><strong>Megaspeed.</strong> A Singapore cloud company under investigation in Singapore and reportedly the US over alleged diversion of Nvidia chips. It denies wrongdoing.</li>
+  <li><strong>Beijing’s H200 block.</strong> The US licensed H200 sales; China’s customs and regulators held them back, and H200 shipments to China were under 1% of Nvidia’s data-centre revenue in the quarter ending July 2026.</li>
+  <li><strong>Huawei Ascend and DeepSeek.</strong> China’s answer: build domestic chips and train efficient models on fewer, weaker GPUs.</li>
+</ul>
+
+<h2 id="limits-and-risks">Limits and risks</h2>
+
+<ul>
+  <li><strong>Controls push China to build its own.</strong> Every restriction gives Chinese companies a reason to stop depending on American chips, and Beijing is actively steering buyers to domestic alternatives. In the long run, that could shrink the very chokepoint the rules rely on.</li>
+  <li><strong>Enforcement is hard.</strong> GPUs are small, valuable and sold through layers of server makers, distributors and cloud providers. Investigators have to prove where a machine went and who used it, often across several countries.</li>
+  <li><strong>Business versus security.</strong> Nvidia loses sales, the US government has asked for a cut of the sales it does allow, and allies such as Malaysia and Singapore are asked to police trade on America’s behalf. Critics on both sides say the rules are either too loose or too costly.</li>
+  <li><strong>Unfinished stories.</strong> The Nvidia board investigation, the Megaspeed investigations and the court cases are all open. Some figures in this article come from reporting and short-seller claims and may change.</li>
+</ul>
+
+<h2 id="practitioners-note">Practitioner’s note</h2>
+
+<p>From the AI side, two things stand out. First, compute is not the only lever. Better training methods, mixture-of-experts models and distillation (training a small model to copy a big one) let teams do more with fewer chips, which is exactly how export controls get partly worked around without breaking any rule. Second, the hard problem is not where a chip sits, but who is using it. In decentralized and federated AI, the computers that train a model can be owned by many different parties in many countries, and they coordinate over the network. That’s great for sharing compute, and it’s also why “remote access” is the real frontier of export control: verifying who is behind a training job is much harder than verifying where a box is.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>These are things to watch, not certainties.</p>
+
+<ul>
+  <li><strong>Nvidia’s own investigation and congressional briefings.</strong> The board committee’s findings, and the closed-door briefing requested by House committees, could change how Nvidia handles sales to intermediaries.</li>
+  <li><strong>Remote-access rules.</strong> Expect the US to keep tightening rules on renting advanced chips to China-headquartered companies through the cloud, and Congress to debate bills such as the Remote Access Security Act and the GAIN AI Act.</li>
+  <li><strong>Chip tracking.</strong> The Chip Security Act could advance, or chipmakers could adopt voluntary location tools first.</li>
+  <li><strong>Beijing’s choice.</strong> Whether China lets H200s in at scale, or keeps steering its companies to Huawei and other domestic chips.</li>
+  <li><strong>The next generation.</strong> Each new Nvidia generation restarts the question of what is allowed, for whom, and at what price.</li>
+</ul>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>AI runs on compute, and the most powerful compute comes from a few chokepoints: Nvidia’s designs, TSMC’s factories and ASML’s machines.</li>
+  <li>The US uses export controls to keep the newest chips out of China; China responds by refusing older ones and building its own.</li>
+  <li>Chips still leak three ways: rerouted shipments, remote rental through the cloud, and opaque buyers.</li>
+  <li>Location tracking could catch a smuggled server, but not a rented one.</li>
+  <li>In the chip war, even a CEO is treated as a national-security question. Many of the current cases are allegations under investigation, not proven facts.</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=cE2Av36mZMs">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/12/29/nvidia-explained/">Nvidia Explained</a>.</em></p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>Nvidia Form 8-K, CEO transition (12 Nov 2026): https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm (checked 2026-11-13)</li>
+  <li>TechCrunch, Nvidia’s Jensen Huang resigns, CFO Colette Kress named interim CEO: https://techcrunch.com/2026/11/12/nvidias-jensen-huang-resigns-chipmaker-names-cfo-colette-kress-as-interim-ceo/ (checked 2026-11-13)</li>
+  <li>CNBC, Jensen Huang’s affair with alleged Chinese spy further complicates Nvidia’s China problem (export-control history, H200 25% deal, China revenue share, Megaspeed): https://www.cnbc.com/2026/11/10/jensen-huang-nvidia-china-ties.html (checked 2026-11-12)</li>
+  <li>CNBC, What we know so far about Nvidia partner Megaspeed’s Asia footprint: https://www.cnbc.com/2026/11/12/nvidia-megaspeed-alice-huang-jensen-.html (checked 2026-11-12)</li>
+  <li>CNBC, Nvidia investigates CEO Jensen Huang’s relationship with alleged Chinese spy: https://www.cnbc.com/2026/11/08/nvidia-jensen-huang-investigation-china-spy.html (checked 2026-11-12)</li>
+  <li>NBC News, Nvidia opens investigation (share drop, board committee): https://www.nbcnews.com/tech/tech-news/nvidia-ceo-jensen-huang-investigation-rcna608148 (checked 2026-11-12)</li>
+  <li>NBC News, Megaspeed pledges to cooperate with US investigation: https://www.nbcnews.com/tech/tech-news/megaspeed-statement-nvidia-jensen-huang-alice-us-exports-chips-china-rcna608939 (checked 2026-11-12)</li>
+  <li>Fortune, 2 scandals, 1 destination: why Nvidia can’t shake China smuggling allegations (Supermicro case, Megaspeed, congressional briefing): https://fortune.com/2026/11/10/2-scandals-1-destination-why-nvidia-cant-shake-china-smuggling-allegations/ (checked 2026-11-12)</li>
+  <li>Senator Tom Cotton, letter asking Commerce to investigate Megaspeed (October 2025): https://www.cotton.senate.gov/news/press-releases/cotton-to-lutnick-investigate-chinese-government-spin-off-megaspeed-for-skirting-us-export-laws (checked 2026-11-12)</li>
+  <li>Tom’s Hardware (citing Reuters), Chinese customs told to block H200 imports (January 2026): https://www.tomshardware.com/tech-industry/chinese-customs-told-to-block-h200-imports-report-claims-directive-would-effectively-ban-the-nvidia-ai-chip-from-china (checked 2026-11-12)</li>
+  <li>Nvidia Form 10-Q for the quarter ended 26 July 2026 (China revenue, H200 shipments): https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm (checked 2026-11-12)</li>
+  <li>Trucking News / court reporting, California man charged in 300 million dollar Nvidia chip smuggling case: https://www.ttnews.com/articles/calif-man-charged-nvidia-chips (checked 2026-11-12)</li>
+  <li>The Foundation for American Innovation, The Chip Security Act: https://www.thefai.org/posts/the-chip-security-act-a-bipartisan-solution-to-chip-smuggling (checked 2026-11-12)</li>
+  <li>Reuters via MarketScreener, Nvidia builds location verification tech that could help fight chip smuggling (December 2025): https://www.marketscreener.com/news/nvidia-builds-location-verification-tech-that-could-help-fight-chip-smuggling-ce7d51d3dd8cf725 (checked 2026-11-12)</li>
+  <li>Fortune, China’s antitrust finding on Nvidia’s Mellanox deal (September 2025): https://fortune.com/2025/09/15/china-nvidia-mellanox-antitrust-trade-trump-tariffs-talks-beijing-washington (checked 2026-11-12)</li>
+  <li>Tom’s Hardware, Nvidia writes off 5.5 billion dollars as US restricts H20 (April 2025): https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-writes-off-usd5-5-billion-in-gpus-as-us-govt-chokes-off-supply-of-h20s-to-china (checked 2026-11-12)</li>
+  <li>The Wire China, To track or not to track: https://www.thewirechina.com/2025/05/25/to-track-or-not-to-track-the-latest-question-unsettling-americas-ai-chipmakers/ (checked 2026-11-12)</li>
+  <li>DeepSeek-V3 technical report (training on H800 GPUs): https://arxiv.org/abs/2412.19437 (checked 2026-11-12)</li>
+</ul>

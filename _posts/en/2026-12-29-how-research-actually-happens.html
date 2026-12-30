@@ -1,0 +1,198 @@
+---
+title: "How Research Actually Happens: From Gap to Published Paper"
+description: "A first-year master's guide to research: picking a topic, finding a gap in the literature, testing an idea, and getting through peer review."
+date: 2026-12-29 09:00:00 +0500
+image: /assets/img/blog/how-research-actually-happens/how-research-actually-happens-cover.jpg
+image_alt: "AIChainVerse cover: How Research Actually Happens, from gap to published paper."
+tags: ["Research", "Academia", "Machine Learning", "Data Science", "PhD"]
+youtube_id: GUWWU9Nf7Mw
+video_date: 2026-11-20
+faq:
+  - q: "How do I find a research gap?"
+    a: "Look at the assumptions your field takes for granted, then ask where they break in the real world: messy data, a real user, an attacker or a fixed budget. A gap that breaks under real-world constraints is usually less crowded."
+  - q: "Does my research question need a hypothesis?"
+    a: "Yes. A useful hypothesis has numbers in it and can be proven wrong. For example: with 20% wrong labels, a simple correction recovers at least half of the lost accuracy."
+  - q: "Should I do a PhD or go into industry?"
+    a: "It is not either-or. A PhD teaches you to formulate problems, test ideas and write clearly; industry tests those methods against real users, budgets and deadlines."
+  - q: "Can I use large language models to write my thesis?"
+    a: "Use them carefully for polishing language and finding papers, but check every citation yourself. Never let a model invent results, and follow your university's rules."
+---
+<p>Most research advice makes the process sound like a lightning strike. A genius has an idea, runs one experiment, and a paper appears. That is not how it works.</p>
+
+<p>Research is a process: you formulate, you test, you refine, and you communicate. It is a skill you can learn, not a talent you are born with. I gave this guest lecture to first-year master’s students in Machine Learning and Data Science at the University of the West of England, and this article follows the same route from a first vague interest to a published paper, with a second track for industry along the way.</p>
+
+<p>Two things decide whether research succeeds. The first is <strong>novelty</strong>: what is new here? The second is <strong>audience</strong>: who is this for? A thesis committee, a reviewer, a grant panel and a user all want something different. The question “who is this for?” comes back in every section.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/GUWWU9Nf7Mw" title="How Research Actually Happens: From Gap to Published Paper" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div>
+
+<h2 id="the-two-tracks">The two tracks</h2>
+
+<p>Academic research aims at novelty and rigour. It is judged by peer review, and the result is a paper. Industry research aims at impact. It is judged by product or business numbers, and the result is a working system; a paper, if there is one, is a side product.</p>
+
+<p>Industry is not the “better” track. If you are doing a master’s or a PhD, the academic track is the right place to be. The reason to look at industry is different: it is a tool for finding gaps. When a field is crowded, everyone shares the same assumptions. The real world breaks those assumptions all the time, so learning to read your topic the way industry does helps you spot gaps that other students miss.</p>
+
+<h2 id="how-to-pick-a-topic">How to pick a topic</h2>
+
+<p>There are three steps.</p>
+
+<ol>
+  <li><strong>Find your area of interest.</strong> What are you curious about? What have you done before?</li>
+  <li><strong>Do a short literature review.</strong> Just enough to see what has been done and where the gaps are.</li>
+  <li><strong>Define a practical problem.</strong> Something that matters to someone.</li>
+</ol>
+
+<p>If you do not have a thesis idea yet, that is normal. My first idea was much too broad too.</p>
+
+<p>The industry version of the same step turns assumptions into constraints. Papers routinely assume clean data, cooperative users and plenty of compute. Those assumptions are fair, and reviewers check them. But in industry they often do not hold. Here is an example from my own work: federated learning papers often assume that participants are honest. When we built the DIN Protocol with real participants, we could not assume that. Real participants can cheat. So our design rule became: you cannot assume good behaviour; you can only make cheating too expensive. That is why DIN has slashing. If you cheat, you lose money you put down as a deposit.</p>
+
+<p>One sentence of assumption in a paper can become a whole system that someone has to build.</p>
+
+<h2 id="the-literature-review-is-a-gap-detector">The literature review is a gap detector</h2>
+
+<p>The usual advice is to read nearby research areas and borrow their ideas. That is good advice. I would add one more source: industry. Real use in industry breaks the assumptions your field depends on.</p>
+
+<p>Ask this about your own topic: <strong>which of my assumptions would break with messy data, a real user or a fixed budget?</strong> Where it breaks, that is a gap, and it is usually less crowded.</p>
+
+<p>Take one minute and write down a single assumption your area makes. Examples: “the labels are correct”, “the data does not change over time”, “we have enough GPUs”. Keep that sentence. We will come back to it.</p>
+
+<h2 id="a-worked-example-from-vague-idea-to-testable-hypothesis">A worked example: from vague idea to testable hypothesis</h2>
+
+<p>Take something every machine learning student knows: image classification. A typical first idea is “I want to make image classifiers better”. That is too vague. Better how? Measured how?</p>
+
+<p>Start with the assumption “the labels are correct”. In real datasets, some labels are wrong. Someone tags a cat as a dog. So the research question becomes:</p>
+
+<blockquote>
+  <p>When some training labels are wrong, how much does accuracy drop, and can a simple fix win most of it back?</p>
+</blockquote>
+
+<p>That question has a specific situation (wrong labels), a specific measure (accuracy) and an experiment that can answer it. Compare that with “make it better”. You cannot test “better”. You can test this.</p>
+
+<p>From the question comes a set of objectives, usually with the same pattern: investigate, design, evaluate.</p>
+
+<ul>
+  <li><strong>Investigate:</strong> take a standard dataset and flip some training labels on purpose: 10%, 20% or 40%. Train the same model on each version and measure the drop in accuracy.</li>
+  <li><strong>Design a simple fix:</strong> the examples the model struggles with most are often the wrong ones. Remove them and train again.</li>
+  <li><strong>Evaluate:</strong> compare the fix against normal training on the same test set, and name exactly what you are comparing against.</li>
+</ul>
+
+<p>Then write the hypothesis with numbers in it: <strong>with 20% wrong labels, the fix wins back at least half of the lost accuracy.</strong> Suppose clean labels give 93% and normal training with wrong labels drops to 81%: 12 points lost. The fix must get back at least six of those 12 points. If it gets back only four, the hypothesis is wrong, and that is still a result.</p>
+
+<p>The test of a hypothesis is whether it can be proven wrong. If it cannot, it is not a hypothesis. Industry experiments need the same thing, even if nobody calls it that.</p>
+
+<h2 id="check-feasibility-before-you-commit">Check feasibility before you commit</h2>
+
+<p>Before running anything, check feasibility. Do you have the data? The compute? The time? Then define your baselines and metrics in advance. If you choose metrics after seeing the results, you will be tempted to choose the ones that make the numbers look good. Reviewers know this, and they will notice.</p>
+
+<p>Industry adds two more questions. First, does it fit the budget? A model that is slightly more accurate but ten times slower may be useless. Second, if you build a platform, will anyone join it? Designing the reasons for people to participate is a research question too.</p>
+
+<h2 id="when-the-idea-isnt-good-enough">When the idea isn’t good enough</h2>
+
+<p>That happens to everyone. First, find the exact problem: is the scope too broad, too narrow, or is the method too complex? Then get feedback from your supervisor early, not after six months. “Improve healthcare with AI” is too broad. “Early sepsis prediction from ICU vital signs” is a thesis.</p>
+
+<p>Here is where the two tracks differ most. In academia, if a part is too hard, you can say “we leave this for future work”. That is normal. In industry, if the system needs it, someone has to solve it.</p>
+
+<p>A story from DIN: we wanted to reward each participant by how much they helped the model. There is a good published method for that, called T-K-N-N Shapley. But it needs the raw training data, and in DIN nobody sees the raw data; privacy is the whole point. We rejected the method, not because the paper was weak, but because its assumption did not fit the system. We kept the idea and changed the method: measure how much each update improves the model, and take the median across several validators so one dishonest validator cannot change the result. Read every method for its assumptions, not only its accuracy.</p>
+
+<p>If the method is the problem, adjust it. Try something simpler, or combine two approaches. If you lack data, start from a pre-trained foundation model and fine-tune it; that single choice can make a thesis possible. Adding a real-world constraint and choosing a specific application also makes the work more interesting to reviewers.</p>
+
+<p>When the scope changes, update the hypothesis to match. Run small experiments first: one dataset, one small model. If the idea does not work, find out in a week, not at the end of your thesis. Industry calls this a proof of concept. Same idea; the deadline is just set by a competitor or a grant milestone.</p>
+
+<h2 id="before-and-after-a-real-reframe">Before and after: a real reframe</h2>
+
+<p>An example. <strong>Before:</strong> use AI to save energy in rural healthcare sensors. It was too complex, and there was not enough training data in rural areas. <strong>After:</strong> an energy-efficient communication protocol for those sensors. It is narrower, testable, needs little data, and moves from AI to optimisation, with a clear metric like energy per packet. Moving away from AI made the research better. Reframing is not failure; it is the research process working.</p>
+
+<h2 id="writing-start-from-the-reader">Writing: start from the reader</h2>
+
+<p>Writing starts from the reader. Ask who your reader is and what they already know, then group your ideas. Those groups become your sections.</p>
+
+<p>Your first readers are reviewers. They are busy, they read many papers, they often review in the evening after their own work, and they are not paid for it. Make their job easy: clear structure, clear claims, clear figures. If you make their job easy, they are on your side.</p>
+
+<p>There is a surprise in how to divide your writing time. The first draft is only about 20%. Selecting, organising and revising take about 60%. Most students do the opposite, spending almost all their time on the draft and leaving none for revision. Revision is where a paper becomes good.</p>
+
+<p>Almost every machine learning paper follows <strong>AIMRaD</strong>: Abstract, Introduction, Methods, Results and Discussion.</p>
+
+<ul>
+  <li><strong>Title:</strong> short, clear, keywords first. <em>Attention Is All You Need</em> is the famous example: short, memorable, and it makes a claim.</li>
+  <li><strong>Abstract:</strong> follow the pattern of background, purpose, methods, results and conclusion, usually one or two sentences each. A useful exercise is to take ten abstracts in your area and label each sentence.</li>
+  <li><strong>Introduction:</strong> reviewers ask three questions while reading it: is it new, is it important, and does it fit this journal or conference? By the end of page one, all three answers should be clearly yes. Do not make the reviewer search for your contribution.</li>
+  <li><strong>Methods:</strong> someone else should be able to repeat your work. In machine learning that means data splits, random seeds, settings and hardware. If nobody can repeat it, the result is weak. It also helps you six months later.</li>
+  <li><strong>Results:</strong> if exact numbers matter, use a table. If the trend matters, use a figure. Comparing five methods on three datasets is a table; accuracy over training time is a figure.</li>
+</ul>
+
+<h2 id="publishing-is-a-buyers-market">Publishing is a buyer’s market</h2>
+
+<p>Publishing gives you recognition, expert feedback and a check that your work is sound. It is also hard. Negative results are harder to publish, and every venue has strict rules. Journals reject far more than they accept, so they can choose. Your job is to make your paper easy to choose.</p>
+
+<p>The traditional route is a journal. Before submitting, check that it publishes your kind of work, that it is peer reviewed, and what fees it charges. Be careful about predatory journals, which publish anything if you pay. Ask your supervisor first.</p>
+
+<p>Machine learning works differently. Most work goes to arXiv first, then to conferences such as NeurIPS, ICML and ICLR. Speed matters more, and people often release code as open source so others can use it straight away. Know both routes, and let your supervisor tell you which matters most for you.</p>
+
+<p>Reviewers judge three things: is it new, is the method rigorous, and do the conclusions follow from the data? Use that checklist on your own paper before submitting. Industry has a different checklist: did it improve a key number, help launch the product, meet the grant milestone, or survive an attack? A result can pass peer review and still fail in industry, and the reverse is also true.</p>
+
+<p>Rejection will happen to you. Four common reasons and what to do:</p>
+
+<ul>
+  <li><strong>It does not fit the venue:</strong> send it somewhere better suited.</li>
+  <li><strong>There are real flaws:</strong> use the reviews to fix them. Reviews are free expert advice, even when they hurt.</li>
+  <li><strong>A reviewer misunderstood you:</strong> fix the easy things first, and remember that other readers may have misunderstood too. Maybe the writing can be clearer.</li>
+  <li><strong>It is simply competitive:</strong> revise and resubmit elsewhere.</li>
+</ul>
+
+<p>Every researcher I know has a folder of rejections and major revisions, including me. Rejection is part of the process, not a judgement of you.</p>
+
+<h2 id="from-phd-papers-to-the-din-protocol">From PhD papers to the DIN Protocol</h2>
+
+<p>The DIN Protocol is the Decentralized Intelligence Network: federated learning coordinated by a blockchain. There are three roles. A model owner asks for a model. Clients train it on their own private data, which never leaves their device. Validators check the updates and combine them into a better model, round by round. Smart contracts manage the rounds, the rewards and the penalties for cheating. Devnet 1.0 is live, with a command-line tool for every role, and the rewards and penalties are implemented. It is open source.</p>
+
+<p>DIN came from a line of papers: FLchain in 2019, ST-BFL in 2021, FL-Incentivizer and DAO-FL in 2023. Each went through every stage above: formulation, literature review, method, evaluation, writing, reviews and revisions. Those papers became a live test network backed by more than $45,000 in grants in 2025.</p>
+
+<p>What carried over? How to define a problem from the literature, how to design around a hypothesis, and the verification methods themselves. What had to change? We could not assume honest participants any more, so we needed penalties for cheating. We worked to grant deadlines, not semesters. We needed a tool that real users could use.</p>
+
+<p>The biggest lesson: my PhD research answered one question, “how do you trust a contribution?” It did not answer “why would anyone contribute at all?” Rewards and incentives turned out to be a separate research problem, with its own hypothesis and its own testing. There is no free lunch. Our grant proposals worked because the papers showed the panel that we understood the problem. The academic work you do now is not separate from industry; it gives you credibility there.</p>
+
+<h2 id="your-turn-test-one-assumption">Your turn: test one assumption</h2>
+
+<p>Take out the assumption you wrote down. Here is a method you can use tomorrow.</p>
+
+<ol>
+  <li>Pick an assumption in your area.</li>
+  <li>Test it against the real world: a real user, a real attacker, a real budget.</li>
+  <li>Where it breaks, that is your gap.</li>
+</ol>
+
+<p>Example: “the labels are correct.” In the real world, maybe 10% are wrong. Does the method still work? If nobody has checked that for your problem, that could be a thesis. Another: “the data does not change over time.” A fraud model is trained on last year’s data, but fraudsters change behaviour. How fast does the model get worse? If nobody knows, that is a gap.</p>
+
+<p>Most students find gaps by reading more papers built on the same assumptions. Bring in the real world and you get novelty and an audience.</p>
+
+<h2 id="a-short-toolkit">A short toolkit</h2>
+
+<p>Write in LaTeX on Overleaf. Use a reference manager such as Zotero from day one, not in your final month. Set up Google Scholar alerts so new papers come to you. Read OpenReview: you can see the real reviews of real papers, including rejected ones, which is free training in how reviewers think. For code, use Git, fix your random seeds, and track your experiments.</p>
+
+<p>Your most important skill is working with your supervisor. Give regular updates and bring all your results to every meeting, including the negative ones.</p>
+
+<h2 id="questions-students-often-ask">Questions students often ask</h2>
+
+<p><strong>Should I do a PhD or go into industry?</strong> It is not either-or. Research skills help in both: defining a problem, working carefully, and writing clearly. I have done both. The PhD gave me the methods, and industry tested them in the real world.</p>
+
+<p><strong>How do I find a supervisor or a topic?</strong> Read the last three papers of the supervisor you want, and look at their limitations and future-work sections. That is where their next questions are. Go to them with an idea that starts from there.</p>
+
+<p><strong>Can I use large language models to write my thesis?</strong> For polishing language and finding papers, yes, carefully. Check every citation yourself, because models can invent references. Never let them write your results, follow your university’s rules, and say how you used them.</p>
+
+<p><strong>What if my results are negative?</strong> Tell your supervisor early and honestly. A good negative result is still knowledge; it can become a workshop paper or a thesis chapter, and it makes your next hypothesis better.</p>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+
+<ul>
+  <li>Research is a learnable process: formulate, test, refine, communicate.</li>
+  <li>Pick a topic in three steps: interest, short literature review, practical problem.</li>
+  <li>Use industry as a gap detector: ask which assumption breaks with messy data, a real user or a fixed budget.</li>
+  <li>A testable hypothesis has numbers in it and can be proven wrong.</li>
+  <li>Define baselines and metrics before you run experiments.</li>
+  <li>Write for a busy reviewer, and follow AIMRaD.</li>
+  <li>Revision takes most of the time; rejection is normal.</li>
+  <li>Academic papers built credibility for the DIN Protocol, but industry added new questions the papers did not answer.</li>
+</ul>
+
+<hr>
+<p><em>I&#x27;m Umer Majeed, an AI engineer and CTO of InfiniteZero Foundation and Balkeum Labs. <a href="https://www.youtube.com/watch?v=GUWWU9Nf7Mw">Watch the full video version of this explainer</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a>, and I post shorter explainers on <a href="https://www.facebook.com/aichainverse">Facebook</a>. If you missed it, read <a href="/blog/2026/11/08/why-perfect-models-fail/">Why Perfect AI Models Fail</a>.</em></p>
+
