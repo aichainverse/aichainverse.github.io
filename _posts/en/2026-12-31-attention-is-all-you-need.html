@@ -1,0 +1,282 @@
+---
+title: "Transformers Explained: The 2017 Paper Behind ChatGPT (Attention Is All You Need)"
+description: "Paper Review #1: how one 15-page Google translation paper dropped recurrence, introduced self-attention, and became the engine behind ChatGPT, Claude and Gemini."
+date: 2026-12-31 13:00:00 +0500
+image: /assets/img/blog/attention-is-all-you-need/attn-cover.jpg
+image_alt: "AIChainVerse cover for Transformers Explained: Attention Is All You Need, showing frosted-glass token tiles connected by cyan and violet self-attention arcs."
+tags: ["AI", "Transformers", "LLMs", "Deep Learning", "Paper Review"]
+---
+<p>ChatGPT stands for Chat Generative Pre-trained <strong>Transformer</strong>. Claude, Gemini, Llama, DeepSeek and almost every other modern AI model are Transformers too. They all trace back to one 15-page research paper posted by eight Google researchers in June 2017: <strong>&ldquo;Attention Is All You Need&rdquo;</strong> (Vaswani et al., presented at NIPS 2017, now called NeurIPS).</p>
+
+<p>It is one of the most cited papers of the century &mdash; well over 100,000 citations by 2024, and still rising fast. Yet here is the twist: <strong>the paper was never about chatbots.</strong> It was about machine translation: turning an English sentence into German or French.</p>
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/e0ayevktrqw" title="Transformers Explained: The Paper Behind ChatGPT" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+
+<p>In <strong>Paper Review #1</strong>, we read the paper the way a researcher does: what problem it attacked, the one big idea, how the machine works piece by piece (including the formula in plain English), what results the authors actually reported, three myths, the honest limits, and what today&rsquo;s LLMs changed since 2017.</p>
+
+<h2>One sentence, one tiny word</h2>
+
+<p>We will follow one running example &mdash; the same sentence Google&rsquo;s own 2017 blog post used:</p>
+
+<blockquote><p><strong>&ldquo;The animal didn&rsquo;t cross the street because it was tired.&rdquo;</strong></p></blockquote>
+
+<p>Translate that into French and you hit a problem on one tiny word. <strong>&ldquo;It&rdquo;</strong> becomes <strong><em>il</em></strong> if it refers to <em>the animal</em> (<em>l&rsquo;animal</em> is masculine), and <strong><em>elle</em></strong> if it refers to <em>the street</em> (<em>la rue</em> is feminine). To get that single word right, a translator has to link &ldquo;it&rdquo; back to a word six positions earlier. Every step below is about how the Transformer gets <em>il</em> right.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-il-elle.jpg" alt="From the video: Translating 'The animal didn't cross the street because it was tired' into French, showing the il = animal vs elle = street fork." width="1280" height="720" loading="lazy">
+<figcaption>Same English word (&ldquo;it&rdquo;), two French answers: <em>il</em> (animal) or <em>elle</em> (street).</figcaption>
+</figure>
+
+<h2>Three quick ideas before opening the paper</h2>
+
+<p><strong>1. Words become numbers (tokens and embeddings).</strong> A neural network can&rsquo;t read letters. Text is first cut into <strong>tokens</strong> (words or pieces of words), and each token becomes a list of numbers called an <strong>embedding</strong>. In this paper, every token gets <strong>512 numbers</strong> &mdash; a coordinate on a huge map of meaning, where related words sit close together.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-embedding-512.jpg" alt="From the video: Idea 1 — words become numbers, showing a column of 512 embedding values per token." width="1280" height="720" loading="lazy">
+<figcaption>Every token becomes a vector of 512 numbers before the Transformer sees it.</figcaption>
+</figure>
+
+<p><strong>2. Sequence-to-sequence translation.</strong> Before 2017, translation models had two halves. An <strong>encoder</strong> reads the source sentence and builds a representation of it. A <strong>decoder</strong> then writes the translation one word at a time, each time looking at what it has already written. The Transformer keeps that two-half shape and replaces what happens inside.</p>
+
+<p><strong>3. Recurrent networks (RNNs and LSTMs).</strong> The best translators of the time &mdash; including Google Translate&rsquo;s 2016 system &mdash; used <strong>recurrent</strong> networks (usually LSTMs). Think of reading through a keyhole: one word at a time, left to right, carrying a single running memory vector forward.</p>
+
+<p>That caused two painful bottlenecks:</p>
+<ul>
+<li><strong>Slow to train:</strong> word 10 has to wait for word 9, so the thousands of parallel cores on a GPU sit mostly idle.</li>
+<li><strong>Memory fades:</strong> by the time the network reaches &ldquo;it&rdquo;, information about &ldquo;animal&rdquo; has been squeezed through update after update.</li>
+</ul>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-rnn-keyhole.jpg" alt="From the video: Idea 3 — RNNs and LSTMs read one word at a time through a keyhole, dragging a fading memory of 'animal'." width="1280" height="720" loading="lazy">
+<figcaption>Recurrent networks process words sequentially, so earlier context fades across updates.</figcaption>
+</figure>
+
+<p>In 2014, Bahdanau, Cho and Bengio added <strong>attention</strong> to RNN translators so the decoder could look back across all source words while writing each output word. It helped a lot, but it was still an add-on bolted onto a slow recurrent loop. (For a quick primer on RNNs and CNNs alongside modern models, see <a href="https://www.youtube.com/watch?v=5HxFTuftH6o">What Is Deep Learning?</a>)</p>
+
+<h2>The dangerous question &mdash; and the big idea</h2>
+
+<p>The 2017 paper asked a bold question on page one: <em>what if attention isn&rsquo;t the patch, but the whole machine?</em> Its abstract stated the bet directly: <em>&ldquo;based solely on attention mechanisms, dispensing with recurrence entirely.&rdquo;</em></p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-abstract.jpg" alt="From the video: Page 1 abstract of Attention Is All You Need highlighting 'based solely on attention mechanisms'." width="1280" height="720" loading="lazy">
+<figcaption>Page 1 of Vaswani et al. (2017), arXiv:1706.03762.</figcaption>
+</figure>
+
+<p>In one sentence: <strong>a Transformer reads every word of a sentence at the same time and lets each word pull information directly from every other word through attention, with no recurrence at all.</strong></p>
+
+<p>An RNN is one person reading a sentence aloud word by word and trying to remember everything. A Transformer is a <strong>meeting</strong> where every word sits at the table at once. Each word can ask the whole room, &ldquo;who here is relevant to me?&rdquo; and listen hardest to the words that answer best. Because everyone talks in parallel, training is far faster &mdash; and &ldquo;it&rdquo; can hear &ldquo;animal&rdquo; directly, no matter how far apart they sit.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-meeting.jpg" alt="From the video: One reader (RNN) versus a meeting where every word attends to every other word at once." width="1280" height="720" loading="lazy">
+<figcaption>RNNs read word by word; Transformers run a parallel meeting across the whole sentence.</figcaption>
+</figure>
+
+<h2>How it works, in six steps</h2>
+
+<h3>Step 1: Embed every word, then add its position</h3>
+
+<p>Every token becomes its 512-number embedding. But if every word enters at the same time, the model loses something an RNN got for free: <strong>word order.</strong> Without position information, &ldquo;Dog bites man&rdquo; and &ldquo;man bites dog&rdquo; would look identical.</p>
+
+<p>The fix is <strong>positional encoding</strong>: the paper adds a second 512-number list to each word built from <strong>sine and cosine waves</strong> of different speeds. Like clock hands turning at different rates, slicing the waves at position 8 gives a unique pattern for position 8 &mdash; and nearby positions get similar patterns. The authors report learned position vectors gave nearly identical results, and chose sine waves hoping they might stretch to longer sentences.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-position-sine.jpg" alt="From the video: Positional encoding using three sine and cosine waves at different speeds sliced at position 8." width="1280" height="720" loading="lazy">
+<figcaption>Three waves at different speeds stamp position 8 with a unique numeric pattern.</figcaption>
+</figure>
+
+<p>Now &ldquo;it&rdquo; carries two things: what it means, and the fact that it is word number 8.</p>
+
+<h3>Step 2: Self-attention with queries, keys and values</h3>
+
+<p>This is the heart of the paper. Each word&rsquo;s vector is multiplied by three learned weight matrices to make three new lists of numbers:</p>
+
+<ul>
+<li><strong>Query (Q):</strong> what this word is looking for. (<em>&ldquo;I&rsquo;m a pronoun &mdash; who could I mean?&rdquo;</em>)</li>
+<li><strong>Key (K):</strong> what this word offers as a label others can match against. (<em>&ldquo;I&rsquo;m a living noun that can get tired.&rdquo;</em>)</li>
+<li><strong>Value (V):</strong> the actual information this word hands over if chosen.</li>
+</ul>
+
+<p>Think of a <strong>library</strong>: your query is the question you bring, the keys are the titles on the book spines, and the values are what is inside the books. You compare your question with every title, then read most from the best matches.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-qkv-library.jpg" alt="From the video: Library analogy mapping query to your question, keys to spine titles, and values to what is inside the books." width="1280" height="720" loading="lazy">
+<figcaption>Query (question), keys (spine titles), and values (contents inside the books).</figcaption>
+</figure>
+
+<p>For &ldquo;it&rdquo;, its query is compared with the key of every word in the sentence. <em>animal</em> scores high, <em>street</em> scores lower, and little words like <em>the</em> score near zero. Those scores turn into percentages summing to 100% (for example, roughly 60% <em>animal</em>, 15% <em>street</em>, the rest spread thin &mdash; illustrative numbers). The new vector for &ldquo;it&rdquo; is a weighted blend of all values, mostly <em>animal</em>. Every word runs this step in parallel &mdash; that&rsquo;s why it&rsquo;s called <strong>self-attention</strong>.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-softmax.jpg" alt="From the video: Softmax turning raw attention scores into percentages summing to 100%, dominated by 'animal' (~60%)." width="1280" height="720" loading="lazy">
+<figcaption>Softmax turns scores into percentages that add up to 100% (illustrative split).</figcaption>
+</figure>
+
+<h3>Step 3: Scaled dot-product &mdash; the one formula</h3>
+
+<p>The entire Step 2 fits on one line, exactly as printed in the paper:</p>
+
+<p><strong>Attention(Q, K, V) = softmax(Q&middot;K<sup>T</sup> / &radic;d<sub>k</sub>) &middot; V</strong></p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-formula.jpg" alt="From the video: Page 4 of Attention Is All You Need highlighting the scaled dot-product attention equation." width="1280" height="720" loading="lazy">
+<figcaption>Equation 1 on page 4 of the original paper.</figcaption>
+</figure>
+
+<p>Piece by piece:</p>
+<ul>
+<li><strong>Q&middot;K<sup>T</sup>:</strong> a dot product of every query with every key. For a 10-word sentence, that produces a 10 &times; 10 table of similarity scores &mdash; every word against every word.</li>
+<li><strong>/ &radic;d<sub>k</sub>:</strong> divide by the square root of the key length (d<sub>k</sub> = 64 in the paper, so divide by 8). With long vectors, raw dot products explode, pushing softmax to give almost 100% to one word and near zero to the rest, stalling learning. Dividing by 8 pulls scores back into a healthy range.</li>
+<li><strong>softmax:</strong> converts each row into percentages that sum to 100%.</li>
+<li><strong>&middot; V:</strong> uses those percentages to blend the value vectors.</li>
+</ul>
+
+<p>Multiply, scale, normalise, blend &mdash; that&rsquo;s just matrix multiplication, the exact operation GPUs are built to execute massively in parallel. That is why this paper, and not its slower rivals, took over the field.</p>
+
+<h3>Step 4: Multi-head attention (eight committees at once)</h3>
+
+<p>One attention pass can only track one kind of relationship well. So the paper runs <strong>8 attention heads side by side</strong>, each with its own Q, K and V projections working on 64-number slices (8 &times; 64 = 512), then concatenates them back into 512 numbers.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-multihead.jpg" alt="From the video: Figure 2 from the paper showing Scaled Dot-Product Attention and 8 parallel Multi-Head Attention blocks." width="1280" height="720" loading="lazy">
+<figcaption>Eight parallel heads (64 dimensions each) concatenate back into 512 dimensions.</figcaption>
+</figure>
+
+<p>Different heads can learn different jobs: one might resolve &ldquo;it&rdquo; to &ldquo;animal&rdquo;, another might link &ldquo;tired&rdquo; to &ldquo;it&rdquo;, and another might track grammar like &ldquo;didn&rsquo;t&rdquo; with &ldquo;cross&rdquo;. Instead of one meeting, eight small committees each answer a different question and combine their notes.</p>
+
+<h3>Step 5: Stack the layers (encoder and decoder)</h3>
+
+<p>One Transformer layer applies multi-head attention, then a small per-word <strong>feed-forward network</strong> (512 &rarr; 2,048 &rarr; 512). Around each block sit two quiet heroes: a <strong>residual connection</strong> (adding the input back to the output) and <strong>layer normalisation</strong> (keeping numbers stable so deep training doesn&rsquo;t explode).</p>
+
+<p>The <strong>encoder</strong> stacks <strong>6 of these layers</strong>. Each layer sharpens every word a little more, until &ldquo;it&rdquo; is no longer just a pronoun &mdash; it is &ldquo;the tired animal&rdquo;.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-encoder-stack.jpg" alt="From the video: Figure 1 architecture diagram showing the 6-layer encoder and decoder stacks." width="1280" height="720" loading="lazy">
+<figcaption>Figure 1: the full 6-layer encoder (left) and 6-layer decoder (right).</figcaption>
+</figure>
+
+<p>The <strong>decoder</strong> also stacks 6 layers, with two additions:</p>
+<ul>
+<li><strong>Masked self-attention:</strong> when writing French word 5, it may only look at French words 1&ndash;4 already written &mdash; no peeking ahead.</li>
+<li><strong>Cross-attention (encoder-decoder attention):</strong> the decoder&rsquo;s queries look at the encoder&rsquo;s keys and values to ask which English words matter for the French word being written right now.</li>
+</ul>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-mask-grid.jpg" alt="From the video: Masked decoder attention grid showing future French words greyed out with a 'no peeking' marker." width="1280" height="720" loading="lazy">
+<figcaption>Masking hides future tokens so the decoder cannot cheat during training.</figcaption>
+</figure>
+
+<p>Now watch the payoff. As the decoder writes <em>&ldquo;L&rsquo;animal n&rsquo;a pas travers&eacute; la rue parce qu&rsquo;&hellip;&rdquo;</em>, cross-attention reads the encoder&rsquo;s representation of &ldquo;it&rdquo; &mdash; which already carries <em>animal</em> &mdash; and writes <strong><em>il</em></strong>, not <em>elle</em>. The paper&rsquo;s own appendix prints attention maps showing heads resolving exactly this kind of pronoun reference.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-payoff-il.jpg" alt="From the video: Page 14 attention map from the paper showing pronoun resolution heads connecting words back to their referents." width="1280" height="720" loading="lazy">
+<figcaption>Attention maps from page 14 of Vaswani et al. (2017) showing pronoun-resolution heads.</figcaption>
+</figure>
+
+<h3>Step 6: What the paper actually proved</h3>
+
+<p>The authors trained two sizes on the standard WMT 2014 datasets (~4.5 million English&ndash;German sentence pairs and 36 million English&ndash;French pairs) on <strong>one machine with 8 NVIDIA P100 GPUs</strong>:</p>
+
+<ul>
+<li><strong>Base model (~65M parameters):</strong> trained in <strong>12 hours</strong>.</li>
+<li><strong>Big model (~213M parameters, 1,024-dim, 16 heads):</strong> trained in <strong>3.5 days</strong>.</li>
+</ul>
+
+<p>Measured in <strong>BLEU</strong> (0&ndash;100, comparing machine translations against human references):</p>
+<ul>
+<li><strong>English &rarr; German:</strong> <strong>28.4 BLEU</strong> &mdash; more than 2 points above the best previous results, including ensembles of multiple models.</li>
+<li><strong>English &rarr; French:</strong> <strong>41.8 BLEU</strong> as a single model &mdash; a new record at a small fraction of the training cost (FLOPs).</li>
+<li><strong>Bonus test:</strong> barely tuned, it also performed strongly at English constituency parsing (diagramming sentence grammar), showing it was a general-purpose architecture, not just a translation trick.</li>
+</ul>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-bleu-results.jpg" alt="From the video: Table 2 from the paper highlighting 28.4 EN-DE and 41.8 EN-FR BLEU scores." width="1280" height="720" loading="lazy">
+<figcaption>Table 2 results: higher BLEU scores at a fraction of earlier training compute.</figcaption>
+</figure>
+
+<h2>Why this paper changed everything</h2>
+
+<p>The paper&rsquo;s own conclusion only hoped to try Transformers on images, audio and video. What actually happened reshaped technology:</p>
+
+<ul>
+<li><strong>Parallel training unlocked scale.</strong> With no word-by-word loop, Transformers could use thousands of GPUs efficiently &mdash; making training on most of the public internet practical.</li>
+<li><strong>The architecture split in two (2018).</strong> OpenAI&rsquo;s <strong>GPT</strong> kept only the decoder (predict the next word), while Google&rsquo;s <strong>BERT</strong> kept only the encoder (fill in missing words). Decoder-only became the blueprint for ChatGPT, Claude, Gemini and Llama. (See <a href="/blog/2026/11/05/how-chatgpt-writes/">How ChatGPT Actually Writes, Word by Word</a>.)</li>
+<li><strong>It escaped language.</strong> Vision Transformers (2020) cut images into patches and treated them like words; OpenAI&rsquo;s Whisper handles speech; attention sits inside DeepMind&rsquo;s AlphaFold 2 protein model.</li>
+<li><strong>The eight authors scattered.</strong> Listed as equal contributors in random order, several went on to found AI companies &mdash; Aidan Gomez (Cohere), Noam Shazeer (Character.AI), Jakob Uszkoreit (Inceptive), and Illia Polosukhin, who co-founded the blockchain <strong>NEAR Protocol</strong>.</li>
+</ul>
+
+<h2>Three common myths</h2>
+
+<p><strong>Myth 1: &ldquo;This paper invented attention.&rdquo;</strong> False. Attention was already in use from 2014 (Bahdanau et al.) and inside Google Translate in 2016. The breakthrough was dropping recurrence entirely and building the whole model from attention alone.</p>
+
+<p><strong>Myth 2: &ldquo;ChatGPT runs the 2017 Transformer.&rdquo;</strong> Not literally. Same core skeleton, but today&rsquo;s frontier models are decoder-only with major engineering changes &mdash; and hundreds of billions of parameters, roughly a thousand times larger than the paper&rsquo;s 213M big model.</p>
+
+<p><strong>Myth 3: &ldquo;Attention means human-like understanding.&rdquo;</strong> No. It is weighted averaging driven by learned similarity scores. Attention maps are useful clues, but researchers have shown (Jain &amp; Wallace, 2019) they are not a complete explanation of a model&rsquo;s decisions.</p>
+
+<h2>Honest limits &mdash; including the flaw from the intro</h2>
+
+<p>Every word attends to every word, so a sequence of <em>n</em> tokens requires an <strong><em>n &times; n</em> score grid</strong>. Double the text, and attention costs <strong>four times as much</strong>. Ten words need 100 cells; twenty need 400; a thousand need <strong>one million cells</strong>. The paper itself flags this quadratic cost in its complexity table &mdash; and it remains the main reason long-context chats are expensive.</p>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-square-cost.jpg" alt="From the video: Table 1 complexity and the quadratic square-cost grid jumping to 1,000,000 cells for 1,000 words." width="1280" height="720" loading="lazy">
+<figcaption>Quadratic O(n&sup2;) attention cost: double the input length, quadruple the work.</figcaption>
+</figure>
+
+<p>Other limits: word order is bolted on (sine waves didn&rsquo;t stretch cleanly to much longer texts), Transformers are hungry for data and compute, and the original paper only measured BLEU and parsing &mdash; not reasoning, factual accuracy or safety.</p>
+
+<h2>What changed since 2017</h2>
+
+<p>Modern LLMs keep the core loop (attention, feed-forward layers, residuals) and replace many surrounding parts:</p>
+
+<ul>
+<li><strong>Decoder-only</strong> stacks instead of encoder-decoder for general chat models.</li>
+<li><strong>Pre-norm:</strong> layer normalisation moved before each block for more stable deep training.</li>
+<li><strong>RoPE (2021):</strong> rotary position embeddings replacing sine waves in many open models.</li>
+<li><strong>Multi-query &amp; grouped-query attention (2019+):</strong> heads share keys and values to make generation cheaper (first proposed by Noam Shazeer, one of the original authors).</li>
+<li><strong>FlashAttention (2022):</strong> computes exact attention in a memory-efficient order for huge speedups.</li>
+<li><strong>KV cache:</strong> stores earlier keys and values while generating token by token.</li>
+<li><strong>Mixture-of-experts (MoE):</strong> routes each token to only a few specialised feed-forward blocks.</li>
+<li><strong>Challengers:</strong> state-space models like Mamba (2023) try to escape quadratic cost &mdash; a trend worth watching, though attention still anchors the leading models.</li>
+</ul>
+
+<figure>
+<img src="/assets/img/blog/attention-is-all-you-need/attn-modern-llms.jpg" alt="From the video: Comparison of 2017 original Transformer design vs modern LLM upgrades (GQA, FlashAttention, KV cache, MoE)." width="1280" height="720" loading="lazy">
+<figcaption>Same 2017 core, rebuilt piece by piece for modern long-context LLMs.</figcaption>
+</figure>
+
+<h2>Practitioner&rsquo;s note</h2>
+
+<p>This paper is unusually literal. When you fine-tune a Transformer today &mdash; for example with LoRA &mdash; the Q, K and V projections from Step 2 sit right there in the code as named weight matrices (often <code>q_proj</code>, <code>k_proj</code>, <code>v_proj</code>), the exact spots where adapters attach. (See <a href="https://www.youtube.com/watch?v=G52woYRo92M">LoRA Fine-Tuning Explained</a>.) And the two details that look minor at first &mdash; dividing by &radic;d<sub>k</sub> and adding residual connections &mdash; are what keep training stable.</p>
+
+<h2>Key takeaways</h2>
+
+<ul>
+<li><em>Attention Is All You Need</em> (Google, 2017) introduced the <strong>Transformer</strong>, the engine behind ChatGPT, Claude, Gemini and Llama.</li>
+<li>Its bet: drop recurrence and let <strong>every word attend to every other word at once</strong> using queries, keys and values.</li>
+<li>Parallel matrix math achieved <strong>28.4 BLEU (EN&ndash;DE)</strong> and <strong>41.8 (EN&ndash;FR)</strong> in 3.5 days on 8 P100 GPUs.</li>
+<li>GPT kept the decoder, BERT kept the encoder, and attention spread to vision, speech and protein folding.</li>
+<li>The flaw and the breakthrough are the same equation: all-to-all attention enables parallelism, yet creates the <strong>O(n&sup2;) cost</strong> of long context.</li>
+</ul>
+
+<p><strong>Which famous paper should we review next &mdash; BERT, GPT-3, or the Bitcoin whitepaper?</strong> Vote in the comments on the <a href="https://www.youtube.com/watch?v=e0ayevktrqw">YouTube video</a>.</p>
+
+<h2>Glossary</h2>
+
+<ul>
+<li><strong>Attention:</strong> weighing how much information to pull from every element in a sequence.</li>
+<li><strong>Self-attention:</strong> a sequence attending to itself (words attending to words in the same sentence).</li>
+<li><strong>Cross-attention:</strong> the decoder attending to the encoder&rsquo;s output.</li>
+<li><strong>Query / Key / Value (Q, K, V):</strong> what a token looks for, what label it offers, and what information it passes on.</li>
+<li><strong>Softmax:</strong> converts scores into percentages that sum to 100%.</li>
+<li><strong>Scaled dot-product attention:</strong> softmax(Q&middot;K<sup>T</sup> / &radic;d<sub>k</sub>)&middot;V.</li>
+<li><strong>Multi-head attention:</strong> several attention passes running in parallel on smaller slices.</li>
+<li><strong>Positional encoding:</strong> numbers added to embeddings so the model knows token order.</li>
+<li><strong>Masking:</strong> hiding future tokens so the decoder cannot peek ahead.</li>
+<li><strong>BLEU:</strong> a 0&ndash;100 benchmark score comparing machine translations against human references.</li>
+<li><strong>Quadratic cost &mdash; O(n&sup2;):</strong> compute and memory growing with the square of input length.</li>
+<li><strong>RoPE / FlashAttention / KV cache:</strong> modern upgrades for positions, memory-efficient attention, and faster generation.</li>
+</ul>
+
+<hr>
+
+<p><em>I&rsquo;m Umer Majeed, a Ph.D. in Computer Science and Engineering, an AI engineer and full-stack Web3 developer. Watch the <a href="https://www.youtube.com/watch?v=e0ayevktrqw">full video version of this Paper Review</a> on <a href="https://www.youtube.com/@AIchainVerse">AIChainVerse on YouTube</a> (part of the <a href="https://www.youtube.com/playlist?list=PLZoT2S_CpR8Y">Paper Review playlist</a>). Related explainers: <a href="https://www.youtube.com/watch?v=27ol31FrRaM">LLMs Explained</a>, <a href="https://www.youtube.com/watch?v=5HxFTuftH6o">What Is Deep Learning?</a>, <a href="https://www.youtube.com/watch?v=38hbNKltRU8">CNNs Explained</a>, <a href="https://www.youtube.com/watch?v=G52woYRo92M">LoRA Fine-Tuning</a>, and <a href="https://www.youtube.com/watch?v=pApYo3nSkWI">What Is AI, Really?</a>.</em></p>
+
+<p><em>Sources: Vaswani et al., Attention Is All You Need, arXiv:1706.03762 / NIPS 2017; Google Research blog, &ldquo;Transformer: A Novel Neural Network Architecture for Language Understanding&rdquo; (2017); Bahdanau, Cho &amp; Bengio (2014), arXiv:1409.0473; Radford et al., GPT (2018); Devlin et al., BERT (2018), arXiv:1810.04805; Dosovitskiy et al., ViT (2020), arXiv:2010.11929; Shazeer, multi-query attention (2019), arXiv:1911.02150; Su et al., RoPE (2021), arXiv:2104.09864; Dao et al., FlashAttention (2022), arXiv:2205.14135; Gu &amp; Dao, Mamba (2023), arXiv:2312.00752; Jain &amp; Wallace, &ldquo;Attention is not Explanation&rdquo; (2019), arXiv:1902.10186. Facts checked 2026-12-19.</em></p>
